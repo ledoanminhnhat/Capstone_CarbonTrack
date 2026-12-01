@@ -1,0 +1,47 @@
+import type { Messages } from "../../types";
+
+const recommendations: Pick<Messages, "recommendations"> = {
+  recommendations: {
+    title: "Gợi ý",
+    subtitle: "Những cách giảm dấu chân carbon dành riêng cho bạn, dựa trên hoạt động {period}.",
+    periodMonth: "tháng này",
+    periodAll: "từ trước đến nay",
+    optMonth: "Tháng này",
+    optAll: "Mọi thời gian",
+    sortSaving: "Tiết kiệm nhiều nhất",
+    sortEasy: "Dễ làm trước",
+    loading: "Đang tải gợi ý...",
+    viewAllTime: "Xem mọi thời gian",
+    empty: "Không có hoạt động nào {period}. Hãy ghi vài hoạt động để nhận gợi ý dành riêng cho bạn.",
+    actionPlan: "Kế hoạch hành động",
+    footprint: "Dấu chân carbon {period}",
+    canBeSaved: "Có thể giảm",
+    biggestSource: "Nguồn lớn nhất",
+    mostly: "{percent}% · chủ yếu là {sub}",
+    actionsForYou: "Hành động cho bạn",
+    unitRecs: "gợi ý",
+    driversTitle: "Nguồn gây phát thải",
+    driversSubYou: "Phát thải của bạn theo danh mục",
+    driversSubNamed: "Phát thải của {name} theo danh mục",
+    now: "Hiện tại {kg} kg",
+    afterPlan: "Sau kế hoạch {kg} kg",
+    seeAll: "Xem toàn bộ dữ liệu →",
+    top: "TOP",
+    difficulty: {
+      EASY: "DỄ",
+      MEDIUM: "VỪA",
+      HARD: "KHÓ",
+    },
+    basedOn: "Dựa trên hoạt động {source} của bạn",
+    challengeDone: "Đã hoàn thành thử thách",
+    challengeProgress: "Thử thách: {progress}/{target} {value}",
+    saveUpTo: "Giảm tới",
+    inChallenges: "Đang trong thử thách",
+    starting: "Đang bắt đầu...",
+    start: "Bắt đầu thử thách",
+    started: "Đã bắt đầu thử thách: {title}",
+    startFailed: "Không bắt đầu được thử thách",
+  },
+};
+
+export default recommendations;

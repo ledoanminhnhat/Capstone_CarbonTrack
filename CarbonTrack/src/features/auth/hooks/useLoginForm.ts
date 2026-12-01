@@ -4,8 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { errorMessage } from "@/utils/error";
 import { login } from "../services/auth.service";
+import { useT } from "@/i18n/I18nProvider";
 
 export function useLoginForm() {
+  const t = useT();
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,7 +23,7 @@ export function useLoginForm() {
       await login(email, password, remember);
       router.push("/home");
     } catch (err) {
-      setError(errorMessage(err, "Login failed"));
+      setError(errorMessage(err, t("login.failed")));
     } finally {
       setLoading(false);
     }

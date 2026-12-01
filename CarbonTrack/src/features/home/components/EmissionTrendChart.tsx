@@ -4,6 +4,7 @@ import { AreaChart, Area, XAxis, ResponsiveContainer, ReferenceLine, Tooltip } f
 import Select, { type SelectOption } from "@/components/ui/Select";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { LineTooltip } from "./ChartTooltip";
+import { useT } from "@/i18n/I18nProvider";
 
 export default function EmissionTrendChart({
   data,
@@ -21,11 +22,12 @@ export default function EmissionTrendChart({
   /** mục tiêu mỗi ngày -> đường nét đứt */
   dailyGoalKg: number;
 }) {
+  const t = useT();
   return (
     <div className="bg-surface rounded-2xl p-6 shadow-card">
       <div className="flex items-start justify-between mb-6">
-        <SectionTitle className="" subtitle={`Daily CO₂ in ${monthLabel}`}>
-          Emissions Trend
+        <SectionTitle className="" subtitle={t("home.trendSubtitle", { month: monthLabel })}>
+          {t("home.trendTitle")}
         </SectionTitle>
         <div className="w-[140px]">
           <Select value={month} onChange={onMonthChange} options={monthOptions} />
@@ -33,7 +35,7 @@ export default function EmissionTrendChart({
       </div>
       <div style={{ width: "100%", height: 200 }}>
         {data.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-muted text-[0.9rem]">No data yet this month</div>
+          <div className="h-full flex items-center justify-center text-muted text-[0.9rem]">{t("home.noData")}</div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 20, right: 0, left: 0, bottom: 0 }}>

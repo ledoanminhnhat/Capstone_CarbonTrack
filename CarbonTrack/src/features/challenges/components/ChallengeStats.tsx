@@ -1,5 +1,8 @@
+"use client";
+
 import { FaBolt, FaCompass, FaStar, FaTrophy } from "react-icons/fa6";
 import StatTile from "@/components/ui/StatTile";
+import { useT } from "@/i18n/I18nProvider";
 
 export default function ChallengeStats({
   inProgress,
@@ -12,22 +15,23 @@ export default function ChallengeStats({
   available: number;
   pointsEarned: number;
 }) {
+  const t = useT();
   return (
     <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
-      <StatTile variant="brand" label="In progress" value={inProgress} unit="challenges" icon={<FaBolt size={16} />} />
+      <StatTile variant="brand" label={t("challenges.inProgress")} value={inProgress} unit={t("challenges.unitChallenges")} icon={<FaBolt size={16} />} />
       <StatTile
-        label="Completed"
+        label={t("challenges.completed")}
         value={completed}
-        unit="challenges"
+        unit={t("challenges.unitChallenges")}
         icon={<FaTrophy size={16} />}
         iconCls="text-amber-500 bg-amber-50"
       />
-      <StatTile label="Available" value={available} unit="to join" icon={<FaCompass size={16} />} iconCls="text-sky-600 bg-sky-50" />
+      <StatTile label={t("challenges.available")} value={available} unit={t("challenges.toJoin")} icon={<FaCompass size={16} />} iconCls="text-sky-600 bg-sky-50" />
       <StatTile
         variant="ocean"
-        label="Points earned"
+        label={t("challenges.pointsEarned")}
         value={pointsEarned.toLocaleString()}
-        unit="from challenges"
+        unit={t("challenges.fromChallenges")}
         icon={<FaStar size={16} />}
       />
     </section>

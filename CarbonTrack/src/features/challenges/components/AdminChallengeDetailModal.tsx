@@ -10,13 +10,16 @@ import { useAsync } from "@/hooks/useAsync";
 import { formatDate } from "@/utils/date";
 import type { AdminChallenge, ChallengeStatus, Participant } from "../types";
 import { getChallengeParticipants } from "../services/challenge.service";
+import { useI18n } from "@/i18n/I18nProvider";
+import type { TKey } from "@/i18n/types";
+import { matchLabel } from "../utils";
 
 type StatusFilter = "ALL" | ChallengeStatus;
 
-const FILTERS: { value: StatusFilter; label: string }[] = [
-  { value: "ALL", label: "All" },
-  { value: "IN_PROGRESS", label: "In progress" },
-  { value: "COMPLETED", label: "Completed" },
+const FILTERS: { value: StatusFilter; label: TKey }[] = [
+  { value: "ALL", label: "adminChallenges.filterAll" },
+  { value: "IN_PROGRESS", label: "challenges.inProgress" },
+  { value: "COMPLETED", label: "challenges.completed" },
 ];
 
 /** Ô số liệu nhỏ trong phần thông tin. */
@@ -37,6 +40,7 @@ export default function AdminChallengeDetailModal({
   challenge: AdminChallenge | null;
   onClose: () => void;
 }) {
+  const { t, tDyn, locale } = useI18n();
   const id = challenge?.id;
   const { data, loading, error } = useAsync<Participant[]>(
     () => (id ? getChallengeParticipants(id) : Promise.resolve([])),
@@ -66,15 +70,15 @@ export default function AdminChallengeDetailModal({
           <p className="m-0 text-muted text-[0.9rem]">{challenge.description}</p>
           <div>
             <Badge tone={challenge.matchType === "CATEGORY" ? "info" : "brand"} size="sm">
-              {challenge.matchType === "CATEGORY" ? "Category" : "Activity"}: {challenge.matchValue}
+              {challenge.matchType === "CATEGORY" ? t("adminChallenges.ruleCategory") : t("adminChallenges.ruleActivity")}: {matchLabel(challenge, tDyn)}
             </Badge>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <Stat label="Target" value={`${challenge.target}×`} />
-            <Stat label="Points" value={<span className="text-brand-600">+{challenge.points}</span>} />
-            <Stat label="Joined" value={challenge.participants} />
+            <Stat label={t("adminChallenges.colTarget")} value={`${challenge.target}×`} />
+            <Stat label={t("adminChallenges.colPoints")} value={<span className="text-brand-600">+{challenge.points}</span>} />
+            <Stat label={t("adminChallenges.joinedStat")} value={challenge.participants} />
             <Stat
-              label="Completed"
+              label={t("challenges.completed")}
               value={
                 <>
                   {challenge.completed}
@@ -90,7 +94,7 @@ export default function AdminChallengeDetailModal({
         </div>
       )}
 
-      <h4 className="m-0 mb-3 text-ink text-[0.95rem] font-bold">Participants</h4>
+      <h4 className="m-0 mb-3 text-ink text-[0.95rem] font-bold">{t("adminChallenges.participants")}</h4>
 
       {/* Lọc theo trạng thái */}
       <div className="flex gap-2 mb-4 flex-wrap">
@@ -105,7 +109,7 @@ export default function AdminChallengeDetailModal({
                 : "bg-surface border-line-strong text-muted hover:text-ink"
             }`}
           >
-            {f.label} <span className="opacity-70">({loading ? "…" : countOf(f.value)})</span>
+            {t(f.label)} <span className="opacity-70">({loading ? "…" : countOf(f.value)})</span>
           </button>
         ))}
       </div>
@@ -116,7 +120,7 @@ export default function AdminChallengeDetailModal({
         <p className="m-0 py-8 text-center text-rose-500">{error}</p>
       ) : list.length === 0 ? (
         <p className="m-0 py-8 text-center text-muted">
-          {all.length === 0 ? "No one has joined this challenge yet." : "No participants match this filter."}
+          {all.length === 0 ? t("adminChallenges.noParticipants") : t("adminChallenges.noParticipantsFiltered")}
         </p>
       ) : (
         <ul className="m-0 p-0 list-none flex flex-col">
@@ -129,7 +133,7 @@ export default function AdminChallengeDetailModal({
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-ink font-semibold text-[0.9rem] truncate">{p.name}</span>
                     <Badge tone={done ? "success" : "warning"} size="sm">
-                      {done ? "Completed" : "In progress"}
+                      {done ? t("challenges.completed") : t("challenges.inProgress")}
                     </Badge>
                   </div>
                   <div className="flex items-center gap-3 mt-1.5">
@@ -138,7 +142,7 @@ export default function AdminChallengeDetailModal({
                       {p.progress}/{p.target}
                     </span>
                   </div>
-                  <span className="text-[0.72rem] text-muted">Joined {formatDate(p.joinedDate)}</span>
+                  <span className="text-[0.72rem] text-muted">{t("adminChallenges.joinedOn", { date: formatDate(p.joinedDate, locale) })}</span>
                 </div>
               </li>
             );

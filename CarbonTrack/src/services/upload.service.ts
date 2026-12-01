@@ -1,5 +1,6 @@
 import type { UploadKind, UploadSignature } from "@/types";
 import { request } from "./http";
+import { tStatic } from "@/i18n/I18nProvider";
 
 /** Xin chữ ký từ backend rồi upload thẳng lên Cloudinary; trả về URL ảnh. */
 export async function uploadImage(file: File, kind: UploadKind = "post"): Promise<string> {
@@ -19,6 +20,6 @@ export async function uploadImage(file: File, kind: UploadKind = "post"): Promis
     body: form,
   });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(body?.error?.message || "Image upload failed");
+  if (!res.ok) throw new Error(body?.error?.message || tStatic("ui.uploadFailed"));
   return body.secure_url as string;
 }

@@ -3,6 +3,7 @@
 import React, { createContext, useCallback, useContext, useRef, useState } from "react";
 import Modal from "./Modal";
 import Button from "./Button";
+import { useT } from "@/i18n/I18nProvider";
 
 interface ConfirmOptions {
   title: string;
@@ -19,6 +20,7 @@ const ConfirmContext = createContext<ConfirmFn | null>(null);
 
 /** Bọc ngoài app; dùng `const confirm = useConfirm(); if (await confirm({...}))`. */
 export function ConfirmProvider({ children }: { children: React.ReactNode }) {
+  const t = useT();
   const [opts, setOpts] = useState<ConfirmOptions | null>(null);
   const resolver = useRef<(v: boolean) => void>(undefined);
 
@@ -50,7 +52,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
         {opts?.message && <p className="m-0 mb-6 text-muted text-[0.95rem]">{opts.message}</p>}
         <div className="flex gap-3">
           <Button variant="outline" size="full" onClick={() => close(false)}>
-            {opts?.cancelText ?? "Cancel"}
+            {opts?.cancelText ?? t("ui.cancel")}
           </Button>
           <Button
             variant={opts?.danger ? "danger" : "gradient"}
@@ -58,7 +60,7 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
             onClick={() => close(true)}
             autoFocus
           >
-            {opts?.confirmText ?? "Confirm"}
+            {opts?.confirmText ?? t("ui.confirm")}
           </Button>
         </div>
       </Modal>

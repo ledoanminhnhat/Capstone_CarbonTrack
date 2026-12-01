@@ -11,6 +11,7 @@ import ChangePasswordSection from "@/features/settings/components/ChangePassword
 import TrackingSection from "@/features/settings/components/TrackingSection";
 import AppearanceSection from "@/features/settings/components/AppearanceSection";
 import { ReminderSection } from "@/features/settings/components/ComingSoonSections";
+import { useT } from "@/i18n/I18nProvider";
 
 /**
  * Settings:
@@ -18,6 +19,7 @@ import { ReminderSection } from "@/features/settings/components/ComingSoonSectio
  * - Mobile: màn hình danh sách mục → bấm vào để mở mục, có nút Back.
  */
 export default function SettingsPage() {
+  const t = useT();
   const p = useProfileSettings();
   const { tab, setTab } = useSettingsTab();
   const active = tab ?? "profile"; // desktop luôn hiện 1 mục
@@ -25,7 +27,7 @@ export default function SettingsPage() {
 
   return (
     <div>
-      <PageHeader title="Settings" subtitle="Manage your profile, preferences and account settings." />
+      <PageHeader title={t("settings.title")} subtitle={t("settings.subtitle")} />
 
       {/* Mobile: màn hình danh sách (chưa chọn mục) */}
       {!tab && <SettingsNav active={null} onSelect={setTab} className="md:hidden" />}
@@ -40,12 +42,12 @@ export default function SettingsPage() {
               onClick={() => setTab(null)}
               className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink px-3 py-2 -ml-3 rounded-xl hover:bg-subtle transition-colors"
             >
-              <FaArrowLeft size={13} /> Back to Settings
+              <FaArrowLeft size={13} /> {t("settings.back")}
             </button>
             {current && (
               <div className="mt-2">
-                <h2 className="text-xl font-extrabold text-ink m-0">{current.label}</h2>
-                <p className="text-muted text-sm m-0 mt-0.5">{current.hint}</p>
+                <h2 className="text-xl font-extrabold text-ink m-0">{t(`settings.items.${current.id}.label`)}</h2>
+                <p className="text-muted text-sm m-0 mt-0.5">{t(`settings.items.${current.id}.hint`)}</p>
               </div>
             )}
           </div>

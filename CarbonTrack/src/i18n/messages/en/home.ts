@@ -1,0 +1,78 @@
+/** Bản gốc tiếng Anh. */
+const home = {
+  home: {
+    greeting: {
+      morning: "Good morning",
+      noon: "Good noon",
+      afternoon: "Good afternoon",
+      evening: "Good evening",
+      night: "Good night",
+    },
+    there: "there",
+    logActivity: "Log New Activity",
+    totalThisMonth: "Total this month",
+    highestActivity: "Highest activity",
+    overGoal: "Over monthly goal",
+    remainingGoal: "Remaining goal",
+    changeGoal: "Change your goal in Settings → Tracking",
+    goalLine: "Goal {month} kg/month · {year} kg/year",
+    score: "Score",
+    sourcesTitle: "Emission Sources",
+    sourcesSubtitle: "By category · {month}",
+    trendTitle: "Emissions Trend",
+    trendSubtitle: "Daily CO₂ in {month}",
+    noData: "No data yet this month",
+    day: "Day {day}",
+    recentTitle: "Recent Activities",
+    noActivities: "No activities yet. Log your first one!",
+    ecoTip: "Eco Tip",
+    photo: "Photo: {author} / Unsplash",
+    anotherTip: "Another tip",
+    tips: {
+      bus: {
+        title: "Take the bus",
+        text: "Taking the bus instead of a car cuts about 0.12 kg CO₂ per km — that's 1.2 kg on a 10 km commute.",
+      },
+      meatFree: {
+        title: "Go meat-free today",
+        text: "1 kg of red meat emits ~27 kg CO₂, vegetarian food only ~2 kg. One veggie day makes a real dent.",
+      },
+      unplug: {
+        title: "Unplug idle devices",
+        text: "Standby power can be ~10% of home electricity. Switch off at the wall — every kWh saved is ~0.5 kg CO₂.",
+      },
+      renewable: {
+        title: "Choose renewable energy",
+        text: "If your provider offers a green plan, switching is the single biggest cut you can make to home emissions.",
+      },
+      secondHand: {
+        title: "Buy second-hand",
+        text: "A new piece of clothing is ~10 kg CO₂. Pre-loved or repaired items skip most of that.",
+      },
+      shower: {
+        title: "Shorter showers",
+        text: "Cutting your shower by 2 minutes saves water and the energy to heat it — small habit, daily win.",
+      },
+      walk: {
+        title: "Walk short trips",
+        text: "Trips under 2 km are perfect on foot or by bike: zero emissions and a free workout.",
+      },
+      electronics: {
+        title: "Keep your electronics longer",
+        text: "Making a new phone or laptop emits ~60 kg CO₂. Repairing and keeping it another year is the greenest choice.",
+      },
+    },
+  },
+  logActivity: {
+    title: "Log New Activity",
+    subtitle: "Track what you did and see its CO₂.",
+    category: "Category",
+    subCategory: "Sub-category",
+    submit: "Calculate & Save",
+    success: "Activity logged!",
+    invalidAmount: "Please enter a valid amount",
+    failed: "Save failed",
+  },
+};
+
+export default home;

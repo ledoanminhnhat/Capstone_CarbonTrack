@@ -8,12 +8,14 @@ import { getStoredUser } from "@/services/session";
 import { errorMessage } from "@/utils/error";
 import type { Post } from "../types";
 import { deletePost, getFeed, getPost, sharePost, togglePostLike } from "../services/community.service";
+import { tStatic, useT } from "@/i18n/I18nProvider";
 
 /** Link chia sẻ 1 bài. */
 export const postShareUrl = (id: string) => `${window.location.origin}/community?post=${id}`;
 
 /** Feed Community: tải trang, thêm/xóa bài, like, share, bài được chia sẻ (?post=). */
 export function useFeed() {
+  const t = useT();
   const toast = useToast();
   const confirm = useConfirm();
   const share = useShare();
@@ -46,7 +48,8 @@ export function useFeed() {
       setPage(0);
       setHasMore(feed.hasMore);
     } catch (e) {
-      setError(errorMessage(e, "Failed to load feed"));
+      // tStatic: không đưa t vào deps để đổi ngôn ngữ không tải lại feed
+      setError(errorMessage(e, tStatic("community.loadFeedFailed")));
     } finally {
       setLoading(false);
     }
@@ -64,7 +67,7 @@ export function useFeed() {
       setPage(feed.page);
       setHasMore(feed.hasMore);
     } catch (e) {
-      toast.error(errorMessage(e, "Failed to load more posts"));
+      toast.error(errorMessage(e, t("community.loadMoreFailed")));
     } finally {
       setLoadingMore(false);
     }
@@ -81,14 +84,19 @@ export function useFeed() {
   const removeByAuthor = (authorId: string) => setPosts((prev) => prev.filter((p) => p.author.id !== authorId));
 
   const remove = async (p: Post) => {
-    const ok = await confirm({ title: "Delete this post?", message: "This cannot be undone.", confirmText: "Delete", danger: true });
+    const ok = await confirm({
+      title: t("community.deletePostTitle"),
+      message: t("community.cannotUndo"),
+      confirmText: t("common.delete"),
+      danger: true,
+    });
     if (!ok) return;
     try {
       await deletePost(p.id);
       setPosts((prev) => prev.filter((x) => x.id !== p.id));
-      toast.success("Post deleted");
+      toast.success(t("community.postDeleted"));
     } catch (e) {
-      toast.error(errorMessage(e, "Delete failed"));
+      toast.error(errorMessage(e, t("community.deleteFailed")));
     }
   };
 
@@ -107,7 +115,7 @@ export function useFeed() {
       updatePost(p.id, await togglePostLike(p.id));
     } catch {
       updatePost(p.id, prev);
-      toast.error("Couldn't update like");
+      toast.error(t("community.likeFailed"));
     }
   };
 

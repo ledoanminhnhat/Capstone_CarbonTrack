@@ -1,9 +1,13 @@
+"use client";
+
 import { categoryTextColor } from "@/constants/categories";
+import { useI18n } from "@/i18n/I18nProvider";
 import type { Activity } from "../types";
 import CategoryIcon from "./CategoryIcon";
 
 /** Icon Font Awesome (màu theo category) + tên activity, dùng trong các bảng. */
 export default function ActivityName({ activity, extra }: { activity: Activity; extra?: React.ReactNode }) {
+  const { tDyn } = useI18n();
   const color = categoryTextColor(activity.category);
   return (
     <span className="flex items-center gap-2.5">
@@ -13,7 +17,7 @@ export default function ActivityName({ activity, extra }: { activity: Activity; 
       >
         <CategoryIcon value={activity.activity} size={15} color={color} />
       </span>
-      {activity.activity}
+      {tDyn(`sub.${activity.activity}`, activity.activity)}
       {extra}
     </span>
   );

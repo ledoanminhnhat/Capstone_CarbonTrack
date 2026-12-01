@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/i18n/I18nProvider";
 
 const COLLAPSE_AT = 125;
 
 /** Caption kiểu Instagram: tên đậm + nội dung, dài thì "... more". */
 export default function PostCaption({ author, content }: { author: string; content: string }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   if (!content) return null;
   const long = content.length > COLLAPSE_AT;
@@ -16,7 +18,7 @@ export default function PostCaption({ author, content }: { author: string; conte
       {long && !open ? content.slice(0, COLLAPSE_AT).trimEnd() : content}
       {long && !open && (
         <button onClick={() => setOpen(true)} className="text-muted ml-1">
-          ... more
+          {t("community.more")}
         </button>
       )}
     </p>

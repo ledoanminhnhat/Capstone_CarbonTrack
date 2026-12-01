@@ -7,9 +7,11 @@ import { errorMessage } from "@/utils/error";
 import { monthlyGoalOf } from "@/utils/emission";
 import type { UserProfile } from "@/types";
 import { updateTracking } from "@/services/user.service";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Mục tiêu phát thải năm: nhập, xem trước mục tiêu tháng, lưu. */
 export function useTrackingSettings(profile: UserProfile | undefined, onUpdated: (p: UserProfile) => void) {
+  const t = useT();
   const toast = useToast();
   const [yearly, setYearly] = useState("");
   const [error, setError] = useState("");
@@ -27,7 +29,7 @@ export function useTrackingSettings(profile: UserProfile | undefined, onUpdated:
   const save = async () => {
     if (!valid || value < MIN_YEARLY_GOAL_KG || value > MAX_YEARLY_GOAL_KG) {
       setError(
-        `Yearly goal must be between ${MIN_YEARLY_GOAL_KG.toLocaleString()} and ${MAX_YEARLY_GOAL_KG.toLocaleString()} kg`
+        t("settings.goalRange", { min: MIN_YEARLY_GOAL_KG.toLocaleString(), max: MAX_YEARLY_GOAL_KG.toLocaleString() })
       );
       return;
     }
@@ -35,9 +37,9 @@ export function useTrackingSettings(profile: UserProfile | undefined, onUpdated:
     setSaving(true);
     try {
       onUpdated(await updateTracking(value));
-      toast.success("Yearly goal updated");
+      toast.success(t("settings.goalUpdated"));
     } catch (e) {
-      setError(errorMessage(e, "Save failed"));
+      setError(errorMessage(e, t("settings.saveFailed")));
     } finally {
       setSaving(false);
     }

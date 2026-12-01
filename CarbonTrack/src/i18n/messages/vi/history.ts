@@ -1,0 +1,45 @@
+import type { Messages } from "../../types";
+
+const history: Pick<Messages, "history"> = {
+  history: {
+    title: "Lịch sử hoạt động",
+    subtitle: "Mọi hoạt động bạn đã ghi, kèm lượng phát thải carbon.",
+    exported: "Đã xuất {n} hoạt động",
+    exportHint: "Xuất các hoạt động đang lọc ra file CSV",
+    exportCsv: "Xuất CSV",
+    emptyAll: "Chưa có hoạt động nào. Ghi hoạt động đầu tiên từ trang Tổng quan nhé!",
+    emptyFiltered: "Không có hoạt động nào khớp bộ lọc.",
+    totalEmissions: "Tổng phát thải",
+    activities: "Hoạt động",
+    logged: "đã ghi",
+    average: "Trung bình",
+    perActivity: "kg mỗi hoạt động",
+    highEmission: "Phát thải cao",
+    highUnit: "hoạt động ≥ {kg} kg",
+    detail: "Chi tiết",
+    search: "Tìm hoạt động...",
+    allCategory: "Tất cả danh mục",
+    allStatus: "Tất cả mức",
+    allTime: "Mọi thời gian",
+    reset: "Đặt lại",
+    resetAll: "Đặt lại tất cả",
+    filter: "Lọc hoạt động",
+    filterTitle: "Lọc hoạt động",
+    impactStatus: "Mức phát thải",
+    timeRange: "Khoảng thời gian",
+    done: "Xong",
+    chipCategory: "Danh mục:",
+    chipStatus: "Mức:",
+    chipMonth: "Tháng:",
+    csvHeaders: {
+      date: "Ngày",
+      category: "Danh mục",
+      activity: "Hoạt động",
+      detail: "Chi tiết",
+      co2: "CO2 (kg)",
+      status: "Mức",
+    },
+  },
+};
+
+export default history;

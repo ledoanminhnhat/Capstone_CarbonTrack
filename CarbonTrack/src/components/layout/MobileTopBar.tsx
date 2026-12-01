@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Avatar from "@/components/ui/Avatar";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useT } from "@/i18n/I18nProvider";
 
 /**
  * Thanh trên cùng trên mobile:
@@ -11,6 +12,7 @@ import { useCurrentUser } from "@/hooks/useCurrentUser";
  * hiệu ứng kính mờ (backdrop-blur-md) và bóng nhẹ.
  */
 export default function MobileTopBar() {
+  const t = useT();
   const user = useCurrentUser();
 
   return (
@@ -29,7 +31,7 @@ export default function MobileTopBar() {
         {/* Nút Avatar tròn chuẩn 100% */}
         <Link
           href="/settings"
-          aria-label="Settings"
+          aria-label={t("nav.settings")}
           className="w-9 h-9 rounded-full ring-2 ring-line-strong hover:ring-brand-500 transition-all active:scale-95 shadow-sm flex items-center justify-center shrink-0 overflow-hidden"
         >
           <Avatar id={user?.id} name={user?.name} avatarUrl={user?.avatarUrl} size="sm" />

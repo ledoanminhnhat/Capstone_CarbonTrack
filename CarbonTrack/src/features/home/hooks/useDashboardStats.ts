@@ -5,6 +5,7 @@ import type { Activity } from "@/features/activities/types";
 import { categoryColor } from "@/constants/categories";
 import { daysInMonth, isInMonth, monthKeyOf, monthLabel, uniqueMonthKeys } from "@/utils/date";
 import { percent, round1, sumCo2, sumCo2By } from "@/utils/emission";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export interface PieSlice {
   name: string;
@@ -15,6 +16,7 @@ export interface PieSlice {
 
 /** Số liệu Dashboard: thẻ thống kê theo tháng hiện tại, biểu đồ theo tháng đang chọn. */
 export function useDashboardStats(activities: Activity[], chartMonth: string, monthlyGoalKg: number) {
+  const { tDyn, locale } = useI18n();
   return useMemo(() => {
     const currentMonth = monthKeyOf();
 
@@ -22,7 +24,7 @@ export function useDashboardStats(activities: Activity[], chartMonth: string, mo
     const monthly = activities.filter((a) => isInMonth(a.date, currentMonth));
     const totalThisMonth = sumCo2(monthly);
     const highest = Object.entries(sumCo2By(monthly, (a) => a.category)).sort((a, b) => b[1] - a[1])[0];
-    const highestLabel = highest ? `${highest[0]} (${percent(highest[1], totalThisMonth)}%)` : "—";
+    const highestLabel = highest ? `${tDyn(`category.${highest[0]}`, highest[0])} (${percent(highest[1], totalThisMonth)}%)` : "—";
     // dương = còn lại, âm = đã vượt mục tiêu
     const remainingGoal = monthlyGoalKg - totalThisMonth;
 
@@ -30,7 +32,7 @@ export function useDashboardStats(activities: Activity[], chartMonth: string, mo
     const monthOptions = uniqueMonthKeys(
       activities.map((a) => a.date),
       [currentMonth]
-    ).map((m) => ({ label: m, value: m }));
+    ).map((m) => ({ label: monthLabel(m, locale), value: m }));
 
     // ----- Biểu đồ: theo tháng được chọn -----
     const selected = activities.filter((a) => isInMonth(a.date, chartMonth));
@@ -57,8 +59,8 @@ export function useDashboardStats(activities: Activity[], chartMonth: string, mo
       monthOptions,
       pieData,
       lineData,
-      chartMonthLabel: monthLabel(chartMonth),
+      chartMonthLabel: monthLabel(chartMonth, locale),
       recent: activities.slice(0, 3),
     };
-  }, [activities, chartMonth, monthlyGoalKg]);
+  }, [activities, chartMonth, monthlyGoalKg, tDyn, locale]);
 }

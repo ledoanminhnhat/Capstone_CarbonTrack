@@ -15,8 +15,10 @@ import RecentActivities from "@/features/home/components/RecentActivities";
 import EcoTip from "@/features/home/components/EcoTip";
 import GreetingClock from "@/features/home/components/GreetingClock";
 import LogActivityModal from "@/features/home/components/LogActivityModal";
+import { useT } from "@/i18n/I18nProvider";
 
 export default function HomePage() {
+  const t = useT();
   const user = useCurrentUser();
   const goal = useUserGoal();
   const { activities } = useActivities();
@@ -31,7 +33,7 @@ export default function HomePage() {
         {/* nút Log chỉ hiện từ sm trở lên (giữ như trước) */}
         <div className="hidden sm:block">
           <Button variant="gradient" onClick={() => setIsModalOpen(true)}>
-            <FaPlus size={16} className="mr-2" /> Log New Activity
+            <FaPlus size={16} className="mr-2" /> {t("home.logActivity")}
           </Button>
         </div>
       </header>

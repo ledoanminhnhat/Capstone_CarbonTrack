@@ -8,6 +8,7 @@ import { CATEGORIES, SUBCATEGORIES } from "@/constants/categories";
 import { errorMessage } from "@/utils/error";
 import type { AdminChallenge, MatchType } from "../types";
 import { createChallenge, deleteChallenge, getAdminChallenges } from "../services/challenge.service";
+import { useT } from "@/i18n/I18nProvider";
 
 const EMPTY_FORM = {
   title: "",
@@ -24,6 +25,7 @@ export const matchValuesFor = (t: MatchType) => (t === "CATEGORY" ? (CATEGORIES 
 
 /** Admin: danh sách + form tạo + xóa challenge. */
 export function useAdminChallenges() {
+  const t = useT();
   const toast = useToast();
   const confirm = useConfirm();
   const { data, setData, loading } = useAsync<AdminChallenge[]>(getAdminChallenges, [], []);
@@ -38,7 +40,7 @@ export function useAdminChallenges() {
   /** Trả về true nếu tạo thành công (để đóng modal). */
   const create = async (): Promise<boolean> => {
     if (!form.title.trim() || !form.description.trim() || !form.matchValue.trim()) {
-      setFormError("Please fill title, description and match value");
+      setFormError(t("adminChallenges.fillRequired"));
       return false;
     }
     setCreating(true);
@@ -47,10 +49,10 @@ export function useAdminChallenges() {
       const created = await createChallenge(form);
       setData((prev) => [...(prev ?? []), created]);
       setForm(EMPTY_FORM);
-      toast.success(`Created "${created.title}"`);
+      toast.success(t("adminChallenges.created", { title: created.title }));
       return true;
     } catch (e) {
-      setFormError(errorMessage(e, "Create failed"));
+      setFormError(errorMessage(e, t("adminChallenges.createFailed")));
       return false;
     } finally {
       setCreating(false);
@@ -59,18 +61,18 @@ export function useAdminChallenges() {
 
   const remove = async (c: AdminChallenge) => {
     const ok = await confirm({
-      title: "Delete challenge?",
-      message: `"${c.title}" will be removed for all users.`,
-      confirmText: "Delete",
+      title: t("adminChallenges.deleteTitle"),
+      message: t("adminChallenges.deleteMessage", { title: c.title }),
+      confirmText: t("common.delete"),
       danger: true,
     });
     if (!ok) return;
     try {
       await deleteChallenge(c.id);
       setData((prev) => (prev ?? []).filter((x) => x.id !== c.id));
-      toast.success("Challenge deleted");
+      toast.success(t("adminChallenges.deleted"));
     } catch (e) {
-      toast.error(errorMessage(e, "Delete failed"));
+      toast.error(errorMessage(e, t("adminChallenges.deleteFailed")));
     }
   };
 

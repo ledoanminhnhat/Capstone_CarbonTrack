@@ -2,40 +2,40 @@
 
 import { useEffect, useState } from "react";
 import { FaCloudSun, FaMoon, FaSun } from "react-icons/fa6";
-import { formatLongDate, getTimeOfDay, greeting, type TimeOfDay } from "@/utils/date";
+import { formatLongDate, getTimeOfDay, type TimeOfDay } from "@/utils/date";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /**
  * Lời chào + ngày giờ thời gian thực ở đầu Dashboard.
  * Tách riêng để chỉ component này render lại mỗi giây (không kéo cả trang + biểu đồ render lại).
  */
 export default function GreetingClock({ name }: { name?: string }) {
+  const { t, locale } = useI18n();
   // Ngày + Giờ thời gian thực + trạng thái buổi + lời chào (chỉ tính ở client)
-  const [today, setToday] = useState<{ date: string; time: string; period: TimeOfDay; greet: string }>({
+  const [today, setToday] = useState<{ date: string; time: string; period: TimeOfDay }>({
     date: "",
     time: "",
     period: "morning",
-    greet: "Hello",
   });
 
   useEffect(() => {
     const update = () => {
       const now = new Date();
       setToday({
-        date: formatLongDate(now),
-        time: now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true }),
+        date: formatLongDate(now, locale),
+        time: now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: locale === "en-US" }),
         period: getTimeOfDay(now),
-        greet: greeting(now),
       });
     };
     update();
     const interval = setInterval(update, 1000); // cập nhật mỗi giây
     return () => clearInterval(interval);
-  }, []);
+  }, [locale]);
 
   return (
     <div>
       <h2 className="text-2xl md:text-[1.75rem] font-extrabold text-ink m-0 mb-1">
-        {today.greet}, <span className="text-gradient-brand">{name || "there"}</span>!
+        {t(`home.greeting.${today.period}`)}, <span className="text-gradient-brand">{name || t("home.there")}</span>!
       </h2>
       <div className="flex items-center gap-2.5 text-muted text-[0.875rem] flex-wrap">
         <span>{today.date || " "}</span>

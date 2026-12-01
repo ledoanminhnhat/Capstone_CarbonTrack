@@ -15,12 +15,14 @@ import AdminChallengeFilterBar, {
   type ChallengeFilters,
 } from "./AdminChallengeFilterBar";
 import type { AdminChallenge } from "../types";
+import { useT } from "@/i18n/I18nProvider";
 
 /**
  * Trang Challenges của admin: màn chính là danh sách,
  * nút "New challenge" góc phải mở form tạo, bấm 1 dòng để xem chi tiết + người tham gia.
  */
 export default function AdminChallengeManager() {
+  const t = useT();
   const a = useAdminChallenges();
   const [creatingOpen, setCreatingOpen] = useState(false);
   const [viewing, setViewing] = useState<AdminChallenge | null>(null);
@@ -33,11 +35,11 @@ export default function AdminChallengeManager() {
   return (
     <div>
       <PageHeader
-        title="Challenge Management"
-        subtitle="Create and manage challenges for users."
+        title={t("adminChallenges.title")}
+        subtitle={t("adminChallenges.subtitle")}
         actions={
           <Button variant="gradient" onClick={() => setCreatingOpen(true)} className="gap-2">
-            <FaPlus size={13} /> New challenge
+            <FaPlus size={13} /> {t("adminChallenges.newChallenge")}
           </Button>
         }
       />
@@ -54,7 +56,7 @@ export default function AdminChallengeManager() {
       <Modal
         open={creatingOpen}
         onClose={() => setCreatingOpen(false)}
-        title="Create new challenge"
+        title={t("adminChallenges.createTitle")}
         maxWidth="max-w-[640px]"
         locked={a.creating}
       >

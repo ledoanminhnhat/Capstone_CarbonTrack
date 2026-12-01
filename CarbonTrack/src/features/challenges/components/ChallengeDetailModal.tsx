@@ -1,4 +1,7 @@
+"use client";
+
 import { FaStar, FaTrophy } from "react-icons/fa6";
+import { useI18n } from "@/i18n/I18nProvider";
 import Modal from "@/components/ui/Modal";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
@@ -19,6 +22,7 @@ export default function ChallengeDetailModal({
   onJoin: () => void;
   onClose: () => void;
 }) {
+  const { t, tDyn } = useI18n();
   if (!c) return null;
   const done = isCompleted(c);
 
@@ -29,7 +33,7 @@ export default function ChallengeDetailModal({
         <div>
           <h3 className="m-0 font-bold text-xl text-ink pr-8">{c.title}</h3>
           <Badge tone="brand" icon={<FaStar size={14} />} className="mt-1">
-            +{c.points} pts
+            {t("challenges.pts", { points: c.points })}
           </Badge>
         </div>
       </div>
@@ -38,9 +42,9 @@ export default function ChallengeDetailModal({
 
       <div className="bg-subtle rounded-xl p-4 mb-5 flex flex-col gap-2 text-sm">
         {[
-          ["What counts", whatCounts(c)],
-          ["Goal", `${c.target} times`],
-          ["Reward", `${c.points} points`],
+          [t("challenges.whatCounts"), whatCounts(c, t, tDyn)],
+          [t("challenges.goalLabel"), t("challenges.goalTimes", { n: c.target })],
+          [t("challenges.reward"), t("challenges.rewardPoints", { n: c.points })],
         ].map(([k, v]) => (
           <div key={k} className="flex justify-between">
             <span className="text-muted">{k}</span>
@@ -52,24 +56,24 @@ export default function ChallengeDetailModal({
       {c.joined ? (
         <>
           <div className="flex justify-between text-sm font-semibold mb-2">
-            <span className="text-muted">Progress</span>
+            <span className="text-muted">{t("challenges.progress")}</span>
             <span className={done ? "text-amber-600" : "text-brand-600"}>
               {c.progress}/{c.target}
               {done && (
                 <span className="inline-flex items-center gap-1 ml-1">
-                  · <FaTrophy size={12} /> Completed
+                  · <FaTrophy size={12} /> {t("challenges.completed")}
                 </span>
               )}
             </span>
           </div>
           <ProgressBar value={c.progress} max={c.target} done={done} />
           {!done && (
-            <p className="text-muted text-xs mt-3 mb-0">Log matching activities from the Dashboard to make progress.</p>
+            <p className="text-muted text-xs mt-3 mb-0">{t("challenges.progressHint")}</p>
           )}
         </>
       ) : (
         <Button variant="gradient" size="full" onClick={onJoin} disabled={joining}>
-          {joining ? "Joining..." : "Join Challenge"}
+          {joining ? t("challenges.joining") : t("challenges.join")}
         </Button>
       )}
     </Modal>

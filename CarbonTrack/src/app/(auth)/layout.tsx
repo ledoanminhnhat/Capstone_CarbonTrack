@@ -1,4 +1,8 @@
+"use client";
+
 import Image from "next/image";
+import { useT } from "@/i18n/I18nProvider";
+import LanguageSwitcher from "@/i18n/LanguageSwitcher";
 import { FaEarthAsia, FaTrophy } from "react-icons/fa6";
 
 export default function AuthLayout({
@@ -6,6 +10,7 @@ export default function AuthLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const t = useT();
   return (
     <div className="flex min-h-screen w-full">
       {/* FORM — bên trái */}
@@ -14,7 +19,8 @@ export default function AuthLayout({
           {/* Logo */}
           <div className="flex items-center gap-2 mb-10">
             <Image src="/assets/logo.png" alt="CarbonTrack" width={36} height={36} />
-            <span className="text-xl font-extrabold text-gradient-brand">CarbonTrack</span>
+            <span className="text-xl font-extrabold text-gradient-brand flex-1">CarbonTrack</span>
+            <LanguageSwitcher />
           </div>
           {children}
         </div>
@@ -39,25 +45,24 @@ export default function AuthLayout({
         {/* Nội dung */}
         <div className="relative z-10 flex flex-col justify-center px-14 text-white">
           <h2 className="text-5xl font-extrabold leading-tight mb-5">
-            Track.<br />Reduce.<br />Grow.
+            {t("authLayout.headline1")}<br />{t("authLayout.headline2")}<br />{t("authLayout.headline3")}
           </h2>
           <p className="text-white/85 text-lg max-w-sm">
-            Measure your carbon footprint, build greener habits, and watch your
-            impact shrink — one activity at a time.
+            {t("authLayout.tagline")}
           </p>
 
           <div className="flex gap-8 mt-12">
             <div>
               <div className="text-3xl font-extrabold">4</div>
-              <div className="text-white/80 text-sm">categories</div>
+              <div className="text-white/80 text-sm">{t("authLayout.categories")}</div>
             </div>
             <div>
               <FaEarthAsia size={30} className="mb-1" />
-              <div className="text-white/80 text-sm">lower CO₂</div>
+              <div className="text-white/80 text-sm">{t("authLayout.lowerCo2")}</div>
             </div>
             <div>
               <FaTrophy size={30} className="mb-1" />
-              <div className="text-white/80 text-sm">challenges</div>
+              <div className="text-white/80 text-sm">{t("authLayout.challenges")}</div>
             </div>
           </div>
         </div>

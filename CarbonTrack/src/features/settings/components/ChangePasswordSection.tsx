@@ -9,6 +9,7 @@ import { MIN_PASSWORD_LENGTH } from "@/features/auth/validation";
 import { useChangePassword } from "../hooks/useChangePassword";
 import SettingsSection from "./SettingsSection";
 import SettingsAside, { SettingsLayout } from "./SettingsAside";
+import { useT } from "@/i18n/I18nProvider";
 
 function Check({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   return (
@@ -30,6 +31,7 @@ export default function ChangePasswordSection({
   hasPassword: boolean;
   onPasswordSet?: () => void;
 }) {
+  const t = useT();
   const f = useChangePassword(hasPassword, onPasswordSet);
   const longEnough = f.next.length >= MIN_PASSWORD_LENGTH;
   const matches = !!f.next && f.next === f.confirm;
@@ -39,45 +41,41 @@ export default function ChangePasswordSection({
   return (
     <SettingsLayout
       main={
-        <SettingsSection icon={<FaLock size={16} />} iconCls="text-sky-600 bg-sky-50" title={hasPassword ? "Change Password" : "Set Password"}>
+        <SettingsSection icon={<FaLock size={16} />} iconCls="text-sky-600 bg-sky-50" title={hasPassword ? t("settings.changePassword") : t("settings.setPasswordTitle")}>
           {hasPassword ? (
-            <FormField label="Current password">
+            <FormField label={t("settings.currentPassword")}>
               <PasswordInput value={f.current} onChange={(e) => f.setCurrent(e.target.value)} autoComplete="current-password" />
             </FormField>
           ) : (
             <Alert tone="info">
-              You signed up with Google, so your account has no password yet. Set one to also log in with your email and
-              password.
+              {t("settings.googleNoPassword")}
             </Alert>
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <FormField label="New password">
+            <FormField label={t("settings.newPassword")}>
               <PasswordInput value={f.next} onChange={(e) => f.setNext(e.target.value)} autoComplete="new-password" />
             </FormField>
-            <FormField label="Confirm new password">
+            <FormField label={t("settings.confirmNew")}>
               <PasswordInput value={f.confirm} onChange={(e) => f.setConfirm(e.target.value)} autoComplete="new-password" />
             </FormField>
           </div>
           <Alert>{f.error}</Alert>
           <div className="flex justify-end">
             <Button variant="gradient" size="sm" className="px-6" onClick={f.submit} disabled={!canSubmit}>
-              {f.saving ? "Saving..." : hasPassword ? "Change password" : "Set password"}
+              {f.saving ? t("common.saving") : hasPassword ? t("settings.changePasswordBtn") : t("settings.setPasswordBtn")}
             </Button>
           </div>
         </SettingsSection>
       }
       aside={
-        <SettingsAside title="Password requirements" icon={<FaShieldHalved size={14} />}>
+        <SettingsAside title={t("settings.requirements")} icon={<FaShieldHalved size={14} />}>
           <ul className="m-0 p-0 list-none flex flex-col gap-2.5">
-            <Check ok={longEnough}>At least {MIN_PASSWORD_LENGTH} characters</Check>
-            <Check ok={matches}>New passwords match</Check>
-            {hasPassword && <Check ok={different}>Different from current password</Check>}
+            <Check ok={longEnough}>{t("settings.reqLength", { min: MIN_PASSWORD_LENGTH })}</Check>
+            <Check ok={matches}>{t("settings.reqMatch")}</Check>
+            {hasPassword && <Check ok={different}>{t("settings.reqDifferent")}</Check>}
           </ul>
           <p className="m-0 mt-4 pt-4 border-t border-line text-muted text-xs leading-relaxed">
-            Tip: mix letters, numbers and symbols.{" "}
-            {hasPassword
-              ? "After changing, use the new password next time you log in."
-              : "You can keep using Google sign-in after setting a password."}
+            {t("settings.tip")} {hasPassword ? t("settings.tipChanged") : t("settings.tipGoogle")}
           </p>
         </SettingsAside>
       }

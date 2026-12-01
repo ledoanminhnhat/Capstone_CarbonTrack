@@ -6,6 +6,7 @@ import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { errorMessage } from "@/utils/error";
 import type { Comment } from "../types";
 import { addComment, deleteComment, getComments, toggleCommentLike } from "../services/community.service";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Đang trả lời ai: reply luôn gắn vào comment gốc (chỉ 2 tầng). */
 export interface ReplyTarget {
@@ -19,6 +20,7 @@ export interface ReplyTarget {
  * Reply 2 tầng: comment gốc -> các reply, reply mặc định thu gọn.
  */
 export function useComments(postId: string, preview: Comment[], onCountChange: (delta: number) => void) {
+  const t = useT();
   const toast = useToast();
   const confirm = useConfirm();
   const [comments, setComments] = useState<Comment[]>(preview);
@@ -46,7 +48,7 @@ export function useComments(postId: string, preview: Comment[], onCountChange: (
       setExpanded(true);
       return true;
     } catch (e) {
-      toast.error(errorMessage(e, "Failed to load comments"));
+      toast.error(errorMessage(e, t("community.loadCommentsFailed")));
       return false;
     } finally {
       setLoadingAll(false);
@@ -93,7 +95,7 @@ export function useComments(postId: string, preview: Comment[], onCountChange: (
       setReplyTo(null);
       onCountChange(1);
     } catch (e) {
-      toast.error(errorMessage(e, "Failed to comment"));
+      toast.error(errorMessage(e, t("community.commentFailed")));
     } finally {
       setSending(false);
     }
@@ -102,9 +104,9 @@ export function useComments(postId: string, preview: Comment[], onCountChange: (
   const remove = async (c: Comment) => {
     const isRoot = !c.parentId;
     const ok = await confirm({
-      title: "Delete this comment?",
-      message: isRoot && c.replyCount > 0 ? "Its replies will be deleted too." : undefined,
-      confirmText: "Delete",
+      title: t("community.deleteCommentTitle"),
+      message: isRoot && c.replyCount > 0 ? t("community.deleteCommentReplies") : undefined,
+      confirmText: t("common.delete"),
       danger: true,
     });
     if (!ok) return;
@@ -115,7 +117,7 @@ export function useComments(postId: string, preview: Comment[], onCountChange: (
       if (replyTo?.parentId === c.id) setReplyTo(null);
       onCountChange(-(r?.deleted ?? 1));
     } catch (e) {
-      toast.error(errorMessage(e, "Delete failed"));
+      toast.error(errorMessage(e, t("community.deleteFailed")));
     }
   };
 
@@ -127,7 +129,7 @@ export function useComments(postId: string, preview: Comment[], onCountChange: (
       patch(c.id, { likeCount: r.likeCount, likedByMe: r.likedByMe });
     } catch {
       patch(c.id, prev);
-      toast.error("Couldn't update like");
+      toast.error(t("community.likeFailed"));
     }
   };
 

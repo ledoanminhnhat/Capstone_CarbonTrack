@@ -11,20 +11,22 @@ import JoinedChallengeCard from "./JoinedChallengeCard";
 import AvailableChallengeCard from "./AvailableChallengeCard";
 import ChallengeDetailModal from "./ChallengeDetailModal";
 import { FaTrophy } from "react-icons/fa6";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Trang Challenges của user thường. */
 export default function UserChallenges() {
+  const t = useT();
   const { loading, inProgress, completed, available, pointsEarned, join, joiningId } = useChallenges();
   const [selected, setSelected] = useState<ChallengeView | null>(null);
 
-  if (loading) return <Loading text="Loading challenges..." />;
+  if (loading) return <Loading text={t("challenges.loading")} />;
 
   return (
     <div className="flex flex-col gap-8">
       <div>
         <PageHeader
-          title="Challenges"
-          subtitle="Join a challenge, log matching activities, and earn points automatically."
+          title={t("challenges.title")}
+          subtitle={t("challenges.subtitle")}
         />
         <ChallengeStats
           inProgress={inProgress.length}
@@ -35,9 +37,9 @@ export default function UserChallenges() {
       </div>
 
       <section>
-        <SectionTitle count={inProgress.length}>In progress</SectionTitle>
+        <SectionTitle count={inProgress.length}>{t("challenges.inProgress")}</SectionTitle>
         {inProgress.length === 0 ? (
-          <EmptyState dashed>No challenge in progress yet. Pick one below to get started!</EmptyState>
+          <EmptyState dashed>{t("challenges.noneInProgress")}</EmptyState>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {inProgress.map((c) => (
@@ -50,7 +52,7 @@ export default function UserChallenges() {
       {completed.length > 0 && (
         <section>
           <SectionTitle count={completed.length}>
-            <FaTrophy className="text-amber-500" size={16} /> Completed
+            <FaTrophy className="text-amber-500" size={16} /> {t("challenges.completed")}
           </SectionTitle>
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
             {completed.map((c) => (
@@ -61,9 +63,9 @@ export default function UserChallenges() {
       )}
 
       <section>
-        <SectionTitle count={available.length}>More challenges</SectionTitle>
+        <SectionTitle count={available.length}>{t("challenges.more")}</SectionTitle>
         {available.length === 0 ? (
-          <EmptyState dashed>You&apos;ve joined every available challenge. Nice work!</EmptyState>
+          <EmptyState dashed>{t("challenges.allJoined")}</EmptyState>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {available.map((c) => (

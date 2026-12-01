@@ -10,6 +10,7 @@ import type { ChallengeView } from "@/features/challenges/types";
 import { getChallenges } from "@/features/challenges/services/challenge.service";
 import type { Recommendation, RecommendationResponse } from "../types";
 import { applyRecommendation, getRecommendations } from "../services/recommendation.service";
+import { useT } from "@/i18n/I18nProvider";
 
 export type Period = "month" | "all";
 export type SortKey = "saving" | "difficulty";
@@ -18,6 +19,7 @@ const DIFF_ORDER = { EASY: 0, MEDIUM: 1, HARD: 2 };
 
 /** Gợi ý + challenge đã tham gia; lọc theo kỳ, sắp xếp, biến gợi ý thành challenge. */
 export function useRecommendations() {
+  const t = useT();
   const toast = useToast();
   const [period, setPeriod] = useState<Period>("month");
   const [sortBy, setSortBy] = useState<SortKey>("saving");
@@ -58,9 +60,9 @@ export function useRecommendations() {
       const res = await applyRecommendation(r.id);
       const fresh = await getChallenges();
       setData((d) => (d ? { ...d, challenges: fresh } : d));
-      toast.success(`Challenge started: ${res.title}`);
+      toast.success(t("recommendations.started", { title: res.title }));
     } catch (e) {
-      toast.error(errorMessage(e, "Failed to start challenge"));
+      toast.error(errorMessage(e, t("recommendations.startFailed")));
     } finally {
       setApplyingId("");
     }
@@ -75,7 +77,7 @@ export function useRecommendations() {
   return {
     period,
     setPeriod,
-    periodLabel: period === "month" ? "this month" : "all time",
+    periodLabel: period === "month" ? t("recommendations.periodMonth") : t("recommendations.periodAll"),
     sortBy,
     setSortBy,
     rec,

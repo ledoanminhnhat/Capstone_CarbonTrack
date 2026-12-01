@@ -1,4 +1,7 @@
+"use client";
+
 import { useMemo } from "react";
+import { useI18n } from "@/i18n/I18nProvider";
 import Link from "next/link";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { categoryColor } from "@/constants/categories";
@@ -18,6 +21,7 @@ export default function FootprintDrivers({
   after: number;
   savingPct: number;
 }) {
+  const { t, tDyn } = useI18n();
   const donut = useMemo(() => {
     let acc = 0;
     const stops = breakdown.map((b) => {
@@ -30,8 +34,8 @@ export default function FootprintDrivers({
 
   return (
     <div className="bg-surface rounded-2xl shadow-card p-6 flex flex-col self-start">
-      <SectionTitle className="mb-6" subtitle={`${userName ? `${userName}'s` : "Your"} emissions by category`}>
-        Footprint Drivers
+      <SectionTitle className="mb-6" subtitle={userName ? t("recommendations.driversSubNamed", { name: userName }) : t("recommendations.driversSubYou")}>
+        {t("recommendations.driversTitle")}
       </SectionTitle>
 
       <div className="flex justify-center mb-6">
@@ -50,14 +54,14 @@ export default function FootprintDrivers({
             <div className="flex items-center justify-between text-[0.9rem]">
               <span className="flex items-center gap-2 text-ink font-semibold">
                 <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: categoryColor(b.category) }} />
-                {b.category}
+                {tDyn(`category.${b.category}`, b.category)}
               </span>
               <span className="text-muted">
                 {b.co2} kg · <span className="text-ink font-semibold">{b.percent}%</span>
               </span>
             </div>
             <div className="pl-[18px] text-[0.8rem] text-muted">
-              ↳ {b.topSub} ({b.topSubPercent}%)
+              ↳ {tDyn(`sub.${b.topSub}`, b.topSub)} ({b.topSubPercent}%)
             </div>
           </div>
         ))}
@@ -65,8 +69,8 @@ export default function FootprintDrivers({
 
       <div className="mt-6 pt-5 border-t border-line">
         <div className="flex justify-between text-[0.8rem] font-semibold mb-2">
-          <span className="text-muted">Now {totalCo2.toFixed(1)} kg</span>
-          <span className="text-brand-600">After plan {after} kg</span>
+          <span className="text-muted">{t("recommendations.now", { kg: totalCo2.toFixed(1) })}</span>
+          <span className="text-brand-600">{t("recommendations.afterPlan", { kg: after })}</span>
         </div>
         <div className="h-2.5 w-full bg-brand-100 rounded-full overflow-hidden">
           <div className="h-full bg-gradient-leaf" style={{ width: `${100 - savingPct}%` }} />
@@ -74,7 +78,7 @@ export default function FootprintDrivers({
       </div>
 
       <Link href="/history" className="mt-6 text-brand-600 text-[0.85rem] font-semibold no-underline hover:underline text-center">
-        See all data →
+        {t("recommendations.seeAll")}
       </Link>
     </div>
   );

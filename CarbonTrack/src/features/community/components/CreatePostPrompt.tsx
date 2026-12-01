@@ -6,9 +6,11 @@ import type { AuthUser } from "@/types";
 import type { Post } from "../types";
 import AuthorAvatar from "./AuthorAvatar";
 import CreatePostModal from "./CreatePostModal";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Ô "What green thing…" trên đầu feed; bấm vào mở modal Create new post. */
 export default function CreatePostPrompt({ me, onPosted }: { me: AuthUser; onPosted: (p: Post) => void }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
 
   return (
@@ -19,12 +21,12 @@ export default function CreatePostPrompt({ me, onPosted }: { me: AuthUser; onPos
           onClick={() => setOpen(true)}
           className="flex-1 text-left text-muted text-[0.9rem] bg-subtle hover:bg-soft rounded-full px-4 py-2.5 transition-colors"
         >
-          What green thing did you do today, {me.name.split(" ")[0]}?
+          {t("community.prompt", { name: me.name.split(" ")[0] })}
         </button>
         <button
           onClick={() => setOpen(true)}
           className="w-10 h-10 rounded-full flex items-center justify-center text-brand-600 hover:bg-brand-50"
-          aria-label="Add photos"
+          aria-label={t("community.addPhotos")}
         >
           <FaRegImages size={19} />
         </button>

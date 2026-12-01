@@ -9,6 +9,7 @@ import { DEFAULT_YEARLY_GOAL_KG, MAX_YEARLY_GOAL_KG, MIN_YEARLY_GOAL_KG } from "
 import { round1 } from "@/utils/emission";
 import type { UserProfile } from "@/types";
 import { useTrackingSettings } from "../hooks/useTrackingSettings";
+import { useI18n } from "@/i18n/I18nProvider";
 import SettingsSection from "./SettingsSection";
 import SettingsAside, { AsideRow, SettingsLayout } from "./SettingsAside";
 
@@ -22,22 +23,23 @@ export default function TrackingSection({
   profile?: UserProfile;
   onUpdated: (p: UserProfile) => void;
 }) {
-  const t = useTrackingSettings(profile, onUpdated);
-  const yearly = Number(t.yearly) || 0;
+  const { t } = useI18n();
+  const tr = useTrackingSettings(profile, onUpdated);
+  const yearly = Number(tr.yearly) || 0;
 
   return (
     <SettingsLayout
       main={
-        <SettingsSection icon={<FaBullseye size={16} />} iconCls="text-amber-500 bg-amber-50" title="Yearly emission goal">
-          <FormField label="Goal for one year">
+        <SettingsSection icon={<FaBullseye size={16} />} iconCls="text-amber-500 bg-amber-50" title={t("settings.goalTitle")}>
+          <FormField label={t("settings.goalForYear")}>
             <div className="relative">
               <Input
                 type="number"
                 min={MIN_YEARLY_GOAL_KG}
                 max={MAX_YEARLY_GOAL_KG}
                 step={50}
-                value={t.yearly}
-                onChange={(e) => t.setYearly(e.target.value)}
+                value={tr.yearly}
+                onChange={(e) => tr.setYearly(e.target.value)}
                 className="pr-24 text-lg font-semibold"
               />
               <span className="absolute right-4 top-1/2 -translate-y-1/2 text-muted text-sm pointer-events-none">kg CO₂e</span>
@@ -45,12 +47,12 @@ export default function TrackingSection({
           </FormField>
 
           <div>
-            <p className="m-0 mb-2 text-muted text-[0.8rem] font-semibold">Quick presets</p>
+            <p className="m-0 mb-2 text-muted text-[0.8rem] font-semibold">{t("settings.presets")}</p>
             <div className="flex flex-wrap gap-2">
               {PRESETS.map((v) => (
                 <button
                   key={v}
-                  onClick={() => t.setYearly(String(v))}
+                  onClick={() => tr.setYearly(String(v))}
                   className={`px-3 py-1.5 rounded-lg border text-[0.85rem] font-semibold transition-colors ${
                     yearly === v
                       ? "border-brand-500 bg-brand-50 text-brand-700"
@@ -58,43 +60,44 @@ export default function TrackingSection({
                   }`}
                 >
                   {v.toLocaleString()} kg
-                  {v === DEFAULT_YEARLY_GOAL_KG && <span className="ml-1 font-normal">(default)</span>}
+                  {v === DEFAULT_YEARLY_GOAL_KG && <span className="ml-1 font-normal">{t("settings.default")}</span>}
                 </button>
               ))}
             </div>
           </div>
 
-          <Alert>{t.error}</Alert>
+          <Alert>{tr.error}</Alert>
           <div className="flex justify-end gap-3">
             <Button
               variant="outline"
               size="sm"
-              onClick={() => profile && t.setYearly(String(profile.yearlyGoalKg))}
-              disabled={!t.dirty || t.saving}
+              onClick={() => profile && tr.setYearly(String(profile.yearlyGoalKg))}
+              disabled={!tr.dirty || tr.saving}
             >
-              Reset
+              {t("settings.reset")}
             </Button>
-            <Button variant="gradient" size="sm" className="px-6" onClick={t.save} disabled={t.saving || !t.dirty}>
-              {t.saving ? "Saving..." : "Save goal"}
+            <Button variant="gradient" size="sm" className="px-6" onClick={tr.save} disabled={tr.saving || !tr.dirty}>
+              {tr.saving ? t("common.saving") : t("settings.saveGoal")}
             </Button>
           </div>
         </SettingsSection>
       }
       aside={
         <>
-          <SettingsAside title="Your goal at a glance" icon={<FaCalendarDays size={14} />}>
-            <AsideRow label="Per year">{yearly.toLocaleString()} kg</AsideRow>
-            <AsideRow label="Per month (÷ 12)">{round1(t.monthlyPreview).toLocaleString()} kg</AsideRow>
-            <AsideRow label="Per day (÷ 365)">{round1(yearly / 365).toLocaleString()} kg</AsideRow>
-            <AsideRow label="In tons">{(yearly / 1000).toFixed(2)} t</AsideRow>
+          <SettingsAside title={t("settings.atAGlance")} icon={<FaCalendarDays size={14} />}>
+            <AsideRow label={t("settings.perYear")}>{yearly.toLocaleString()} kg</AsideRow>
+            <AsideRow label={t("settings.perMonth")}>{round1(tr.monthlyPreview).toLocaleString()} kg</AsideRow>
+            <AsideRow label={t("settings.perDay")}>{round1(yearly / 365).toLocaleString()} kg</AsideRow>
+            <AsideRow label={t("settings.inTons")}>{(yearly / 1000).toFixed(2)} t</AsideRow>
           </SettingsAside>
-          <SettingsAside title="How it's used" icon={<FaCircleInfo size={14} />}>
+          <SettingsAside title={t("settings.howUsed")} icon={<FaCircleInfo size={14} />}>
             <ul className="m-0 pl-4 text-muted text-[0.85rem] leading-relaxed flex flex-col gap-1.5">
               <li>
-                <b className="text-ink">Remaining goal</b> on the Dashboard uses the monthly goal.
+                <b className="text-ink">{t("settings.howRemainingBold")}</b>
+                {t("settings.howRemaining")}
               </li>
-              <li>The dashed line on the Emissions Trend chart is the daily goal.</li>
-              <li>The card turns red when you go over this month&apos;s goal.</li>
+              <li>{t("settings.howDashed")}</li>
+              <li>{t("settings.howRed")}</li>
             </ul>
           </SettingsAside>
         </>

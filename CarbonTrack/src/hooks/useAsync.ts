@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { errorMessage } from "@/utils/error";
+import { tStatic } from "@/i18n/I18nProvider";
 
 /**
  * Tải dữ liệu bất đồng bộ: trả về data / loading / error / reload / setData.
@@ -24,7 +25,7 @@ export function useAsync<T>(fn: () => Promise<T>, deps: React.DependencyList = [
     try {
       setData(await fnRef.current());
     } catch (e) {
-      if (!silent) setError(errorMessage(e, "Failed to load data"));
+      if (!silent) setError(errorMessage(e, tStatic("ui.loadFailed")));
     } finally {
       if (!silent) setLoading(false);
     }

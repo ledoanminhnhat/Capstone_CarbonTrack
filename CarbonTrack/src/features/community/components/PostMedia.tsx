@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { FaHeart, FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import { useDoubleTapLike } from "../hooks/useDoubleTapLike";
+import { useI18n } from "@/i18n/I18nProvider";
 
 /** Tim trắng bật lên giữa ảnh khi double-click. */
 function HeartBurst({ k }: { k: number }) {
@@ -21,6 +22,7 @@ function HeartBurst({ k }: { k: number }) {
 
 /** Ảnh dạng carousel vuông: mũi tên, chấm vị trí, double-click để like. */
 export function ImageCarousel({ urls, liked, onLike }: { urls: string[]; liked: boolean; onLike: () => void }) {
+  const { t } = useI18n();
   const [i, setI] = useState(0);
   const { heartKey, handlers } = useDoubleTapLike(liked, onLike);
   const many = urls.length > 1;
@@ -42,7 +44,7 @@ export function ImageCarousel({ urls, liked, onLike }: { urls: string[]; liked: 
             <button
               onClick={() => setI(i - 1)}
               className="absolute left-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/85 text-gray-800 flex items-center justify-center shadow hover:bg-white"
-              aria-label="Previous image"
+              aria-label={t("community.prevImage")}
             >
               <FaChevronLeft size={12} />
             </button>
@@ -51,7 +53,7 @@ export function ImageCarousel({ urls, liked, onLike }: { urls: string[]; liked: 
             <button
               onClick={() => setI(i + 1)}
               className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/85 text-gray-800 flex items-center justify-center shadow hover:bg-white"
-              aria-label="Next image"
+              aria-label={t("community.nextImage")}
             >
               <FaChevronRight size={12} />
             </button>
@@ -67,7 +69,7 @@ export function ImageCarousel({ urls, liked, onLike }: { urls: string[]; liked: 
             <button
               key={url}
               onClick={() => setI(idx)}
-              aria-label={`Image ${idx + 1}`}
+              aria-label={t("community.imageN", { n: idx + 1 })}
               className={`w-1.5 h-1.5 rounded-full transition-colors ${idx === i ? "bg-white" : "bg-white/50"}`}
             />
           ))}
@@ -81,6 +83,7 @@ const TEXT_CLAMP = 280;
 
 /** Bài chỉ có chữ: thẻ gradient vuông, chữ to ở giữa; dài quá thì "Read more" để mở hết. */
 export function TextPostCard({ content, liked, onLike }: { content: string; liked: boolean; onLike: () => void }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
   const { heartKey, handlers } = useDoubleTapLike(liked, onLike);
   const long = content.length > TEXT_CLAMP;
@@ -102,7 +105,7 @@ export function TextPostCard({ content, liked, onLike }: { content: string; like
       </p>
       {long && (
         <button onClick={() => setOpen((v) => !v)} className="mt-4 text-white/90 text-sm font-semibold underline">
-          {open ? "Show less" : "Read more"}
+          {open ? t("community.showLess") : t("community.readMore")}
         </button>
       )}
       <HeartBurst k={heartKey} />

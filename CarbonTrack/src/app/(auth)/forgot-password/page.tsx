@@ -8,9 +8,11 @@ import Button from "@/components/ui/Button";
 import Alert from "@/components/ui/Alert";
 import { errorMessage } from "@/utils/error";
 import { forgotPassword } from "@/features/auth/services/auth.service";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Quên mật khẩu: nhập email → backend gửi link đặt lại (nếu email có tài khoản). */
 export default function ForgotPasswordPage() {
+  const t = useT();
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -24,7 +26,7 @@ export default function ForgotPasswordPage() {
       await forgotPassword(email.trim());
       setSent(true);
     } catch (err) {
-      setError(errorMessage(err, "Something went wrong. Please try again."));
+      setError(errorMessage(err, t("forgot.failed")));
     } finally {
       setLoading(false);
     }
@@ -36,14 +38,15 @@ export default function ForgotPasswordPage() {
         <div className="w-14 h-14 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
           <FaEnvelopeCircleCheck size={24} />
         </div>
-        <h1 className="text-3xl font-extrabold text-ink mb-2">Check your email</h1>
+        <h1 className="text-3xl font-extrabold text-ink mb-2">{t("forgot.sentTitle")}</h1>
         <p className="text-muted mb-2">
-          If an account exists for <strong className="text-ink">{email.trim()}</strong>, we&apos;ve sent a link to
-          reset your password. It expires in 30 minutes.
+          {t("forgot.sentBefore")}
+          <strong className="text-ink">{email.trim()}</strong>
+          {t("forgot.sentAfter")}
         </p>
-        <p className="text-muted text-sm mb-8">Didn&apos;t get it? Check your spam folder, or try again in a minute.</p>
+        <p className="text-muted text-sm mb-8">{t("forgot.notReceived")}</p>
         <Button variant="outline" size="full" onClick={() => setSent(false)}>
-          Use a different email
+          {t("forgot.differentEmail")}
         </Button>
         <BackToLogin />
       </div>
@@ -53,12 +56,12 @@ export default function ForgotPasswordPage() {
   return (
     <div className="w-full">
       <h1 className="text-3xl font-extrabold text-ink mb-1 flex items-center gap-3">
-        Forgot password? <FaKey className="text-amber-400" size={24} />
+        {t("forgot.title")} <FaKey className="text-amber-400" size={24} />
       </h1>
-      <p className="text-muted mb-8">Enter your email and we&apos;ll send you a link to reset it.</p>
+      <p className="text-muted mb-8">{t("forgot.subtitle")}</p>
 
       <form className="flex flex-col" onSubmit={submit}>
-        <label className="text-sm font-medium text-ink mb-1">Email</label>
+        <label className="text-sm font-medium text-ink mb-1">{t("common.email")}</label>
         <div className="mb-5">
           <Input
             type="email"
@@ -73,7 +76,7 @@ export default function ForgotPasswordPage() {
         <Alert className="mb-3">{error}</Alert>
 
         <Button type="submit" variant="gradient" size="full" disabled={loading}>
-          {loading ? "Sending..." : "Send reset link"}
+          {loading ? t("forgot.sending") : t("forgot.submit")}
         </Button>
       </form>
 
@@ -83,10 +86,11 @@ export default function ForgotPasswordPage() {
 }
 
 function BackToLogin() {
+  const t = useT();
   return (
     <p className="text-center mt-8 text-sm">
       <Link href="/login" className="text-brand-600 font-semibold hover:underline inline-flex items-center gap-1.5">
-        <FaArrowLeft size={12} /> Back to login
+        <FaArrowLeft size={12} /> {t("forgot.backToLogin")}
       </Link>
     </p>
   );

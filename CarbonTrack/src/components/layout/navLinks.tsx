@@ -8,21 +8,24 @@ import {
   FaUsers,
 } from "react-icons/fa6";
 
+export type NavKey = "home" | "history" | "challenges" | "community" | "recommendations" | "settings" | "admin";
+
 export interface NavLink {
-  name: string;
+  /** key dịch: t(`nav.${key}`) */
+  key: NavKey;
   href: string;
   icon: React.ReactNode;
 }
 
 /** Danh sách trang dùng chung cho Sidebar (desktop) và thanh dưới đáy (mobile). */
 export const NAV = {
-  home: { name: "Dashboard", href: "/home", icon: <FaChartPie size={18} /> },
-  history: { name: "History", href: "/history", icon: <FaClockRotateLeft size={18} /> },
-  challenges: { name: "Challenges", href: "/challenges", icon: <FaTrophy size={18} /> },
-  community: { name: "Community", href: "/community", icon: <FaUsers size={18} /> },
-  recommendations: { name: "Recommendations", href: "/recommendations", icon: <FaRegLightbulb size={18} /> },
-  settings: { name: "Settings", href: "/settings", icon: <FaGear size={18} /> },
-  admin: { name: "Admin", href: "/admin", icon: <FaUserShield size={18} /> },
+  home: { key: "home", href: "/home", icon: <FaChartPie size={18} /> },
+  history: { key: "history", href: "/history", icon: <FaClockRotateLeft size={18} /> },
+  challenges: { key: "challenges", href: "/challenges", icon: <FaTrophy size={18} /> },
+  community: { key: "community", href: "/community", icon: <FaUsers size={18} /> },
+  recommendations: { key: "recommendations", href: "/recommendations", icon: <FaRegLightbulb size={18} /> },
+  settings: { key: "settings", href: "/settings", icon: <FaGear size={18} /> },
+  admin: { key: "admin", href: "/admin", icon: <FaUserShield size={18} /> },
 } satisfies Record<string, NavLink>;
 
 /** Thứ tự trên Sidebar. */

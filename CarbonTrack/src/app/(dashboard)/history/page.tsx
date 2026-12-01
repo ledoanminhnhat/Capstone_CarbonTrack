@@ -13,23 +13,25 @@ import { exportHistoryCsv } from "@/features/history/utils/exportHistory";
 import HistoryStats from "@/features/history/components/HistoryStats";
 import HistoryFilterBar from "@/features/history/components/HistoryFilterBar";
 import HistoryTable from "@/features/history/components/HistoryTable";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function HistoryPage() {
+  const { t, tDyn } = useI18n();
   const toast = useToast();
   const { activities, loading } = useActivities();
   const { filters, set, filtered, monthOptions, stats } = useHistoryFilters(activities);
   const pager = usePagination(filtered, PAGE_SIZE.history, filters);
 
   const handleExport = () => {
-    exportHistoryCsv(filtered);
-    toast.success(`Exported ${filtered.length} activities`);
+    exportHistoryCsv(filtered, t, tDyn);
+    toast.success(t("history.exported", { n: filtered.length }));
   };
 
   return (
     <div>
       <PageHeader
-        title="History Activity"
-        subtitle="Every activity you've logged, with its carbon footprint."
+        title={t("history.title")}
+        subtitle={t("history.subtitle")}
       />
 
       <HistoryStats {...stats} />
@@ -45,12 +47,12 @@ export default function HistoryPage() {
               variant="outline"
               onClick={handleExport}
               disabled={filtered.length === 0}
-              title="Export the filtered activities as CSV"
-              aria-label="Export CSV"
+              title={t("history.exportHint")}
+              aria-label={t("history.exportCsv")}
               className="h-11 w-11 md:w-auto !p-0 md:!px-3.5 gap-2 !text-sm"
             >
               <FaFileArrowDown size={15} className="text-brand-600" />
-              <span className="hidden md:inline">Export CSV</span>
+              <span className="hidden md:inline">{t("history.exportCsv")}</span>
             </Button>
           }
         />
@@ -59,8 +61,8 @@ export default function HistoryPage() {
           loading={loading}
           emptyText={
             activities.length === 0
-              ? "No activities yet. Log your first one from the Dashboard!"
-              : "No activities match these filters."
+              ? t("history.emptyAll")
+              : t("history.emptyFiltered")
           }
         />
         <Pagination {...pager} />

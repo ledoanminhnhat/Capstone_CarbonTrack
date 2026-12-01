@@ -13,8 +13,10 @@ import AdminStats from "@/features/admin/components/AdminStats";
 import UserFilterBar from "@/features/admin/components/UserFilterBar";
 import UserTable from "@/features/admin/components/UserTable";
 import UserCardList from "@/features/admin/components/UserCardList";
+import { useT } from "@/i18n/I18nProvider";
 
 function AdminUsers() {
+  const t = useT();
   const me = useCurrentUser();
   const { users, loading, error, setRole, remove } = useAdminUsers();
   const f = useUserFilters(users);
@@ -22,7 +24,7 @@ function AdminUsers() {
 
   return (
     <div>
-      <PageHeader title="User Management" subtitle="View accounts, change roles and remove users." />
+      <PageHeader title={t("admin.title")} subtitle={t("admin.subtitle")} />
       <Alert className="mb-4">{error}</Alert>
       <AdminStats {...f.stats} />
 
@@ -41,7 +43,7 @@ function AdminUsers() {
             users={pager.pageItems}
             loading={loading}
             myId={me?.id}
-            emptyText={users.length === 0 ? "No users yet." : "No users match your search."}
+            emptyText={users.length === 0 ? t("admin.noUsers") : t("admin.noMatch")}
             onRoleChange={setRole}
             onDelete={remove}
           />
@@ -51,7 +53,7 @@ function AdminUsers() {
             users={pager.pageItems}
             loading={loading}
             myId={me?.id}
-            emptyText={users.length === 0 ? "No users yet." : "No users match your search."}
+            emptyText={users.length === 0 ? t("admin.noUsers") : t("admin.noMatch")}
             onRoleChange={setRole}
             onDelete={remove}
           />

@@ -3,20 +3,19 @@
 import { FaAngleRight, FaBell, FaBullseye, FaCircleHalfStroke, FaLock, FaUser } from "react-icons/fa6";
 import Badge from "@/components/ui/Badge";
 import type { SettingsTab } from "../hooks/useSettingsTab";
+import { useT } from "@/i18n/I18nProvider";
 
 export const SETTINGS_ITEMS: {
   id: SettingsTab;
-  label: string;
-  hint: string;
   icon: React.ReactNode;
   iconCls: string;
   soon?: boolean;
 }[] = [
-  { id: "profile", label: "Profile", hint: "Photo, name, email", icon: <FaUser size={16} />, iconCls: "text-brand-600 bg-brand-50" },
-  { id: "password", label: "Password", hint: "Change your password & security", icon: <FaLock size={16} />, iconCls: "text-sky-600 bg-sky-50" },
-  { id: "tracking", label: "Tracking Goal", hint: "Yearly and monthly emission targets", icon: <FaBullseye size={16} />, iconCls: "text-amber-500 bg-amber-50" },
-  { id: "appearance", label: "Appearance", hint: "Light, dark or system theme", icon: <FaCircleHalfStroke size={16} />, iconCls: "text-violet-600 bg-violet-50" },
-  { id: "reminders", label: "Reminders", hint: "Activity alerts, weekly reports", icon: <FaBell size={16} />, iconCls: "text-rose-500 bg-rose-50", soon: true },
+  { id: "profile", icon: <FaUser size={16} />, iconCls: "text-brand-600 bg-brand-50" },
+  { id: "password", icon: <FaLock size={16} />, iconCls: "text-sky-600 bg-sky-50" },
+  { id: "tracking", icon: <FaBullseye size={16} />, iconCls: "text-amber-500 bg-amber-50" },
+  { id: "appearance", icon: <FaCircleHalfStroke size={16} />, iconCls: "text-violet-600 bg-violet-50" },
+  { id: "reminders", icon: <FaBell size={16} />, iconCls: "text-rose-500 bg-rose-50", soon: true },
 ];
 
 /**
@@ -33,9 +32,10 @@ export default function SettingsNav({
   onSelect: (t: SettingsTab) => void;
   className?: string;
 }) {
+  const t = useT();
   return (
     <nav
-      aria-label="Settings sections"
+      aria-label={t("settings.sections")}
       className={`bg-surface rounded-2xl shadow-card border border-line p-2 sm:p-3 flex flex-col gap-1.5 self-start ${className}`}
     >
       {SETTINGS_ITEMS.map((it) => {
@@ -58,14 +58,14 @@ export default function SettingsNav({
                   on ? "text-brand-700" : "text-ink group-hover:text-brand-600"
                 }`}
               >
-                {it.label}
+                {t(`settings.items.${it.id}.label`)}
                 {it.soon && (
                   <Badge tone="neutral" variant="outline" size="sm">
-                    Soon
+                    {t("settings.soon")}
                   </Badge>
                 )}
               </span>
-              <span className="block text-muted text-[0.8rem] mt-0.5 truncate">{it.hint}</span>
+              <span className="block text-muted text-[0.8rem] mt-0.5 truncate">{t(`settings.items.${it.id}.hint`)}</span>
             </span>
             <FaAngleRight
               size={14}

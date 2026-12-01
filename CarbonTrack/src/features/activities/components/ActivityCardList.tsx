@@ -1,7 +1,10 @@
+"use client";
+
 import type { Activity } from "../types";
 import ActivityName from "./ActivityName";
 import CategoryBadge from "./CategoryBadge";
 import StatusBadge from "./StatusBadge";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Danh sách activity dạng thẻ (thay bảng trên mobile). */
 export default function ActivityCardList({
@@ -13,7 +16,8 @@ export default function ActivityCardList({
   loading?: boolean;
   emptyText: string;
 }) {
-  if (loading) return <p className="m-0 py-8 text-center text-muted">Loading...</p>;
+  const t = useT();
+  if (loading) return <p className="m-0 py-8 text-center text-muted">{t("common.loading")}</p>;
   if (rows.length === 0) return <p className="m-0 py-8 text-center text-muted">{emptyText}</p>;
 
   return (

@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useRef, useState } from "react";
 import { FaCircleCheck, FaCircleExclamation, FaCircleInfo, FaXmark } from "react-icons/fa6";
+import { tStatic } from "@/i18n/I18nProvider";
 type ToastType = "success" | "error" | "info";
 
 interface ToastItem {
@@ -60,7 +61,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           >
             <span className={STYLE[t.type].cls}>{STYLE[t.type].icon}</span>
             <span className="flex-1 text-ink text-[0.9rem]">{t.message}</span>
-            <button onClick={() => dismiss(t.id)} className="text-muted hover:text-ink" aria-label="Dismiss">
+            <button onClick={() => dismiss(t.id)} className="text-muted hover:text-ink" aria-label={tStatic("ui.dismiss")}>
               <FaXmark size={18} />
             </button>
           </div>

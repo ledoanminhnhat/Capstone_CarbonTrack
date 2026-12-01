@@ -1,6 +1,7 @@
 // Helper gọi API dùng chung: tự gắn token, đọc lỗi từ backend, parse JSON.
 import { API_URL } from "@/constants/app";
 import { getToken } from "./session";
+import { tStatic } from "@/i18n/I18nProvider";
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -20,9 +21,9 @@ interface RequestOptions {
 async function readError(res: Response): Promise<string> {
   try {
     const body = await res.json();
-    return body.message || body.error || `Error ${res.status}`;
+    return body.message || body.error || tStatic("ui.errorCode", { code: res.status });
   } catch {
-    return `Error ${res.status}`;
+    return tStatic("ui.errorCode", { code: res.status });
   }
 }
 

@@ -6,11 +6,13 @@ import { errorMessage } from "@/utils/error";
 import type { Category } from "@/features/activities/types";
 import { logActivity } from "@/features/activities/services/activity.service";
 import { notifyActivityLogged } from "@/features/activities/events";
+import { useT } from "@/i18n/I18nProvider";
 
 const firstSub = (c: Category) => CATEGORY_CONFIG[c].subCategories[0].value;
 
 /** State + lưu cho modal Log Activity. */
 export function useLogActivityForm(onSaved?: () => void) {
+  const t = useT();
   const [category, setCategoryState] = useState<Category>("Transport");
   const [subCategory, setSubCategory] = useState(firstSub("Transport"));
   const [amount, setAmount] = useState("10");
@@ -27,7 +29,7 @@ export function useLogActivityForm(onSaved?: () => void) {
   const save = async (): Promise<boolean> => {
     const value = parseFloat(amount);
     if (!value || value <= 0) {
-      setError("Please enter a valid amount");
+      setError(t("logActivity.invalidAmount"));
       return false;
     }
     setError("");
@@ -38,7 +40,7 @@ export function useLogActivityForm(onSaved?: () => void) {
       onSaved?.();
       return true;
     } catch (e) {
-      setError(errorMessage(e, "Save failed"));
+      setError(errorMessage(e, t("logActivity.failed")));
       return false;
     } finally {
       setSaving(false);

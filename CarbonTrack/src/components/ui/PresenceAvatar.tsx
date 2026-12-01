@@ -1,5 +1,8 @@
+"use client";
+
 import Avatar, { type AvatarSize } from "./Avatar";
 import { isOnline, lastActiveLabel } from "@/utils/presence";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Avatar kèm chấm xanh khi user đang online (rê chuột: "Online now" / "Active 5m ago"). */
 export default function PresenceAvatar({
@@ -17,6 +20,7 @@ export default function PresenceAvatar({
   size?: AvatarSize;
   className?: string;
 }) {
+  const t = useT();
   return (
     <Avatar
       id={id}
@@ -24,7 +28,7 @@ export default function PresenceAvatar({
       avatarUrl={avatarUrl}
       size={size}
       status={isOnline(lastActiveAt) ? "success" : undefined}
-      statusLabel={lastActiveLabel(lastActiveAt)}
+      statusLabel={lastActiveLabel(lastActiveAt, t)}
       className={className}
     />
   );

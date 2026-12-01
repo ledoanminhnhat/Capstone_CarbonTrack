@@ -12,25 +12,27 @@ import RecommendationStats from "@/features/recommendations/components/Recommend
 import FootprintDrivers from "@/features/recommendations/components/FootprintDrivers";
 import RecommendationCard from "@/features/recommendations/components/RecommendationCard";
 import { FaSeedling } from "react-icons/fa6";
+import { useT } from "@/i18n/I18nProvider";
 
-const PERIOD_OPTIONS = [
-  { label: "This month", value: "month" },
-  { label: "All time", value: "all" },
-];
-const SORT_OPTIONS = [
-  { label: "Biggest saving", value: "saving" },
-  { label: "Easiest first", value: "difficulty" },
-];
 
 export default function RecommendationsPage() {
+  const t = useT();
+  const PERIOD_OPTIONS = [
+    { label: t("recommendations.optMonth"), value: "month" },
+    { label: t("recommendations.optAll"), value: "all" },
+  ];
+  const SORT_OPTIONS = [
+    { label: t("recommendations.sortSaving"), value: "saving" },
+    { label: t("recommendations.sortEasy"), value: "difficulty" },
+  ];
   const user = useCurrentUser();
   const r = useRecommendations();
 
   return (
     <div>
       <PageHeader
-        title="Recommendations"
-        subtitle={`Personalized ways to cut your footprint, based on your activities ${r.periodLabel}.`}
+        title={t("recommendations.title")}
+        subtitle={t("recommendations.subtitle", { period: r.periodLabel })}
         actions={
           <>
             <div className="w-[150px]">
@@ -47,19 +49,19 @@ export default function RecommendationsPage() {
       <Alert className="mb-6">{r.error}</Alert>
 
       {r.loading ? (
-        <Loading text="Loading recommendations..." />
+        <Loading text={t("recommendations.loading")} />
       ) : r.rec && r.summary && r.rec.totalCo2 === 0 ? (
         <EmptyState
           icon={<FaSeedling size={28} className="text-brand-600" />}
           action={
             r.period === "month" && (
               <Button variant="outline" size="sm" onClick={() => r.setPeriod("all")}>
-                View all time
+                {t("recommendations.viewAllTime")}
               </Button>
             )
           }
         >
-          No activities {r.periodLabel}. Log some activities to get personalized recommendations.
+          {t("recommendations.empty", { period: r.periodLabel })}
         </EmptyState>
       ) : r.rec && r.summary ? (
         <>
@@ -80,7 +82,7 @@ export default function RecommendationsPage() {
             <div className="flex flex-col gap-4">
               {/* Tiêu đề Your Action Plan + Filter sort đặt cạnh nhau trên mobile */}
               <div className="flex items-center justify-between gap-3 mb-1">
-                <SectionTitle className="m-0">Your Action Plan</SectionTitle>
+                <SectionTitle className="m-0">{t("recommendations.actionPlan")}</SectionTitle>
                 <div className="md:hidden w-[160px]">
                   <Select value={r.sortBy} onChange={(v) => r.setSortBy(v as SortKey)} options={SORT_OPTIONS} />
                 </div>

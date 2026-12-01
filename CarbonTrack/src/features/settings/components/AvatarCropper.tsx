@@ -6,6 +6,7 @@ import Modal from "@/components/ui/Modal";
 import Button from "@/components/ui/Button";
 import { useObjectUrl } from "@/hooks/useObjectUrl";
 import { MAX_ZOOM, MIN_ZOOM, useImageCrop } from "../hooks/useImageCrop";
+import { useT } from "@/i18n/I18nProvider";
 
 const VIEW = 280; // khung crop (px)
 const OUTPUT = 512; // ảnh xuất ra (px)
@@ -22,6 +23,7 @@ export default function AvatarCropper({
   onCancel: () => void;
   onDone: (cropped: File) => void;
 }) {
+  const t = useT();
   const src = useObjectUrl(file);
   const crop = useImageCrop(VIEW, OUTPUT);
 
@@ -31,7 +33,7 @@ export default function AvatarCropper({
   };
 
   return (
-    <Modal open={!!file} onClose={onCancel} title="Crop your photo" maxWidth="max-w-[380px]" locked={busy}>
+    <Modal open={!!file} onClose={onCancel} title={t("settings.cropTitle")} maxWidth="max-w-[380px]" locked={busy}>
       <div
         className="relative mx-auto overflow-hidden rounded-2xl bg-gray-900 touch-none select-none cursor-grab active:cursor-grabbing"
         style={{ width: VIEW, height: VIEW }}
@@ -65,18 +67,18 @@ export default function AvatarCropper({
           value={crop.zoom}
           onChange={(e) => crop.setZoom(Number(e.target.value))}
           className="flex-1 accent-brand-500"
-          aria-label="Zoom"
+          aria-label={t("settings.zoom")}
         />
         <FaMagnifyingGlassPlus size={16} className="text-muted" />
       </div>
-      <p className="text-muted text-xs text-center mt-2 mb-5">Drag to reposition · scroll or slide to zoom</p>
+      <p className="text-muted text-xs text-center mt-2 mb-5">{t("settings.cropHint")}</p>
 
       <div className="flex gap-3">
         <Button variant="outline" size="full" onClick={onCancel} disabled={busy}>
-          Cancel
+          {t("common.cancel")}
         </Button>
         <Button variant="gradient" size="full" onClick={save} disabled={busy || !crop.ready}>
-          {busy ? "Saving..." : "Save"}
+          {busy ? t("common.saving") : t("common.save")}
         </Button>
       </div>
     </Modal>

@@ -1,4 +1,8 @@
+"use client";
+
 import Input from "@/components/ui/Input";
+import { useI18n } from "@/i18n/I18nProvider";
+import { matchLabel } from "../utils";
 import Select from "@/components/ui/Select";
 import Button from "@/components/ui/Button";
 import Alert from "@/components/ui/Alert";
@@ -6,10 +10,6 @@ import FormField from "@/components/ui/FormField";
 import type { MatchType } from "../types";
 import { matchValuesFor, type ChallengeForm } from "../hooks/useAdminChallenges";
 
-const MATCH_TYPE_OPTIONS = [
-  { label: "SUBCATEGORY (specific type)", value: "SUBCATEGORY" },
-  { label: "CATEGORY (whole group)", value: "CATEGORY" },
-];
 
 /** Form tạo challenge (nằm trong modal "New challenge"). */
 export default function CreateChallengeForm({
@@ -27,39 +27,44 @@ export default function CreateChallengeForm({
   creating: boolean;
   onSubmit: () => void;
 }) {
+  const { t, tDyn } = useI18n();
+  const MATCH_TYPE_OPTIONS = [
+    { label: t("adminChallenges.matchTypeSub"), value: "SUBCATEGORY" },
+    { label: t("adminChallenges.matchTypeCat"), value: "CATEGORY" },
+  ];
   return (
     <div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <FormField label="Title">
-          <Input placeholder="e.g. Take the bus 5 times" value={form.title} onChange={(e) => onChange({ title: e.target.value })} />
+        <FormField label={t("adminChallenges.formTitle")}>
+          <Input placeholder={t("adminChallenges.formTitlePh")} value={form.title} onChange={(e) => onChange({ title: e.target.value })} />
         </FormField>
-        <FormField label="Description">
+        <FormField label={t("adminChallenges.formDesc")}>
           <Input
-            placeholder="Short description shown to users"
+            placeholder={t("adminChallenges.formDescPh")}
             value={form.description}
             onChange={(e) => onChange({ description: e.target.value })}
           />
         </FormField>
-        <FormField label="Match type">
+        <FormField label={t("adminChallenges.matchType")}>
           <Select value={form.matchType} onChange={(v) => onMatchTypeChange(v as MatchType)} options={MATCH_TYPE_OPTIONS} />
         </FormField>
-        <FormField label="Match value">
+        <FormField label={t("adminChallenges.matchValue")}>
           <Select
             value={form.matchValue}
             onChange={(v) => onChange({ matchValue: v })}
-            options={matchValuesFor(form.matchType).map((v) => ({ label: v, value: v }))}
+            options={matchValuesFor(form.matchType).map((v) => ({ label: matchLabel({ matchType: form.matchType, matchValue: v }, tDyn), value: v }))}
           />
         </FormField>
-        <FormField label="Target (times)">
+        <FormField label={t("adminChallenges.targetTimes")}>
           <Input type="number" min={1} value={form.target} onChange={(e) => onChange({ target: Number(e.target.value) })} />
         </FormField>
-        <FormField label="Points">
+        <FormField label={t("adminChallenges.colPoints")}>
           <Input type="number" min={1} value={form.points} onChange={(e) => onChange({ points: Number(e.target.value) })} />
         </FormField>
       </div>
       <Alert className="mt-4">{error}</Alert>
       <Button variant="gradient" onClick={onSubmit} disabled={creating} className="mt-5 w-full">
-        {creating ? "Creating..." : "Create Challenge"}
+        {creating ? t("adminChallenges.creating") : t("adminChallenges.create")}
       </Button>
     </div>
   );

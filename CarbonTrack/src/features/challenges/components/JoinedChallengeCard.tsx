@@ -1,11 +1,15 @@
+"use client";
+
 import Badge from "@/components/ui/Badge";
 import ProgressBar from "@/components/ui/ProgressBar";
 import type { ChallengeView } from "../types";
 import { isCompleted, progressPercent } from "../utils";
 import ActivityIconBox from "@/features/activities/components/ActivityIconBox";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Thẻ challenge đã tham gia (đang làm / đã xong). */
 export default function JoinedChallengeCard({ c, onClick }: { c: ChallengeView; onClick?: () => void }) {
+  const t = useT();
   const done = isCompleted(c);
   const pct = progressPercent(c);
 
@@ -26,11 +30,11 @@ export default function JoinedChallengeCard({ c, onClick }: { c: ChallengeView; 
           <span className="text-muted">
             {c.progress}/{c.target} · {pct}%
           </span>
-          <span className="text-brand-600">+{c.points} pts</span>
+          <span className="text-brand-600">{t("challenges.pts", { points: c.points })}</span>
         </div>
         <div className="mt-auto flex justify-center">
           <Badge tone={done ? "warning" : "success"} dot>
-            {done ? "Completed" : "In progress"}
+            {done ? t("challenges.completed") : t("challenges.inProgress")}
           </Badge>
         </div>
       </div>

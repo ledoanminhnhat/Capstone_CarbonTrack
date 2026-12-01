@@ -4,6 +4,7 @@ import { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import { FaHeart, FaRegHeart, FaXmark } from "react-icons/fa6";
 import { MAX_COMMENT_LENGTH } from "@/constants/app";
 import { timeAgo } from "@/utils/date";
+import { useI18n } from "@/i18n/I18nProvider";
 import type { Comment } from "../types";
 import { useComments } from "../hooks/useComments";
 import AuthorAvatar from "./AuthorAvatar";
@@ -23,6 +24,7 @@ function CommentRow({
   onReply: () => void;
   onShowLikers: () => void;
 }) {
+  const { t, locale } = useI18n();
   return (
     <div className="flex gap-2.5 items-start group">
       <AuthorAvatar author={c.author} size="sm" />
@@ -32,23 +34,23 @@ function CommentRow({
           {c.content}
         </p>
         <div className="flex gap-3 text-[0.75rem] text-muted mt-0.5">
-          <span>{timeAgo(c.createdAt)}</span>
+          <span>{timeAgo(c.createdAt, t, locale)}</span>
           {c.likeCount > 0 && (
-            <button onClick={onShowLikers} className="font-semibold hover:text-ink hover:underline" title="See who liked this">
-              {c.likeCount} like{c.likeCount > 1 ? "s" : ""}
+            <button onClick={onShowLikers} className="font-semibold hover:text-ink hover:underline" title={t("community.seeLikers")}>
+              {t(c.likeCount > 1 ? "community.likeMany" : "community.likeOne", { n: c.likeCount })}
             </button>
           )}
           <button onClick={onReply} className="font-semibold hover:text-ink">
-            Reply
+            {t("community.reply")}
           </button>
           {c.canDelete && (
             <button onClick={onDelete} className="font-semibold hover:text-rose-600 opacity-0 group-hover:opacity-100">
-              Delete
+              {t("common.delete")}
             </button>
           )}
         </div>
       </div>
-      <button onClick={onLike} className="pt-1 text-muted hover:text-ink" aria-label={c.likedByMe ? "Unlike comment" : "Like comment"}>
+      <button onClick={onLike} className="pt-1 text-muted hover:text-ink" aria-label={c.likedByMe ? t("community.unlikeComment") : t("community.likeComment")}>
         {c.likedByMe ? <FaHeart size={12} className="text-rose-500" /> : <FaRegHeart size={12} />}
       </button>
     </div>
@@ -63,6 +65,7 @@ const PostComments = forwardRef<
   HTMLInputElement,
   { postId: string; total: number; preview: Comment[]; onCountChange: (delta: number) => void }
 >(function PostComments({ postId, total, preview, onCountChange }, inputRef) {
+  const { t } = useI18n();
   const c = useComments(postId, preview, onCountChange);
   const hidden = total - c.comments.length;
   const [likers, setLikers] = useState<LikersTarget | null>(null);
@@ -92,7 +95,7 @@ const PostComments = forwardRef<
     <div className="flex flex-col gap-2.5">
       {!c.expanded && hidden > 0 && (
         <button onClick={c.loadAll} disabled={c.loadingAll} className="text-left text-muted text-[0.88rem] hover:text-ink">
-          {c.loadingAll ? "Loading..." : `View all ${total} comments`}
+          {c.loadingAll ? t("common.loading") : t("community.viewAllComments", { n: total })}
         </button>
       )}
 
@@ -112,7 +115,7 @@ const PostComments = forwardRef<
                   className="flex items-center gap-2 text-left text-muted text-[0.78rem] font-semibold hover:text-ink"
                 >
                   <span className="w-6 border-t border-line-strong" />
-                  {open ? "Hide replies" : `View ${count} repl${count > 1 ? "ies" : "y"}`}
+                  {open ? t("community.hideReplies") : t(count > 1 ? "community.viewReplyMany" : "community.viewReplyOne", { n: count })}
                 </button>
               </div>
             )}
@@ -124,9 +127,10 @@ const PostComments = forwardRef<
         {c.replyTo && (
           <div className="flex items-center justify-between text-[0.75rem] text-muted">
             <span>
-              Replying to <strong className="text-ink">{c.replyTo.name}</strong>
+              {t("community.replyingTo")}
+              <strong className="text-ink">{c.replyTo.name}</strong>
             </span>
-            <button onClick={c.cancelReply} className="hover:text-ink p-0.5" aria-label="Cancel reply">
+            <button onClick={c.cancelReply} className="hover:text-ink p-0.5" aria-label={t("community.cancelReply")}>
               <FaXmark size={11} />
             </button>
           </div>
@@ -141,12 +145,12 @@ const PostComments = forwardRef<
               if (e.key === "Escape" && c.replyTo) c.cancelReply();
             }}
             maxLength={MAX_COMMENT_LENGTH}
-            placeholder={c.replyTo ? `Reply to ${c.replyTo.name}...` : "Add a comment..."}
+            placeholder={c.replyTo ? t("community.replyToPh", { name: c.replyTo.name }) : t("community.addCommentPh")}
             className="flex-1 bg-transparent text-[0.9rem] text-ink outline-none placeholder:text-muted"
           />
           {c.text.trim() && (
             <button onClick={c.send} disabled={c.sending} className="text-brand-600 font-semibold text-[0.9rem] hover:text-brand-700 disabled:opacity-50">
-              {c.sending ? "Posting..." : "Post"}
+              {c.sending ? t("community.posting") : t("community.post")}
             </button>
           )}
         </div>

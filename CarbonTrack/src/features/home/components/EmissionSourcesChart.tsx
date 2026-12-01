@@ -4,16 +4,18 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from "recharts";
 import SectionTitle from "@/components/ui/SectionTitle";
 import type { PieSlice } from "../hooks/useDashboardStats";
 import { PieTooltip } from "./ChartTooltip";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export default function EmissionSourcesChart({ data, monthLabel }: { data: PieSlice[]; monthLabel: string }) {
+  const { t, tDyn } = useI18n();
   return (
     <div className="bg-surface rounded-2xl p-6 shadow-card">
-      <SectionTitle className="mb-6" subtitle={`By category · ${monthLabel}`}>
-        Emission Sources
+      <SectionTitle className="mb-6" subtitle={t("home.sourcesSubtitle", { month: monthLabel })}>
+        {t("home.sourcesTitle")}
       </SectionTitle>
       <div style={{ width: "100%", height: 200 }}>
         {data.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-muted text-[0.9rem]">No data yet this month</div>
+          <div className="h-full flex items-center justify-center text-muted text-[0.9rem]">{t("home.noData")}</div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
@@ -45,7 +47,7 @@ export default function EmissionSourcesChart({ data, monthLabel }: { data: PieSl
             <div key={s.name} className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: s.color }} />
               <span className="text-ink text-[0.8rem]">
-                {s.name} <span className="text-muted">({s.value}%)</span>
+                {tDyn(`category.${s.name}`, s.name)} <span className="text-muted">({s.value}%)</span>
               </span>
             </div>
           ))}

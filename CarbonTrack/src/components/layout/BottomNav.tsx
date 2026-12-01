@@ -18,6 +18,7 @@ import { logout } from "@/features/auth/services/auth.service";
 import { useLeaderboard } from "@/features/community/hooks/useLeaderboard";
 import LogActivityModal from "@/features/home/components/LogActivityModal";
 import { NAV, isActive, moreLinks } from "./navLinks";
+import { useT } from "@/i18n/I18nProvider";
 
 const RANK_COLOR = ["text-amber-500", "text-slate-400", "text-orange-400"];
 
@@ -41,6 +42,7 @@ function Tab({ href, label, icon, active }: { href: string; label: string; icon:
  * - Bấm "More": Mở Sidebar trượt từ phải sang, có các trang phụ + Mini Leaderboard
  */
 export default function BottomNav() {
+  const t = useT();
   const pathname = usePathname();
   const router = useRouter();
   const user = useCurrentUser();
@@ -72,17 +74,17 @@ export default function BottomNav() {
     <>
       {/* 1. THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (< md) */}
       <nav
-        aria-label="Main Mobile Navigation"
+        aria-label={t("nav.mainNav")}
         className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-surface/95 backdrop-blur-md border-t border-line flex items-stretch px-2 pb-[env(safe-area-inset-bottom)]"
       >
-        <Tab href={NAV.home.href} label="Home" icon={NAV.home.icon} active={isActive(pathname, NAV.home.href)} />
-        <Tab href={NAV.history.href} label="History" icon={NAV.history.icon} active={isActive(pathname, NAV.history.href)} />
+        <Tab href={NAV.home.href} label={t("nav.homeShort")} icon={NAV.home.icon} active={isActive(pathname, NAV.home.href)} />
+        <Tab href={NAV.history.href} label={t("nav.history")} icon={NAV.history.icon} active={isActive(pathname, NAV.history.href)} />
 
         {/* Nút ＋ ở giữa: log activity nhanh từ bất kỳ đâu */}
         <div className="flex-1 flex justify-center">
           <button
             onClick={() => setLogOpen(true)}
-            aria-label="Log new activity"
+            aria-label={t("nav.logActivity")}
             className="-mt-5 w-14 h-14 rounded-full bg-gradient-brand text-white shadow-glow-brand flex items-center justify-center ring-4 ring-surface active:scale-95 transition-transform"
           >
             <FaPlus size={20} />
@@ -91,7 +93,7 @@ export default function BottomNav() {
 
         <Tab
           href={NAV.community.href}
-          label="Community"
+          label={t("nav.community")}
           icon={NAV.community.icon}
           active={isActive(pathname, NAV.community.href)}
         />
@@ -102,7 +104,7 @@ export default function BottomNav() {
           }`}
         >
           <FaEllipsis size={18} />
-          More
+          {t("nav.more")}
         </button>
       </nav>
 
@@ -118,7 +120,7 @@ export default function BottomNav() {
           <aside
             role="dialog"
             aria-modal="true"
-            aria-label="Mobile Menu & Leaderboard"
+            aria-label={t("nav.drawer")}
             className="w-[85vw] max-w-[340px] h-full bg-surface shadow-2xl flex flex-col overflow-y-auto animate-[slide-left_0.25s_ease-out] border-l border-line pb-8"
             onClick={(e) => e.stopPropagation()}
           >
@@ -134,7 +136,7 @@ export default function BottomNav() {
               <button
                 onClick={() => setDrawerOpen(false)}
                 className="w-8 h-8 rounded-full flex items-center justify-center text-muted hover:text-ink hover:bg-soft"
-                aria-label="Close menu"
+                aria-label={t("nav.closeMenu")}
               >
                 <FaXmark size={18} />
               </button>
@@ -143,7 +145,7 @@ export default function BottomNav() {
             {/* Mục 1: Menu các trang phụ */}
             <div className="p-4 flex flex-col gap-1">
               <span className="text-[0.75rem] font-bold text-muted uppercase tracking-wider px-3 mb-1">
-                Navigation
+                {t("nav.navigation")}
               </span>
               {more.map((l) => (
                 <button
@@ -156,7 +158,7 @@ export default function BottomNav() {
                   }`}
                 >
                   <span className="w-5 flex justify-center text-muted">{l.icon}</span>
-                  <span className="flex-1">{l.name}</span>
+                  <span className="flex-1">{t(`nav.${l.key}`)}</span>
                   <FaChevronRight size={11} className="text-muted/60" />
                 </button>
               ))}
@@ -166,19 +168,19 @@ export default function BottomNav() {
             <div className="p-4 mx-4 rounded-2xl bg-subtle/70 border border-line flex flex-col gap-3 my-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-ink text-sm flex items-center gap-2">
-                  <FaTrophy className="text-amber-500" size={16} /> Leaderboard
+                  <FaTrophy className="text-amber-500" size={16} /> {t("nav.leaderboard")}
                 </span>
                 <Link
                   href="/community"
                   onClick={() => setDrawerOpen(false)}
                   className="text-brand-600 text-xs font-semibold hover:underline"
                 >
-                  View Feed →
+                  {t("nav.viewFeed")}
                 </Link>
               </div>
 
               {leaders.length === 0 ? (
-                <p className="text-muted text-xs m-0 py-2">No points yet. Complete challenges to rank!</p>
+                <p className="text-muted text-xs m-0 py-2">{t("nav.noPoints")}</p>
               ) : (
                 <ol className="m-0 p-0 list-none flex flex-col gap-2.5">
                   {leaders.slice(0, 5).map((l, i) => (
@@ -189,9 +191,9 @@ export default function BottomNav() {
                       <PresenceAvatar {...l} size="xs" />
                       <span className="flex-1 text-ink font-semibold truncate">
                         {l.name}
-                        {l.id === user?.id && <span className="text-brand-600 font-bold"> (you)</span>}
+                        {l.id === user?.id && <span className="text-brand-600 font-bold"> ({t("common.you")})</span>}
                       </span>
-                      <span className="text-brand-600 font-bold">{l.points.toLocaleString()} pts</span>
+                      <span className="text-brand-600 font-bold">{t("nav.pts", { points: l.points.toLocaleString() })}</span>
                     </li>
                   ))}
                 </ol>
@@ -207,7 +209,7 @@ export default function BottomNav() {
                 }}
                 className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-line-strong text-rose-600 font-semibold text-sm hover:bg-rose-50 dark:hover:bg-rose-950/20 transition-colors"
               >
-                <FaArrowRightFromBracket size={14} /> Logout
+                <FaArrowRightFromBracket size={14} /> {t("common.logout")}
               </button>
             </div>
           </aside>

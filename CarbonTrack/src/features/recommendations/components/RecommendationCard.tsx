@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useI18n } from "@/i18n/I18nProvider";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import ProgressBar from "@/components/ui/ProgressBar";
@@ -22,6 +25,7 @@ export default function RecommendationCard({
   applying: boolean;
   onApply: () => void;
 }) {
+  const { t, tDyn } = useI18n();
   const done = challenge?.status === "COMPLETED";
 
   return (
@@ -31,7 +35,7 @@ export default function RecommendationCard({
         <ActivityIconBox value={rec.challengeMatch ?? rec.source} size="lg" />
         {isTop && (
           <span className="absolute -top-2 -right-2 bg-gradient-sunrise text-white text-[0.65rem] font-bold px-1.5 py-0.5 rounded-full">
-            TOP
+            {t("recommendations.top")}
           </span>
         )}
       </div>
@@ -40,19 +44,25 @@ export default function RecommendationCard({
         <div className="flex items-center gap-2 flex-wrap mb-1">
           <h4 className="m-0 font-bold text-ink text-[1rem]">{rec.title}</h4>
           <Badge tone={DIFFICULTY_TONE[rec.difficulty]} variant="outline" size="sm">
-            {rec.difficulty}
+            {t(`recommendations.difficulty.${rec.difficulty}`)}
           </Badge>
         </div>
         <p className="m-0 text-muted text-[0.85rem]">{rec.description}</p>
         <p className="m-0 mt-1 text-[0.8rem] flex items-center gap-1.5 text-muted">
           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: categoryColor(rec.category) }} />
-          Based on your {rec.source} activities
+          {t("recommendations.basedOn", { source: tDyn(`sub.${rec.source}`, tDyn(`category.${rec.source}`, rec.source)) })}
         </p>
         {challenge && (
           <div className="mt-3">
             <ProgressBar value={challenge.progress} max={challenge.target} done={done} />
             <p className="m-0 mt-1 text-[0.75rem] text-muted">
-              {done ? "Challenge completed" : `Challenge: ${challenge.progress}/${challenge.target} ${rec.challengeMatch}`}
+              {done
+                ? t("recommendations.challengeDone")
+                : t("recommendations.challengeProgress", {
+                    progress: challenge.progress,
+                    target: challenge.target,
+                    value: rec.challengeMatch ? tDyn(`sub.${rec.challengeMatch}`, rec.challengeMatch) : "",
+                  })}
             </p>
           </div>
         )}
@@ -60,7 +70,7 @@ export default function RecommendationCard({
 
       <div className="flex flex-col items-end gap-2 ml-auto">
         <div className="text-right">
-          <div className="text-[0.75rem] text-muted">Save up to</div>
+          <div className="text-[0.75rem] text-muted">{t("recommendations.saveUpTo")}</div>
           <div className="text-xl font-extrabold text-brand-600">
             {rec.estimatedSavingKg}
             <span className="text-[0.8rem] font-semibold text-muted"> kg CO₂e</span>
@@ -70,12 +80,12 @@ export default function RecommendationCard({
           (challenge ? (
             <Link href="/challenges" className="no-underline">
               <Badge tone={done ? "warning" : "success"} dot>
-                {done ? "Completed" : "In challenges"}
+                {done ? t("challenges.completed") : t("recommendations.inChallenges")}
               </Badge>
             </Link>
           ) : (
             <Button variant="gradient" size="sm" onClick={onApply} disabled={applying}>
-              {applying ? "Starting..." : "Start Challenge"}
+              {applying ? t("recommendations.starting") : t("recommendations.start")}
             </Button>
           ))}
       </div>

@@ -8,24 +8,26 @@ import Alert from "@/components/ui/Alert";
 import SocialLogin from "@/features/auth/components/SocialLogin";
 import { useRegisterForm } from "@/features/auth/hooks/useRegisterForm";
 import { FaSeedling } from "react-icons/fa6";
+import { useT } from "@/i18n/I18nProvider";
 
 export default function RegisterPage() {
+  const t = useT();
   const f = useRegisterForm();
 
   return (
     <div className="w-full">
       <h1 className="text-3xl font-extrabold text-ink mb-1 flex items-center gap-3">
-        Create account <FaSeedling className="text-brand-500" size={26} />
+        {t("register.title")} <FaSeedling className="text-brand-500" size={26} />
       </h1>
-      <p className="text-muted mb-8">Start your journey to a smaller footprint.</p>
+      <p className="text-muted mb-8">{t("register.subtitle")}</p>
 
       <form className="flex flex-col" onSubmit={f.submit}>
-        <label className="text-sm font-medium text-ink mb-1">Name</label>
+        <label className="text-sm font-medium text-ink mb-1">{t("register.name")}</label>
         <div className="mb-4">
-          <Input type="text" placeholder="Your name" value={f.name} onChange={(e) => f.setName(e.target.value)} required />
+          <Input type="text" placeholder={t("register.namePlaceholder")} value={f.name} onChange={(e) => f.setName(e.target.value)} required />
         </div>
 
-        <label className="text-sm font-medium text-ink mb-1">Email</label>
+        <label className="text-sm font-medium text-ink mb-1">{t("common.email")}</label>
         <div className="mb-4">
           <Input
             type="email"
@@ -36,7 +38,7 @@ export default function RegisterPage() {
           />
         </div>
 
-        <label className="text-sm font-medium text-ink mb-1">Password</label>
+        <label className="text-sm font-medium text-ink mb-1">{t("common.password")}</label>
         <div className="mb-4">
           <PasswordInput
             placeholder="••••••••"
@@ -46,7 +48,7 @@ export default function RegisterPage() {
           />
         </div>
 
-        <label className="text-sm font-medium text-ink mb-1">Confirm Password</label>
+        <label className="text-sm font-medium text-ink mb-1">{t("register.confirmPassword")}</label>
         <div className="mb-5">
           <PasswordInput
             placeholder="••••••••"
@@ -59,16 +61,16 @@ export default function RegisterPage() {
         <Alert className="mb-3">{f.error}</Alert>
 
         <Button type="submit" variant="gradient" size="full" disabled={f.loading}>
-          {f.loading ? "Creating account..." : "Register"}
+          {f.loading ? t("register.submitting") : t("register.submit")}
         </Button>
       </form>
 
-      <SocialLogin label="Sign up with Google" />
+      <SocialLogin label={t("register.google")} />
 
       <p className="text-center mt-8 text-sm text-muted">
-        Already have an account?{" "}
+        {t("register.haveAccount")}{" "}
         <Link href="/login" className="text-brand-600 font-semibold hover:underline">
-          Log in
+          {t("register.login")}
         </Link>
       </p>
     </div>

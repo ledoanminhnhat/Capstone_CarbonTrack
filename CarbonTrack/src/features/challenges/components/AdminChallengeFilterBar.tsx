@@ -4,6 +4,8 @@ import { FaRotateLeft } from "react-icons/fa6";
 import Select from "@/components/ui/Select";
 import type { MatchType } from "../types";
 import { matchValuesFor } from "../hooks/useAdminChallenges";
+import { matchLabel } from "../utils";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export const ALL = "ALL";
 
@@ -16,11 +18,6 @@ export interface ChallengeFilters {
 
 export const EMPTY_FILTERS: ChallengeFilters = { matchType: ALL, matchValue: ALL };
 
-const TYPE_OPTIONS = [
-  { label: "All rules", value: ALL },
-  { label: "Activity", value: "SUBCATEGORY" },
-  { label: "Category", value: "CATEGORY" },
-];
 
 /** Lọc challenge theo luật: loại (Activity / Category) rồi tới giá trị cụ thể. */
 export default function AdminChallengeFilterBar({
@@ -30,12 +27,24 @@ export default function AdminChallengeFilterBar({
   filters: ChallengeFilters;
   onChange: (f: ChallengeFilters) => void;
 }) {
+  const { t, tDyn } = useI18n();
+  const TYPE_OPTIONS = [
+    { label: t("adminChallenges.allRules"), value: ALL },
+    { label: t("adminChallenges.ruleActivity"), value: "SUBCATEGORY" },
+    { label: t("adminChallenges.ruleCategory"), value: "CATEGORY" },
+  ];
   const valueOptions =
     filters.matchType === ALL
       ? []
       : [
-          { label: filters.matchType === "CATEGORY" ? "All categories" : "All activities", value: ALL },
-          ...matchValuesFor(filters.matchType).map((v) => ({ label: v, value: v })),
+          {
+            label: filters.matchType === "CATEGORY" ? t("adminChallenges.allCategories") : t("adminChallenges.allActivities"),
+            value: ALL,
+          },
+          ...matchValuesFor(filters.matchType).map((v) => ({
+            label: matchLabel({ matchType: filters.matchType as MatchType, matchValue: v }, tDyn),
+            value: v,
+          })),
         ];
   const active = filters.matchType !== ALL;
 
@@ -64,7 +73,7 @@ export default function AdminChallengeFilterBar({
           onClick={() => onChange(EMPTY_FILTERS)}
           className="text-xs font-semibold text-rose-500 hover:text-rose-600 flex items-center gap-1.5 px-1"
         >
-          <FaRotateLeft size={11} /> Reset
+          <FaRotateLeft size={11} /> {t("history.reset")}
         </button>
       )}
     </div>

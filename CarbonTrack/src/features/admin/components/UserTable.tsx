@@ -1,4 +1,7 @@
+"use client";
+
 import { FaTrashCan, FaUserShield } from "react-icons/fa6";
+import { useI18n } from "@/i18n/I18nProvider";
 import PresenceAvatar from "@/components/ui/PresenceAvatar";
 import Badge from "@/components/ui/Badge";
 import Select from "@/components/ui/Select";
@@ -8,20 +11,17 @@ import { isOnline, lastActiveLabel } from "@/utils/presence";
 import type { Role } from "@/types";
 import type { AdminUser } from "../types";
 
-const ROLE_OPTIONS = [
-  { label: "User", value: "USER" },
-  { label: "Admin", value: "ADMIN" },
-];
 
 function RoleBadge({ role }: { role: Role }) {
+  const { t } = useI18n();
   return (
     role === "ADMIN" ? (
       <Badge tone="brand" variant="solid" icon={<FaUserShield size={14} />}>
-        Admin
+        {t("admin.roleAdmin")}
       </Badge>
     ) : (
       <Badge tone="neutral" variant="outline">
-        User
+        {t("admin.roleUser")}
       </Badge>
     )
   );
@@ -42,22 +42,27 @@ export default function UserTable({
   onRoleChange: (u: AdminUser, role: Role) => void;
   onDelete: (u: AdminUser) => void;
 }) {
+  const { t, locale } = useI18n();
+  const ROLE_OPTIONS = [
+    { label: t("admin.roleUser"), value: "USER" },
+    { label: t("admin.roleAdmin"), value: "ADMIN" },
+  ];
   return (
     <Table minWidth={860}>
       <thead>
         <tr>
-          <Th>User</Th>
-          <Th>Role</Th>
-          <Th className="text-right">Points</Th>
-          <Th className="text-right">Activities</Th>
-          <Th>Joined</Th>
-          <Th>Last active</Th>
+          <Th>{t("admin.colUser")}</Th>
+          <Th>{t("admin.colRole")}</Th>
+          <Th className="text-right">{t("admin.colPoints")}</Th>
+          <Th className="text-right">{t("admin.colActivities")}</Th>
+          <Th>{t("admin.colJoined")}</Th>
+          <Th>{t("admin.colLastActive")}</Th>
           <Th />
         </tr>
       </thead>
       <tbody>
         {loading ? (
-          <TableMessage colSpan={7}>Loading...</TableMessage>
+          <TableMessage colSpan={7}>{t("common.loading")}</TableMessage>
         ) : users.length === 0 ? (
           <TableMessage colSpan={7}>{emptyText}</TableMessage>
         ) : (
@@ -71,7 +76,7 @@ export default function UserTable({
                     <div className="min-w-0">
                       <div className="text-ink font-semibold truncate">
                         {u.name}
-                        {isSelf && <span className="ml-1.5 text-[0.75rem] font-medium text-brand-600">(you)</span>}
+                        {isSelf && <span className="ml-1.5 text-[0.75rem] font-medium text-brand-600">{t("admin.you")}</span>}
                       </div>
                       <div className="text-muted text-[0.8rem] truncate">{u.email}</div>
                     </div>
@@ -91,14 +96,14 @@ export default function UserTable({
                 </Td>
                 <Td className="text-right text-brand-600 font-semibold">{u.points.toLocaleString()}</Td>
                 <Td className="text-right text-ink">{u.activityCount.toLocaleString()}</Td>
-                <Td className="text-muted whitespace-nowrap">{formatDate(u.createdAt)}</Td>
+                <Td className="text-muted whitespace-nowrap">{formatDate(u.createdAt, locale)}</Td>
                 <Td className="whitespace-nowrap">
                   {isOnline(u.lastActiveAt) ? (
                     <Badge tone="success" size="sm" dot>
-                      Online
+                      {t("admin.online")}
                     </Badge>
                   ) : (
-                    <span className="text-muted text-[0.85rem]">{lastActiveLabel(u.lastActiveAt).replace("Active ", "")}</span>
+                    <span className="text-muted text-[0.85rem]">{lastActiveLabel(u.lastActiveAt, t, { short: true })}</span>
                   )}
                 </Td>
                 <Td className="text-right">
@@ -106,9 +111,9 @@ export default function UserTable({
                     onClick={() => onDelete(u)}
                     disabled={isSelf}
                     className="inline-flex items-center gap-1 text-rose-500 hover:text-rose-700 text-[0.85rem] font-semibold disabled:text-muted/50 disabled:cursor-not-allowed"
-                    title={isSelf ? "You cannot delete yourself" : "Delete user"}
+                    title={isSelf ? t("admin.cannotDeleteSelf") : t("admin.deleteUser")}
                   >
-                    <FaTrashCan size={18} /> Delete
+                    <FaTrashCan size={18} /> {t("common.delete")}
                   </button>
                 </Td>
               </tr>

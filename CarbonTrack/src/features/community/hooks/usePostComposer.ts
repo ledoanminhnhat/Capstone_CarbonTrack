@@ -8,6 +8,7 @@ import { errorMessage } from "@/utils/error";
 import { validateImage } from "@/utils/image";
 import type { Post } from "../types";
 import { createPost } from "../services/community.service";
+import { useT } from "@/i18n/I18nProvider";
 
 interface Picked {
   file: File;
@@ -16,6 +17,7 @@ interface Picked {
 
 /** Soạn bài: nội dung, chọn ảnh (≤ 3, có preview), upload Cloudinary rồi đăng. */
 export function usePostComposer(onPosted: (p: Post) => void) {
+  const t = useT();
   const toast = useToast();
   const [content, setContent] = useState("");
   const [files, setFiles] = useState<Picked[]>([]);
@@ -33,10 +35,10 @@ export function usePostComposer(onPosted: (p: Post) => void) {
     setError("");
     const picked = Array.from(list);
     const room = MAX_POST_IMAGES - files.length;
-    if (picked.length > room) setError(`You can attach up to ${MAX_POST_IMAGES} images.`);
+    if (picked.length > room) setError(t("community.maxImages", { max: MAX_POST_IMAGES }));
     const accepted: Picked[] = [];
     for (const f of picked.slice(0, room)) {
-      const err = validateImage(f);
+      const err = validateImage(f, t);
       if (err) setError(err);
       else accepted.push({ file: f, preview: URL.createObjectURL(f) });
     }
@@ -72,10 +74,10 @@ export function usePostComposer(onPosted: (p: Post) => void) {
       setFiles([]);
       setContent("");
       onPosted(post);
-      toast.success("Posted!");
+      toast.success(t("community.posted"));
       return true;
     } catch (e) {
-      setError(errorMessage(e, "Failed to post"));
+      setError(errorMessage(e, t("community.postFailed")));
       return false;
     } finally {
       setPosting(false);

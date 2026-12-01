@@ -1,4 +1,7 @@
+"use client";
+
 import { FaStar, FaTrashCan } from "react-icons/fa6";
+import { useI18n } from "@/i18n/I18nProvider";
 import PresenceAvatar from "@/components/ui/PresenceAvatar";
 import Select from "@/components/ui/Select";
 import { formatDate } from "@/utils/date";
@@ -6,10 +9,6 @@ import { lastActiveLabel } from "@/utils/presence";
 import type { Role } from "@/types";
 import type { AdminUser } from "../types";
 
-const ROLE_OPTIONS = [
-  { label: "User", value: "USER" },
-  { label: "Admin", value: "ADMIN" },
-];
 
 /** Danh sách user dạng thẻ (thay bảng trên mobile). */
 export default function UserCardList({
@@ -27,7 +26,12 @@ export default function UserCardList({
   onRoleChange: (u: AdminUser, role: Role) => void;
   onDelete: (u: AdminUser) => void;
 }) {
-  if (loading) return <p className="m-0 py-8 text-center text-muted">Loading...</p>;
+  const { t, locale } = useI18n();
+  const ROLE_OPTIONS = [
+    { label: t("admin.roleUser"), value: "USER" },
+    { label: t("admin.roleAdmin"), value: "ADMIN" },
+  ];
+  if (loading) return <p className="m-0 py-8 text-center text-muted">{t("common.loading")}</p>;
   if (users.length === 0) return <p className="m-0 py-8 text-center text-muted">{emptyText}</p>;
 
   return (
@@ -41,14 +45,14 @@ export default function UserCardList({
               <div className="flex-1 min-w-0">
                 <div className="text-ink font-semibold truncate">
                   {u.name}
-                  {isSelf && <span className="ml-1.5 text-[0.75rem] font-medium text-brand-600">(you)</span>}
+                  {isSelf && <span className="ml-1.5 text-[0.75rem] font-medium text-brand-600">{t("admin.you")}</span>}
                 </div>
                 <div className="text-muted text-[0.8rem] truncate">{u.email}</div>
               </div>
               {!isSelf && (
                 <button
                   onClick={() => onDelete(u)}
-                  aria-label={`Delete ${u.name}`}
+                  aria-label={t("admin.deleteNamed", { name: u.name })}
                   className="w-9 h-9 rounded-lg flex items-center justify-center text-rose-500 hover:bg-rose-50"
                 >
                   <FaTrashCan size={15} />
@@ -57,18 +61,18 @@ export default function UserCardList({
             </div>
             <div className="flex items-center gap-3 mt-3 flex-wrap text-[0.8rem] text-muted">
               {isSelf ? (
-                <span className="font-semibold text-ink">{u.role === "ADMIN" ? "Admin" : "User"}</span>
+                <span className="font-semibold text-ink">{u.role === "ADMIN" ? t("admin.roleAdmin") : t("admin.roleUser")}</span>
               ) : (
                 <Select value={u.role} onChange={(v) => onRoleChange(u, v as Role)} options={ROLE_OPTIONS} className="w-[110px]" />
               )}
               <span className="inline-flex items-center gap-1 text-brand-600 font-semibold">
                 <FaStar size={11} /> {u.points.toLocaleString()}
               </span>
-              <span>{u.activityCount} activities</span>
+              <span>{t("admin.activities", { n: u.activityCount })}</span>
               <span className="ml-auto text-right">
-                Joined {formatDate(u.createdAt)}
+                {t("admin.joined", { date: formatDate(u.createdAt, locale) })}
                 <br />
-                {lastActiveLabel(u.lastActiveAt)}
+                {lastActiveLabel(u.lastActiveAt, t)}
               </span>
             </div>
           </li>

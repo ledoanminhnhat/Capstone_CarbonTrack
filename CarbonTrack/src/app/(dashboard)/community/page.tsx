@@ -13,8 +13,10 @@ import { useLeaderboard } from "@/features/community/hooks/useLeaderboard";
 import CreatePostPrompt from "@/features/community/components/CreatePostPrompt";
 import PostCard from "@/features/community/components/PostCard";
 import { GuidelinesCard, HiddenUsersCard, LeaderboardCard } from "@/features/community/components/CommunitySidebar";
+import { useT } from "@/i18n/I18nProvider";
 
 export default function CommunityPage() {
+  const t = useT();
   const me = useCurrentUser();
   const feed = useFeed();
   const { muted, mute, unmute } = useMutedUsers();
@@ -30,8 +32,8 @@ export default function CommunityPage() {
   return (
     <div>
       <PageHeader
-        title="Green Community"
-        subtitle="Share your eco wins, tips and photos with other CarbonTrack members."
+        title={t("community.title")}
+        subtitle={t("community.subtitle")}
       />
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-8 items-start">
@@ -42,10 +44,10 @@ export default function CommunityPage() {
           <Alert>{feed.error}</Alert>
 
           {feed.loading ? (
-            <Loading text="Loading feed..." />
+            <Loading text={t("community.loadingFeed")} />
           ) : feed.posts.length === 0 ? (
             <EmptyState icon={<FaEarthAsia size={28} className="text-brand-600" />}>
-              No posts yet. Be the first to share something!
+              {t("community.noPosts")}
             </EmptyState>
           ) : (
             feed.posts.map((p) => (
@@ -65,7 +67,7 @@ export default function CommunityPage() {
 
           {feed.hasMore && (
             <Button variant="outline" onClick={feed.loadMore} disabled={feed.loadingMore} className="self-center">
-              {feed.loadingMore ? "Loading..." : "Load more"}
+              {feed.loadingMore ? t("common.loading") : t("community.loadMore")}
             </Button>
           )}
         </div>

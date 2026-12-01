@@ -1,4 +1,8 @@
+"use client";
+
 import { FaStar } from "react-icons/fa6";
+import { useI18n } from "@/i18n/I18nProvider";
+import { matchLabel } from "../utils";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import type { ChallengeView } from "../types";
@@ -16,6 +20,7 @@ export default function AvailableChallengeCard({
   onJoin: () => void;
   onClick: () => void;
 }) {
+  const { t, tDyn } = useI18n();
   return (
     <div
       onClick={onClick}
@@ -26,7 +31,7 @@ export default function AvailableChallengeCard({
         <div className="flex-1 min-w-0">
           <h4 className="m-0 font-bold text-[1.05rem] text-ink">{c.title}</h4>
           <p className="m-0 mt-1 text-muted text-[0.85rem]">
-            Goal: {c.target}× {c.matchValue}
+            {t("challenges.goal", { target: c.target, value: matchLabel(c, tDyn) })}
           </p>
         </div>
         <Badge tone="brand" icon={<FaStar size={14} />}>
@@ -43,7 +48,7 @@ export default function AvailableChallengeCard({
         }}
         disabled={joining}
       >
-        {joining ? "Joining..." : "Join Challenge"}
+        {joining ? t("challenges.joining") : t("challenges.join")}
       </Button>
     </div>
   );

@@ -1,5 +1,6 @@
 import type { AuthResponse, AuthUser } from "@/types";
 import { request } from "@/services/http";
+import { tStatic } from "@/i18n/I18nProvider";
 import { clearSession, getStoredUser, saveSession } from "@/services/session";
 
 export async function login(email: string, password: string, remember = true): Promise<AuthUser> {
@@ -7,7 +8,7 @@ export async function login(email: string, password: string, remember = true): P
     method: "POST",
     body: { email, password },
     auth: false,
-    errors: { 401: "Incorrect email or password" },
+    errors: { 401: tStatic("ui.wrongCredentials") },
   });
   saveSession(data, remember);
   return getStoredUser()!;
@@ -18,7 +19,7 @@ export async function register(name: string, email: string, password: string): P
     method: "POST",
     body: { name, email, password },
     auth: false,
-    errors: { 409: "This email is already registered" },
+    errors: { 409: tStatic("ui.emailTaken") },
   });
   saveSession(data);
   return getStoredUser()!;
@@ -32,7 +33,7 @@ export async function loginWithGoogle(accessToken: string): Promise<AuthUser> {
     method: "POST",
     body: { accessToken },
     auth: false,
-    errors: { 401: "Google sign-in failed", 503: "Google sign-in is not configured" },
+    errors: { 401: tStatic("google.failed"), 503: tStatic("google.notConfigured") },
   });
   saveSession(data);
   return getStoredUser()!;

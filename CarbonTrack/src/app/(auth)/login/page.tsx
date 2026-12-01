@@ -8,19 +8,21 @@ import Alert from "@/components/ui/Alert";
 import SocialLogin from "@/features/auth/components/SocialLogin";
 import { useLoginForm } from "@/features/auth/hooks/useLoginForm";
 import { FaHand } from "react-icons/fa6";
+import { useT } from "@/i18n/I18nProvider";
 
 export default function LoginPage() {
+  const t = useT();
   const f = useLoginForm();
 
   return (
     <div className="w-full">
       <h1 className="text-3xl font-extrabold text-ink mb-1 flex items-center gap-3">
-        Welcome back <FaHand className="text-amber-400" size={26} />
+        {t("login.title")} <FaHand className="text-amber-400" size={26} />
       </h1>
-      <p className="text-muted mb-8">Sign in to continue tracking your footprint.</p>
+      <p className="text-muted mb-8">{t("login.subtitle")}</p>
 
       <form className="flex flex-col" onSubmit={f.submit}>
-        <label className="text-sm font-medium text-ink mb-1">Email</label>
+        <label className="text-sm font-medium text-ink mb-1">{t("common.email")}</label>
         <div className="mb-4">
           <Input
             type="email"
@@ -31,7 +33,7 @@ export default function LoginPage() {
           />
         </div>
 
-        <label className="text-sm font-medium text-ink mb-1">Password</label>
+        <label className="text-sm font-medium text-ink mb-1">{t("common.password")}</label>
         <div className="mb-3">
           <PasswordInput
             placeholder="••••••••"
@@ -49,26 +51,26 @@ export default function LoginPage() {
               onChange={(e) => f.setRemember(e.target.checked)}
               className="w-4 h-4 accent-brand-600"
             />
-            Remember me
+            {t("login.rememberMe")}
           </label>
           <Link href="/forgot-password" className="text-brand-600 font-medium hover:underline">
-            Forgot password?
+            {t("login.forgotPassword")}
           </Link>
         </div>
 
         <Alert className="mb-3">{f.error}</Alert>
 
         <Button type="submit" variant="gradient" size="full" disabled={f.loading}>
-          {f.loading ? "Logging in..." : "Login"}
+          {f.loading ? t("login.submitting") : t("login.submit")}
         </Button>
       </form>
 
-      <SocialLogin label="Sign in with Google" />
+      <SocialLogin label={t("login.google")} />
 
       <p className="text-center mt-8 text-sm text-muted">
-        Don&apos;t have an account?{" "}
+        {t("login.noAccount")}{" "}
         <Link href="/register" className="text-brand-600 font-semibold hover:underline">
-          Register
+          {t("login.register")}
         </Link>
       </p>
     </div>

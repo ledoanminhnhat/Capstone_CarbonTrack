@@ -7,9 +7,11 @@ import { lastActiveLabel, isOnline } from "@/utils/presence";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useLikers, type LikersTarget } from "../hooks/useLikers";
 import AuthorAvatar from "./AuthorAvatar";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Modal "Likes" / "Shares": ai đã like bài / comment hoặc share bài (mới nhất trước), có chấm online. */
 export default function LikersModal({ target, onClose }: { target: LikersTarget | null; onClose: () => void }) {
+  const t = useT();
   const me = useCurrentUser();
   const { likers, loading, error } = useLikers(target);
   const isShares = target?.kind === "shares";
@@ -21,7 +23,7 @@ export default function LikersModal({ target, onClose }: { target: LikersTarget 
       onClose={onClose}
       title={
         <span className="flex items-center gap-2">
-          {icon} {isShares ? "Shares" : "Likes"}
+          {icon} {isShares ? t("community.shares") : t("community.likes")}
           {!loading && <span className="text-muted font-normal text-[0.9rem]">· {likers.length}</span>}
         </span>
       }
@@ -29,9 +31,9 @@ export default function LikersModal({ target, onClose }: { target: LikersTarget 
     >
       <Alert>{error}</Alert>
       {loading ? (
-        <p className="m-0 py-6 text-center text-muted text-sm">Loading...</p>
+        <p className="m-0 py-6 text-center text-muted text-sm">{t("common.loading")}</p>
       ) : likers.length === 0 ? (
-        <p className="m-0 py-6 text-center text-muted text-sm">{isShares ? "No shares yet." : "No likes yet."}</p>
+        <p className="m-0 py-6 text-center text-muted text-sm">{isShares ? t("community.noShares") : t("community.noLikes")}</p>
       ) : (
         <ul className="m-0 p-0 list-none max-h-[360px] overflow-y-auto -mx-2">
           {likers.map((a) => (
@@ -40,10 +42,10 @@ export default function LikersModal({ target, onClose }: { target: LikersTarget 
               <div className="flex-1 min-w-0">
                 <div className="text-ink font-semibold text-[0.92rem] truncate">
                   {a.name}
-                  {a.id === me?.id && <span className="text-muted font-normal"> (you)</span>}
+                  {a.id === me?.id && <span className="text-muted font-normal"> {t("community.you")}</span>}
                 </div>
                 <div className={`text-[0.78rem] ${isOnline(a.lastActiveAt) ? "text-emerald-600" : "text-muted"}`}>
-                  {lastActiveLabel(a.lastActiveAt)}
+                  {lastActiveLabel(a.lastActiveAt, t)}
                 </div>
               </div>
               <span className="shrink-0">{icon}</span>

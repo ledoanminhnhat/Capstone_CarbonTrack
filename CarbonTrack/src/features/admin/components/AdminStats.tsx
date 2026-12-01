@@ -1,6 +1,9 @@
+"use client";
+
 import { FaArrowTrendUp, FaListUl, FaUserGroup, FaUserShield } from "react-icons/fa6";
 import StatTile from "@/components/ui/StatTile";
 import { percent } from "@/utils/emission";
+import { useT } from "@/i18n/I18nProvider";
 
 export default function AdminStats({
   total,
@@ -13,28 +16,29 @@ export default function AdminStats({
   active: number;
   activities: number;
 }) {
+  const t = useT();
   return (
     <section className="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-      <StatTile variant="brand" label="Total users" value={total} unit="accounts" icon={<FaUserGroup size={16} />} />
+      <StatTile variant="brand" label={t("admin.totalUsers")} value={total} unit={t("admin.accounts")} icon={<FaUserGroup size={16} />} />
       <StatTile
-        label="Admins"
+        label={t("admin.admins")}
         value={admins}
-        unit={`${total - admins} regular users`}
+        unit={t("admin.regularUsers", { n: total - admins })}
         icon={<FaUserShield size={16} />}
         iconCls="text-violet-600 bg-violet-50"
       />
       <StatTile
-        label="Active users"
+        label={t("admin.activeUsers")}
         value={active}
-        unit={`${percent(active, total)}% have logged activities`}
+        unit={t("admin.activePct", { pct: percent(active, total) })}
         icon={<FaArrowTrendUp size={16} />}
         iconCls="text-amber-500 bg-amber-50"
       />
       <StatTile
         variant="ocean"
-        label="Activities logged"
+        label={t("admin.activitiesLogged")}
         value={activities.toLocaleString()}
-        unit="across all users"
+        unit={t("admin.acrossAll")}
         icon={<FaListUl size={16} />}
       />
     </section>

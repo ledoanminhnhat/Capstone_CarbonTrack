@@ -5,8 +5,10 @@ import { useRouter } from "next/navigation";
 import { errorMessage } from "@/utils/error";
 import { validateNewPassword } from "../validation";
 import { register } from "../services/auth.service";
+import { useT } from "@/i18n/I18nProvider";
 
 export function useRegisterForm() {
+  const t = useT();
   const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -17,7 +19,7 @@ export function useRegisterForm() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const invalid = validateNewPassword(password, confirm);
+    const invalid = validateNewPassword(password, confirm, t);
     if (invalid) {
       setError(invalid);
       return;
@@ -28,7 +30,7 @@ export function useRegisterForm() {
       await register(name, email, password);
       router.push("/home");
     } catch (err) {
-      setError(errorMessage(err, "Registration failed"));
+      setError(errorMessage(err, t("register.failed")));
     } finally {
       setLoading(false);
     }

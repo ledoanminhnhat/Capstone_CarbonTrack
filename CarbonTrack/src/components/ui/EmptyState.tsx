@@ -1,3 +1,4 @@
+import { tStatic } from "@/i18n/I18nProvider";
 import React from "react";
 
 /** Khung trống: "chưa có dữ liệu". */
@@ -29,6 +30,6 @@ export default function EmptyState({
 }
 
 /** Dòng "Loading..." thống nhất. */
-export function Loading({ text = "Loading..." }: { text?: string }) {
-  return <p className="text-muted text-center py-10 m-0">{text}</p>;
+export function Loading({ text }: { text?: string }) {
+  return <p className="text-muted text-center py-10 m-0">{text ?? tStatic("common.loading")}</p>;
 }

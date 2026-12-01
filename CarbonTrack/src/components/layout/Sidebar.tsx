@@ -9,6 +9,7 @@ import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useLocalStorageState } from "@/hooks/useLocalStorageState";
 import { logout } from "@/features/auth/services/auth.service";
 import { isActive, sidebarLinks } from "./navLinks";
+import { useT } from "@/i18n/I18nProvider";
 
 
 /** Nhãn nổi bên phải khi sidebar đang thu gọn (rê chuột vào icon). */
@@ -22,6 +23,7 @@ function Tip({ show, children }: { show: boolean; children: React.ReactNode }) {
 }
 
 export default function Sidebar() {
+  const t = useT();
   const router = useRouter();
   const pathname = usePathname();
   const user = useCurrentUser();
@@ -45,8 +47,8 @@ export default function Sidebar() {
         {!collapsed && <h1 className="text-xl font-extrabold text-gradient-brand m-0 flex-1 whitespace-nowrap">CarbonTrack</h1>}
         <button
           onClick={() => setCollapsed((c) => !c)}
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={collapsed ? t("nav.expandSidebar") : t("nav.collapseSidebar")}
+          title={collapsed ? t("nav.expandSidebar") : t("nav.collapseSidebar")}
           className="w-8 h-8 shrink-0 rounded-lg flex items-center justify-center text-muted hover:bg-soft hover:text-ink transition-colors"
         >
           {collapsed ? <FaAnglesRight size={13} /> : <FaAnglesLeft size={13} />}
@@ -58,16 +60,16 @@ export default function Sidebar() {
           const active = isActive(pathname, link.href);
           return (
             <Link
-              key={link.name}
+              key={link.key}
               href={link.href}
-              aria-label={link.name}
+              aria-label={t(`nav.${link.key}`)}
               className={`group relative flex items-center rounded-xl no-underline font-semibold transition-all duration-200 ${
                 collapsed ? "justify-center h-11" : "gap-4 px-4 py-3"
               } ${active ? "text-white bg-gradient-brand shadow-glow-brand" : "text-muted hover:text-brand-700 hover:bg-brand-50"}`}
             >
               {link.icon}
-              {!collapsed && <span className="truncate">{link.name}</span>}
-              <Tip show={collapsed}>{link.name}</Tip>
+              {!collapsed && <span className="truncate">{t(`nav.${link.key}`)}</span>}
+              <Tip show={collapsed}>{t(`nav.${link.key}`)}</Tip>
             </Link>
           );
         })}
@@ -75,21 +77,21 @@ export default function Sidebar() {
 
       <div className="mt-auto pt-6 border-t border-line">
         <div className={`flex items-center mb-4 ${collapsed ? "justify-center" : "gap-3"}`}>
-          <Link href="/settings" title={collapsed ? user?.name : "Change avatar"} className="group relative">
-            <Avatar id={user?.id} name={user?.name ?? "User"} avatarUrl={user?.avatarUrl} size={collapsed ? "sm" : "md"} />
+          <Link href="/settings" title={collapsed ? user?.name : t("nav.changeAvatar")} className="group relative">
+            <Avatar id={user?.id} name={user?.name ?? t("common.user")} avatarUrl={user?.avatarUrl} size={collapsed ? "sm" : "md"} />
           </Link>
-          {!collapsed && <span className="font-semibold text-ink truncate">{user?.name ?? "User"}</span>}
+          {!collapsed && <span className="font-semibold text-ink truncate">{user?.name ?? t("common.user")}</span>}
         </div>
         <button
           onClick={handleLogout}
-          aria-label="Logout"
+          aria-label={t("common.logout")}
           className={`group relative w-full flex items-center justify-center gap-2 border border-line-strong bg-surface rounded-xl font-semibold text-muted cursor-pointer transition-all duration-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200 ${
             collapsed ? "h-11" : "p-3"
           }`}
         >
           <FaArrowRightFromBracket size={15} />
-          {!collapsed && "Logout"}
-          <Tip show={collapsed}>Logout</Tip>
+          {!collapsed && t("common.logout")}
+          <Tip show={collapsed}>{t("common.logout")}</Tip>
         </button>
       </div>
     </aside>

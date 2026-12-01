@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { FaXmark } from "react-icons/fa6";
+import { tStatic } from "@/i18n/I18nProvider";
 interface ModalProps {
   open: boolean;
   onClose: () => void;
@@ -57,14 +58,14 @@ export default function Modal({
               {title && <h2 className="text-white text-xl font-bold m-0">{title}</h2>}
               {subtitle && <p className="text-white/80 text-sm m-0">{subtitle}</p>}
             </div>
-            <button onClick={close} className="text-white/80 hover:text-white" aria-label="Close">
+            <button onClick={close} className="text-white/80 hover:text-white" aria-label={tStatic("ui.close")}>
               <FaXmark size={18} />
             </button>
           </div>
         ) : (
           <>
             <div className={`h-2 ${gradient}`} />
-            <button onClick={close} className="absolute top-5 right-5 text-muted hover:text-ink z-10" aria-label="Close">
+            <button onClick={close} className="absolute top-5 right-5 text-muted hover:text-ink z-10" aria-label={tStatic("ui.close")}>
               <FaXmark size={18} />
             </button>
             {title && (

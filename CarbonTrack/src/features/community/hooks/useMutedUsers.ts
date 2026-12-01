@@ -7,9 +7,11 @@ import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { errorMessage } from "@/utils/error";
 import type { Author } from "../types";
 import { getMutedUsers, muteUser, unmuteUser } from "../services/community.service";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Danh sách người đã ẩn + ẩn / bỏ ẩn. Trả về true nếu thao tác thành công. */
 export function useMutedUsers() {
+  const t = useT();
   const toast = useToast();
   const confirm = useConfirm();
   const { data, setData, reload } = useAsync<Author[]>(getMutedUsers, [], []);
@@ -17,18 +19,18 @@ export function useMutedUsers() {
 
   const mute = async (author: Author): Promise<boolean> => {
     const ok = await confirm({
-      title: `Hide ${author.name}?`,
-      message: "You won't see their posts and comments. You can undo this anytime.",
-      confirmText: "Hide user",
+      title: t("community.hideTitle", { name: author.name }),
+      message: t("community.hideMessage"),
+      confirmText: t("community.hideUser"),
     });
     if (!ok) return false;
     try {
       await muteUser(author.id);
       setData((prev) => [...(prev ?? []), author]);
-      toast.success(`${author.name} is hidden`);
+      toast.success(t("community.hidden", { name: author.name }));
       return true;
     } catch (e) {
-      toast.error(errorMessage(e, "Failed to hide user"));
+      toast.error(errorMessage(e, t("community.hideFailed")));
       return false;
     }
   };
@@ -37,10 +39,10 @@ export function useMutedUsers() {
     try {
       await unmuteUser(author.id);
       setData((prev) => (prev ?? []).filter((m) => m.id !== author.id));
-      toast.success(`${author.name} is visible again`);
+      toast.success(t("community.visibleAgain", { name: author.name }));
       return true;
     } catch (e) {
-      toast.error(errorMessage(e, "Failed"));
+      toast.error(errorMessage(e, t("community.failed")));
       return false;
     }
   };

@@ -6,9 +6,11 @@ import { useToast } from "@/components/ui/Toast";
 import { errorMessage } from "@/utils/error";
 import type { ChallengeView } from "../types";
 import { getChallenges, joinChallenge } from "../services/challenge.service";
+import { useT } from "@/i18n/I18nProvider";
 
 /** Challenge của user: danh sách, chia nhóm, tham gia. */
 export function useChallenges() {
+  const t = useT();
   const toast = useToast();
   const { data, loading, reload, setData } = useAsync<ChallengeView[]>(getChallenges, [], []);
   const [joiningId, setJoiningId] = useState("");
@@ -29,9 +31,9 @@ export function useChallenges() {
     try {
       await joinChallenge(c.id);
       await reload();
-      toast.success(`Joined "${c.title}"`);
+      toast.success(t("challenges.joined", { title: c.title }));
     } catch (e) {
-      toast.error(errorMessage(e, "Failed to join challenge"));
+      toast.error(errorMessage(e, t("challenges.joinFailed")));
     } finally {
       setJoiningId("");
     }

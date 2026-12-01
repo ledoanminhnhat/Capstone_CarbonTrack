@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import type { Activity } from "@/features/activities/types";
-import { isInMonth, uniqueMonthKeys } from "@/utils/date";
+import { isInMonth, monthLabel, uniqueMonthKeys } from "@/utils/date";
 import { sumCo2 } from "@/utils/emission";
+import { useI18n } from "@/i18n/I18nProvider";
 
 export const ALL = "ALL";
 
@@ -16,6 +17,7 @@ export interface HistoryFilters {
 
 /** Bộ lọc + thống kê cho trang History. */
 export function useHistoryFilters(activities: Activity[]) {
+  const { t, tDyn, locale } = useI18n();
   const [filters, setFilters] = useState<HistoryFilters>({ search: "", category: ALL, status: ALL, month: ALL });
   const set = <K extends keyof HistoryFilters>(key: K, value: HistoryFilters[K]) =>
     setFilters((f) => ({ ...f, [key]: value }));
@@ -24,19 +26,21 @@ export function useHistoryFilters(activities: Activity[]) {
     const q = filters.search.toLowerCase();
     return activities.filter(
       (a) =>
-        (a.activity.toLowerCase().includes(q) || a.detail.toLowerCase().includes(q)) &&
+        (a.activity.toLowerCase().includes(q) ||
+          tDyn(`sub.${a.activity}`, a.activity).toLowerCase().includes(q) ||
+          a.detail.toLowerCase().includes(q)) &&
         (filters.category === ALL || a.category === filters.category) &&
         (filters.status === ALL || a.status === filters.status) &&
         (filters.month === ALL || isInMonth(a.date, filters.month))
     );
-  }, [activities, filters]);
+  }, [activities, filters, tDyn]);
 
   const monthOptions = useMemo(
     () => [
-      { label: "All Time", value: ALL },
-      ...uniqueMonthKeys(activities.map((a) => a.date)).map((m) => ({ label: m, value: m })),
+      { label: t("history.allTime"), value: ALL },
+      ...uniqueMonthKeys(activities.map((a) => a.date)).map((m) => ({ label: monthLabel(m, locale), value: m })),
     ],
-    [activities]
+    [activities, t, locale]
   );
 
   const total = sumCo2(filtered);

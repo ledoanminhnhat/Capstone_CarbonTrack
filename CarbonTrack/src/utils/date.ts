@@ -1,5 +1,8 @@
 // Các hàm ngày tháng dùng chung. Backend lưu ngày activity dạng "dd/MM/yyyy",
 // nên "month key" thống nhất là "MM/yyyy".
+// Các hàm hiển thị nhận `locale` ("en-US" / "vi-VN", lấy từ useI18n().locale).
+
+import type { TFunc } from "@/i18n/types";
 
 /** "MM/yyyy" của 1 ngày (mặc định hôm nay). */
 export function monthKeyOf(d: Date = new Date()): string {
@@ -24,10 +27,10 @@ export function uniqueMonthKeys(dates: string[], include: string[] = []): string
   return Array.from(new Set([...include, ...dates.map(monthKeyFromDate)])).sort(compareMonthKeysDesc);
 }
 
-/** "11/2026" -> "November 2026" */
-export function monthLabel(monthKey: string): string {
+/** "11/2026" -> "November 2026" / "tháng 11 năm 2026" */
+export function monthLabel(monthKey: string, locale = "en-US"): string {
   const [m, y] = monthKey.split("/").map(Number);
-  return new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  return new Date(y, m - 1, 1).toLocaleDateString(locale, { month: "long", year: "numeric" });
 }
 
 /** Số ngày của tháng "MM/yyyy". */
@@ -36,21 +39,12 @@ export function daysInMonth(monthKey: string): number {
   return new Date(y, m, 0).getDate();
 }
 
-/** "Thursday, 19 November, 2026" */
-export function formatLongDate(d: Date = new Date()): string {
-  const weekday = d.toLocaleDateString("en-US", { weekday: "long" });
-  const month = d.toLocaleDateString("en-US", { month: "long" });
-  return `${weekday}, ${d.getDate()} ${month}, ${d.getFullYear()}`;
-}
-
-/** Lời chào chi tiết theo các buổi trong ngày (Sáng, Trưa, Chiều, Tối, Đêm). */
-export function greeting(d: Date = new Date()): string {
-  const h = d.getHours();
-  if (h >= 5 && h < 11) return "Good morning";
-  if (h >= 11 && h < 14) return "Good noon";
-  if (h >= 14 && h < 18) return "Good afternoon";
-  if (h >= 18 && h < 22) return "Good evening";
-  return "Good night";
+/** "Thursday, 19 November, 2026" / "Thứ Năm, 19 tháng 11, 2026" */
+export function formatLongDate(d: Date = new Date(), locale = "en-US"): string {
+  const weekday = d.toLocaleDateString(locale, { weekday: "long" });
+  const month = d.toLocaleDateString(locale, { month: "long" });
+  const wd = weekday.charAt(0).toUpperCase() + weekday.slice(1);
+  return `${wd}, ${d.getDate()} ${month}, ${d.getFullYear()}`;
 }
 
 export type TimeOfDay = "morning" | "noon" | "afternoon" | "evening" | "night";
@@ -65,20 +59,20 @@ export function getTimeOfDay(d: Date = new Date()): TimeOfDay {
 }
 
 /** "5m ago", "3h ago"… */
-export function timeAgo(iso: string): string {
+export function timeAgo(iso: string, t: TFunc, locale = "en-US"): string {
   const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
-  if (s < 60) return "just now";
-  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
-  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
-  if (s < 604800) return `${Math.floor(s / 86400)}d ago`;
-  return new Date(iso).toLocaleDateString("en-GB");
+  if (s < 60) return t("time.justNow");
+  if (s < 3600) return t("time.minutesAgo", { n: Math.floor(s / 60) });
+  if (s < 86400) return t("time.hoursAgo", { n: Math.floor(s / 3600) });
+  if (s < 604800) return t("time.daysAgo", { n: Math.floor(s / 86400) });
+  return new Date(iso).toLocaleDateString(locale === "en-US" ? "en-GB" : locale);
 }
 
 /** "2026-11-19" cho tên file. */
 export const isoDate = (d: Date = new Date()) => d.toISOString().slice(0, 10);
 
 /** ISO -> "19 Nov 2026" (null -> "—"). */
-export function formatDate(iso: string | null | undefined): string {
+export function formatDate(iso: string | null | undefined, locale = "en-US"): string {
   if (!iso) return "—";
-  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  return new Date(iso).toLocaleDateString(locale === "en-US" ? "en-GB" : locale, { day: "numeric", month: "short", year: "numeric" });
 }

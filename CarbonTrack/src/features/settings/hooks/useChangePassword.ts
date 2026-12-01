@@ -5,9 +5,11 @@ import { useToast } from "@/components/ui/Toast";
 import { errorMessage } from "@/utils/error";
 import { changePassword } from "@/services/user.service";
 import { validateNewPassword } from "@/features/auth/validation";
+import { useT } from "@/i18n/I18nProvider";
 
 /** hasPassword = false → đặt mật khẩu lần đầu (tài khoản Google), không cần mật khẩu hiện tại. */
 export function useChangePassword(hasPassword: boolean, onPasswordSet?: () => void) {
+  const t = useT();
   const toast = useToast();
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
@@ -16,7 +18,7 @@ export function useChangePassword(hasPassword: boolean, onPasswordSet?: () => vo
   const [saving, setSaving] = useState(false);
 
   const submit = async () => {
-    const invalid = validateNewPassword(next, confirm);
+    const invalid = validateNewPassword(next, confirm, t);
     if (invalid) {
       setError(invalid);
       return;
@@ -28,10 +30,10 @@ export function useChangePassword(hasPassword: boolean, onPasswordSet?: () => vo
       setCurrent("");
       setNext("");
       setConfirm("");
-      toast.success(hasPassword ? "Password changed" : "Password set");
+      toast.success(hasPassword ? t("settings.passwordChanged") : t("settings.passwordSet"));
       if (!hasPassword) onPasswordSet?.();
     } catch (e) {
-      setError(errorMessage(e, "Change failed"));
+      setError(errorMessage(e, t("settings.changeFailed")));
     } finally {
       setSaving(false);
     }

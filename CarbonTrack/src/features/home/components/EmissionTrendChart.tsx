@@ -25,11 +25,12 @@ export default function EmissionTrendChart({
   const t = useT();
   return (
     <div className="bg-surface rounded-2xl p-6 shadow-card">
-      <div className="flex items-start justify-between mb-6">
-        <SectionTitle className="" subtitle={t("home.trendSubtitle", { month: monthLabel })}>
+      <div className="flex items-start justify-between gap-3 mb-6">
+        <SectionTitle className="min-w-0" subtitle={t("home.trendSubtitle", { month: monthLabel })}>
           {t("home.trendTitle")}
         </SectionTitle>
-        <div className="w-[140px]">
+        {/* shrink-0: không để tiêu đề dài bóp nhỏ dropdown; w-48 đủ cho nhãn dài nhất ("tháng 12 năm 2026"), khớp filter tháng ở trang History */}
+        <div className="w-48 shrink-0">
           <Select value={month} onChange={onMonthChange} options={monthOptions} />
         </div>
       </div>

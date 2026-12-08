@@ -85,7 +85,7 @@ export default function HistoryFilterBar({
         <div className="w-36">
           <Select value={filters.status} onChange={(v) => onChange("status", v)} options={STATUS_OPTIONS} />
         </div>
-        <div className="w-44">
+        <div className="w-48">
           <Select value={filters.month} onChange={(v) => onChange("month", v)} options={monthOptions} />
         </div>
         {activeCount > 0 && (

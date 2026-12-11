@@ -10,7 +10,6 @@ import type { ChallengeView } from "../types";
 import { isCompleted, whatCounts } from "../utils";
 import ActivityIconBox from "@/features/activities/components/ActivityIconBox";
 
-/** Chi tiết 1 challenge: luật đếm + tiến độ / nút tham gia. */
 export default function ChallengeDetailModal({
   c,
   joining,

@@ -1,4 +1,3 @@
-/** Bản gốc tiếng Anh. */
 const history = {
   history: {
     title: "History Activity",

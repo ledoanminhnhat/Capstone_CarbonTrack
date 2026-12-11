@@ -4,10 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { errorMessage } from "@/utils/error";
 import { tStatic } from "@/i18n/I18nProvider";
 
-/**
- * Tải dữ liệu bất đồng bộ: trả về data / loading / error / reload / setData.
- * `fn` chạy lại khi `deps` đổi.
- */
 export function useAsync<T>(fn: () => Promise<T>, deps: React.DependencyList = [], initial?: T) {
   const [data, setData] = useState<T | undefined>(initial);
   const [loading, setLoading] = useState(true);
@@ -15,7 +11,6 @@ export function useAsync<T>(fn: () => Promise<T>, deps: React.DependencyList = [
   const fnRef = useRef(fn);
   fnRef.current = fn;
 
-  /** silent = làm mới ngầm (không bật loading, không báo lỗi) — dùng cho polling. */
   const reload = useCallback(async (opts?: { silent?: boolean }) => {
     const silent = !!opts?.silent;
     if (!silent) {

@@ -1,7 +1,6 @@
 export type MatchType = "SUBCATEGORY" | "CATEGORY";
 export type ChallengeStatus = "IN_PROGRESS" | "COMPLETED";
 
-/** Challenge kèm trạng thái của user hiện tại. */
 export interface ChallengeView {
   id: string;
   title: string;
@@ -24,9 +23,7 @@ export interface AdminChallenge {
   matchValue: string;
   target: number;
   active: boolean;
-  /** số người đã tham gia */
   participants: number;
-  /** số người đã hoàn thành */
   completed: number;
 }
 
@@ -39,12 +36,11 @@ export interface NewChallenge {
   target: number;
 }
 
-/** Admin: 1 người tham gia challenge + tiến độ. */
 export interface Participant {
   userId: string;
   name: string;
   avatarUrl: string | null;
-  joinedDate: string; // ISO yyyy-MM-dd
+  joinedDate: string;
   progress: number;
   target: number;
   status: ChallengeStatus;

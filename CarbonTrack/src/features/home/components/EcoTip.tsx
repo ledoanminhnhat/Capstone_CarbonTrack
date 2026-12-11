@@ -7,7 +7,6 @@ import { UNSPLASH_UTM, tipImageUrl } from "../constants/ecoTips";
 import { useEcoTip } from "../hooks/useEcoTip";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Thẻ mẹo mỗi ngày, có ảnh Unsplash + ghi credit tác giả. */
 export default function EcoTip() {
   const t = useT();
   const { tip, position, total, next } = useEcoTip();

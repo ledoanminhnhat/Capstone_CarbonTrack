@@ -2,7 +2,7 @@ export interface Author {
   id: string;
   name: string;
   avatarUrl: string | null;
-  lastActiveAt?: string | null; // để hiện chấm "đang online"
+  lastActiveAt?: string | null;
 }
 
 export interface Post {
@@ -12,13 +12,10 @@ export interface Post {
   imageUrls: string[];
   likeCount: number;
   likedByMe: boolean;
-  /** tối đa 3 người like gần nhất */
   recentLikers: Author[];
-  /** 2 comment mới nhất (cũ -> mới), hiện sẵn dưới bài */
   previewComments: Comment[];
   commentCount: number;
   shareCount: number;
-  /** mình đã share bài này chưa (mỗi người tính 1 lần) */
   sharedByMe: boolean;
   createdAt: string;
   canDelete: boolean;
@@ -38,9 +35,7 @@ export interface Comment {
   canDelete: boolean;
   likeCount: number;
   likedByMe: boolean;
-  /** null = comment gốc; có giá trị = reply của comment gốc đó (chỉ 2 tầng) */
   parentId: string | null;
-  /** số reply của comment gốc */
   replyCount: number;
 }
 

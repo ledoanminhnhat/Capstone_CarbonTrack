@@ -1,4 +1,3 @@
-/** Bản gốc tiếng Anh. */
 const nav = {
   nav: {
     home: "Dashboard",
@@ -8,7 +7,6 @@ const nav = {
     recommendations: "Recommendations",
     settings: "Settings",
     admin: "Admin",
-    // nhãn ngắn trên thanh dưới đáy (mobile)
     homeShort: "Home",
     more: "More",
     expandSidebar: "Expand sidebar",

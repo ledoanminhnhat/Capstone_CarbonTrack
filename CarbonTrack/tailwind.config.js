@@ -3,12 +3,10 @@ export default {
   content: [
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  // Dark mode bật bằng class "dark" trên <html> (ThemeProvider quản lý)
   darkMode: "class",
   theme: {
     extend: {
       colors: {
-        // Màu thương hiệu (xanh eco), dùng bằng text-brand-500, bg-brand-600...
         brand: {
           50: "#ecfdf5",
           100: "#d1fae5",
@@ -21,17 +19,14 @@ export default {
           800: "#065f46",
           900: "#064e3b",
         },
-        // Màu ngữ nghĩa -> biến CSS (src/app/index.css), tự đổi theo light / dark.
-        // Dạng "R G B" để dùng được độ trong suốt: bg-surface/80, text-muted/50...
-        ink: "rgb(var(--ct-ink) / <alpha-value>)",            // chữ chính
-        muted: "rgb(var(--ct-muted) / <alpha-value>)",        // chữ phụ
-        surface: "rgb(var(--ct-surface) / <alpha-value>)",    // card, modal, sidebar
-        subtle: "rgb(var(--ct-subtle) / <alpha-value>)",      // nền rất nhạt (hover, ô readonly)
-        soft: "rgb(var(--ct-soft) / <alpha-value>)",          // nền nhạt (badge neutral, track progress)
-        line: "rgb(var(--ct-line) / <alpha-value>)",          // viền mảnh, kẻ bảng
-        "line-strong": "rgb(var(--ct-line-strong) / <alpha-value>)", // viền input
+        ink: "rgb(var(--ct-ink) / <alpha-value>)",
+        muted: "rgb(var(--ct-muted) / <alpha-value>)",
+        surface: "rgb(var(--ct-surface) / <alpha-value>)",
+        subtle: "rgb(var(--ct-subtle) / <alpha-value>)",
+        soft: "rgb(var(--ct-soft) / <alpha-value>)",
+        line: "rgb(var(--ct-line) / <alpha-value>)",
+        "line-strong": "rgb(var(--ct-line-strong) / <alpha-value>)",
       },
-      // Các gradient dùng chung: bg-gradient-brand, bg-gradient-sunrise...
       backgroundImage: {
         "gradient-brand": "linear-gradient(135deg, #10b981 0%, #06b6d4 100%)",
         "gradient-leaf": "linear-gradient(135deg, #34d399 0%, #059669 100%)",

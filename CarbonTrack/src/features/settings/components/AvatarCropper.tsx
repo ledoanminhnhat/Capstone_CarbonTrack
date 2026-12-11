@@ -8,10 +8,9 @@ import { useObjectUrl } from "@/hooks/useObjectUrl";
 import { MAX_ZOOM, MIN_ZOOM, useImageCrop } from "../hooks/useImageCrop";
 import { useT } from "@/i18n/I18nProvider";
 
-const VIEW = 280; // khung crop (px)
-const OUTPUT = 512; // ảnh xuất ra (px)
+const VIEW = 280;
+const OUTPUT = 512;
 
-/** Hộp thoại crop avatar: kéo để di chuyển, lăn chuột / thanh trượt để zoom. */
 export default function AvatarCropper({
   file,
   busy = false,
@@ -50,7 +49,6 @@ export default function AvatarCropper({
             style={crop.imageStyle}
           />
         )}
-        {/* Lớp phủ tối quanh vòng tròn */}
         <div
           className="absolute inset-0 pointer-events-none rounded-full"
           style={{ boxShadow: "0 0 0 999px rgba(0,0,0,0.5)", border: "2px solid rgba(255,255,255,0.8)" }}

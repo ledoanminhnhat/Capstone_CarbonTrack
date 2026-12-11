@@ -16,14 +16,12 @@ public class RecommendationController {
         this.recommendationService = recommendationService;
     }
 
-    // GET /api/recommendations?month=MM/yyyy  (bỏ month = toàn bộ thời gian)
     @GetMapping
     public RecommendationResponse get(@AuthenticationPrincipal String userId,
                                       @RequestParam(required = false) String month) {
         return recommendationService.forUser(userId, month);
     }
 
-    // POST /api/recommendations/{ruleId}/apply -> biến gợi ý thành challenge và tham gia
     @PostMapping("/{ruleId}/apply")
     public ApplyResponse apply(@AuthenticationPrincipal String userId,
                                @PathVariable String ruleId) {

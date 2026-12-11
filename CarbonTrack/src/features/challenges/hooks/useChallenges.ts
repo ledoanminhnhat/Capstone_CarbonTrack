@@ -8,7 +8,6 @@ import type { ChallengeView } from "../types";
 import { getChallenges, joinChallenge } from "../services/challenge.service";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Challenge của user: danh sách, chia nhóm, tham gia. */
 export function useChallenges() {
   const t = useT();
   const toast = useToast();

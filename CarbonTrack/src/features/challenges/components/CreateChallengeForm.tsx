@@ -10,8 +10,6 @@ import FormField from "@/components/ui/FormField";
 import type { MatchType } from "../types";
 import { matchValuesFor, type ChallengeForm } from "../hooks/useAdminChallenges";
 
-
-/** Form tạo challenge (nằm trong modal "New challenge"). */
 export default function CreateChallengeForm({
   form,
   onChange,

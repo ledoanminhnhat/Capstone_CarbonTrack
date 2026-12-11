@@ -46,7 +46,6 @@ public class ChallengeService {
         this.userRepo = userRepo;
     }
 
-    /** Danh sách challenge đang mở, kèm trạng thái + tiến độ của người dùng. */
     public List<ChallengeView> listForUser(String userId) {
         List<Activity> acts = activityRepo.findByUserId(userId);
 
@@ -62,7 +61,6 @@ public class ChallengeService {
             int progress = computeProgress(acts, ch, uc.getJoinedDate());
             String status = uc.getStatus();
 
-            // Chuyển sang COMPLETED + cộng điểm (chỉ 1 lần) khi đạt mục tiêu
             if (progress >= ch.getTarget() && !"COMPLETED".equals(status)) {
                 uc.setStatus("COMPLETED");
                 userChallengeRepo.save(uc);
@@ -81,7 +79,7 @@ public class ChallengeService {
     }
 
     private int computeProgress(List<Activity> acts, Challenge ch, String joinedDateIso) {
-        LocalDate joined = LocalDate.parse(joinedDateIso); // ISO yyyy-MM-dd
+        LocalDate joined = LocalDate.parse(joinedDateIso);
         boolean byCategory = "CATEGORY".equals(ch.getMatchType());
         return (int) acts.stream().filter(a -> {
             LocalDate d = LocalDate.parse(a.getDate(), ACT_FMT);
@@ -92,7 +90,6 @@ public class ChallengeService {
         }).count();
     }
 
-    /** Tham gia 1 challenge (idempotent: đã join rồi thì bỏ qua). */
     public void join(String userId, String challengeId) {
         Challenge ch = challengeRepo.findById(challengeId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Challenge not found"));
@@ -103,11 +100,7 @@ public class ChallengeService {
                 null, userId, challengeId, LocalDate.now().toString(), "IN_PROGRESS"));
     }
 
-    // ===== Admin =====
-
-    /** Tất cả challenge (kể cả inactive) + số người tham gia / đã hoàn thành. */
     public List<AdminChallengeView> listAll() {
-        // chỉ đếm user còn tồn tại (khớp với danh sách người tham gia; dữ liệu cũ có thể còn bản ghi của user đã xóa)
         List<UserChallenge> all0 = userChallengeRepo.findAll();
         Set<String> existing = new HashSet<>();
         userRepo.findAllById(all0.stream().map(UserChallenge::getUserId).distinct().toList())
@@ -117,9 +110,8 @@ public class ChallengeService {
         List<Challenge> all = challengeRepo.findAll();
         all.forEach(ch -> byId.put(ch.getId(), ch));
 
-        // tải activity mỗi người 1 lần, dùng chung cho mọi challenge họ tham gia
         Map<String, List<Activity>> actsByUser = new HashMap<>();
-        Map<String, int[]> stats = new HashMap<>(); // challengeId -> [participants, completed]
+        Map<String, int[]> stats = new HashMap<>();
         for (UserChallenge uc : joins) {
             Challenge ch = byId.get(uc.getChallengeId());
             if (ch == null) continue;
@@ -134,7 +126,6 @@ public class ChallengeService {
         }).toList();
     }
 
-    /** Những người đã tham gia 1 challenge + tiến độ (tính trực tiếp từ activity). */
     public List<Participant> participants(String challengeId) {
         Challenge ch = challengeRepo.findById(challengeId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Challenge not found"));
@@ -144,7 +135,7 @@ public class ChallengeService {
                 .forEach(u -> users.put(u.getId(), u));
 
         return joins.stream()
-                .filter(uc -> users.containsKey(uc.getUserId())) // bỏ qua user đã bị xóa
+                .filter(uc -> users.containsKey(uc.getUserId()))
                 .map(uc -> {
                     User u = users.get(uc.getUserId());
                     int progress = computeProgress(activityRepo.findByUserId(u.getId()), ch, uc.getJoinedDate());
@@ -152,16 +143,11 @@ public class ChallengeService {
                     return new Participant(u.getId(), u.getName(), u.getAvatarUrl(), uc.getJoinedDate(),
                             Math.min(progress, ch.getTarget()), ch.getTarget(), status);
                 })
-                // xong trước, rồi tiến độ cao -> thấp
                 .sorted(Comparator.comparing((Participant p) -> !"COMPLETED".equals(p.status()))
                         .thenComparing(Participant::progress, Comparator.reverseOrder()))
                 .toList();
     }
 
-    /**
-     * Admin chỉ xem, không cộng điểm: trạng thái lưu có thể chưa kịp cập nhật
-     * (chỉ cập nhật khi user mở trang Challenges) nên tính lại từ tiến độ.
-     */
     private static boolean isCompleted(UserChallenge uc, int progress, Challenge ch) {
         return "COMPLETED".equals(uc.getStatus()) || progress >= ch.getTarget();
     }
@@ -186,6 +172,6 @@ public class ChallengeService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Challenge not found");
         }
         challengeRepo.deleteById(challengeId);
-        userChallengeRepo.deleteByChallengeId(challengeId); // dọn tham gia liên quan
+        userChallengeRepo.deleteByChallengeId(challengeId);
     }
 }

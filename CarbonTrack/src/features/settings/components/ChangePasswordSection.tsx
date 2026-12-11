@@ -20,10 +20,6 @@ function Check({ ok, children }: { ok: boolean; children: React.ReactNode }) {
   );
 }
 
-/**
- * Tab Password: form đổi mật khẩu + yêu cầu mật khẩu (tick theo thời gian thực).
- * Tài khoản tạo bằng Google (hasPassword = false): form "Set password" — không có ô mật khẩu hiện tại.
- */
 export default function ChangePasswordSection({
   hasPassword,
   onPasswordSet,

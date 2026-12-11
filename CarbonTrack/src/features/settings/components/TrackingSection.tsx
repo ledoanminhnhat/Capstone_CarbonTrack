@@ -15,7 +15,6 @@ import SettingsAside, { AsideRow, SettingsLayout } from "./SettingsAside";
 
 const PRESETS = [1200, 1800, 2400, 3600];
 
-/** Tab Tracking: đặt mục tiêu phát thải năm + bảng quy đổi tháng / ngày. */
 export default function TrackingSection({
   profile,
   onUpdated,

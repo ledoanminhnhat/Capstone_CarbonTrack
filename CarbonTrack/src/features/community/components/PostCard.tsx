@@ -15,7 +15,6 @@ import { ImageCarousel, TextPostCard } from "./PostMedia";
 import LikersModal from "./LikersModal";
 import type { LikersTarget } from "../hooks/useLikers";
 
-/** "Liked by You and 4 others" / "Liked by Lan" */
 function LikedBy({ post, onOpen }: { post: Post; onOpen: () => void }) {
   const { t } = useI18n();
   if (post.likeCount === 0) return <p className="m-0 text-muted text-[0.85rem]">{t("community.beFirstLike")}</p>;
@@ -55,7 +54,6 @@ function IconBtn({ label, onClick, children }: { label: string; onClick: () => v
   );
 }
 
-/** 1 bài đăng kiểu Instagram. */
 export default function PostCard({
   post,
   meId,
@@ -89,7 +87,6 @@ export default function PostCard({
 
   return (
     <article className={`bg-surface rounded-2xl shadow-card overflow-hidden ${highlighted ? "ring-2 ring-brand-400" : ""}`}>
-      {/* Header */}
       <header className="flex items-center gap-3 px-4 py-3">
         <AuthorAvatar author={post.author} size="sm" />
         <div className="flex-1 min-w-0 flex items-baseline gap-1.5">
@@ -105,7 +102,6 @@ export default function PostCard({
         <PostMenu canDelete={post.canDelete} canHide={!isMine} onDelete={onDelete} onHide={onHide} />
       </header>
 
-      {/* Media: ảnh hoặc thẻ gradient cho bài chỉ có chữ */}
       {hasImages ? (
         <ImageCarousel urls={post.imageUrls} liked={post.likedByMe} onLike={like} />
       ) : (
@@ -113,7 +109,6 @@ export default function PostCard({
       )}
 
       <div className="px-4 pt-3 pb-4 flex flex-col gap-2.5">
-        {/* Actions */}
         <div className="flex items-center gap-4">
           <IconBtn label={post.likedByMe ? t("community.unlike") : t("community.like")} onClick={like}>
             <span key={bounce} className="block" style={bounce ? { animation: "like-bounce 0.3s ease-out" } : undefined}>
@@ -123,10 +118,8 @@ export default function PostCard({
           <IconBtn label={t("community.comment")} onClick={() => commentInput.current?.focus()}>
             <FaRegComment size={21} />
           </IconBtn>
-          {/* chỉ share được bài của người khác */}
           {!isMine && (
             <IconBtn label={t("community.share")} onClick={onShare}>
-              {/* đã share thì icon đặc màu xanh */}
               {post.sharedByMe ? <FaPaperPlane size={20} className="text-brand-500" /> : <FaRegPaperPlane size={20} />}
             </IconBtn>
           )}
@@ -143,7 +136,6 @@ export default function PostCard({
 
         <LikedBy post={post} onOpen={() => setLikers({ kind: "post", id: post.id })} />
 
-        {/* Caption (bài chữ đã hiện trong thẻ gradient) */}
         {hasImages && <PostCaption author={post.author.name} content={post.content} />}
 
         <PostComments

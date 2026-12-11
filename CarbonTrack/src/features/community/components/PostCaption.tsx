@@ -5,7 +5,6 @@ import { useT } from "@/i18n/I18nProvider";
 
 const COLLAPSE_AT = 125;
 
-/** Caption kiểu Instagram: tên đậm + nội dung, dài thì "... more". */
 export default function PostCaption({ author, content }: { author: string; content: string }) {
   const t = useT();
   const [open, setOpen] = useState(false);

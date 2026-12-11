@@ -7,7 +7,6 @@ import Badge from "@/components/ui/Badge";
 import ActivityIconBox from "@/features/activities/components/ActivityIconBox";
 import type { AdminChallenge } from "../types";
 
-/** Danh sách Admin Challenge dạng thẻ (thay bảng trên mobile); bấm thẻ để xem chi tiết. */
 export default function AdminChallengeCardList({
   challenges,
   loading,
@@ -40,7 +39,7 @@ export default function AdminChallengeCardList({
             </span>
             <button
               onClick={(e) => {
-                e.stopPropagation(); // không mở chi tiết
+                e.stopPropagation();
                 onDelete(c);
               }}
               className="w-8 h-8 rounded-lg flex items-center justify-center text-rose-500 hover:bg-rose-50 shrink-0"

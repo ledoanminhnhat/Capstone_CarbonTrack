@@ -7,10 +7,6 @@ export type SettingsTab = (typeof SETTINGS_TABS)[number];
 
 const isTab = (v: string): v is SettingsTab => (SETTINGS_TABS as readonly string[]).includes(v);
 
-/**
- * Mục Settings đang mở (profile, password, tracking, appearance, hidden, reminders hoặc null nếu đang ở trang chủ Settings danh mục).
- * Đồng bộ với URL hash (/settings#tracking). Nếu không có hash -> hiển thị danh sách mục.
- */
 export function useSettingsTab() {
   const [tab, setTabState] = useState<SettingsTab | null>(null);
 

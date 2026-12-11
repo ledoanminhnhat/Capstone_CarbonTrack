@@ -3,7 +3,6 @@ import Link from "next/link";
 
 export const metadata: Metadata = { title: "Privacy Policy – CarbonTrack" };
 
-/** Trang chính sách quyền riêng tư (public) – Google OAuth yêu cầu khi publish app. */
 export default function PrivacyPage() {
   return (
     <main className="min-h-screen bg-surface px-4 py-12">

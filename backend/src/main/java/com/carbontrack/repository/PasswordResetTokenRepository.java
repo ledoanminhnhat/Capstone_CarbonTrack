@@ -9,7 +9,6 @@ public interface PasswordResetTokenRepository extends MongoRepository<PasswordRe
 
     Optional<PasswordResetToken> findByTokenHash(String tokenHash);
 
-    // mã mới nhất của user (để chặn gửi mail liên tục)
     Optional<PasswordResetToken> findTopByUserIdOrderByCreatedAtDesc(String userId);
 
     void deleteByUserId(String userId);

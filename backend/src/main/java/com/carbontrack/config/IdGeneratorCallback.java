@@ -6,10 +6,6 @@ import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
-/**
- * Trước khi lưu bất kỳ document nào: nếu chưa có id thì tự gán 1 UUID.
- * Nhờ vậy toàn hệ thống dùng UUID thay cho ObjectId mặc định của Mongo.
- */
 @Component
 public class IdGeneratorCallback implements BeforeConvertCallback<HasId> {
 

@@ -10,7 +10,6 @@ import { useT } from "@/i18n/I18nProvider";
 
 const firstSub = (c: Category) => CATEGORY_CONFIG[c].subCategories[0].value;
 
-/** State + lưu cho modal Log Activity. */
 export function useLogActivityForm(onSaved?: () => void) {
   const t = useT();
   const [category, setCategoryState] = useState<Category>("Transport");
@@ -36,7 +35,7 @@ export function useLogActivityForm(onSaved?: () => void) {
     setSaving(true);
     try {
       await logActivity({ category, subCategory, amount: value });
-      notifyActivityLogged(); // Dashboard / History tự tải lại
+      notifyActivityLogged();
       onSaved?.();
       return true;
     } catch (e) {

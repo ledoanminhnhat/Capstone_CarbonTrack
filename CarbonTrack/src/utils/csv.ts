@@ -1,4 +1,3 @@
-/** Tải file CSV về máy (có BOM để Excel đọc đúng UTF-8). */
 export function downloadCsv(filename: string, header: string[], rows: (string | number)[][]) {
   const escape = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
   const csv = [header, ...rows].map((r) => r.map(escape).join(",")).join("\r\n");

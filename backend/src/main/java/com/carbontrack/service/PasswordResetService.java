@@ -21,12 +21,6 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
 
-/**
- * Quên mật khẩu: gửi link có mã dùng 1 lần qua email, rồi đặt mật khẩu mới bằng mã đó.
- * - Không tiết lộ email có tồn tại hay không (luôn trả lời giống nhau).
- * - Chỉ lưu hash SHA-256 của mã; mã hết hạn sau 30 phút; mỗi user tối đa 1 mail / 60 giây.
- * - Tài khoản chỉ đăng nhập Google (chưa có mật khẩu) cũng dùng được để đặt mật khẩu lần đầu.
- */
 @Service
 public class PasswordResetService {
 
@@ -50,19 +44,17 @@ public class PasswordResetService {
         this.frontendUrl = frontendUrl.replaceAll("/+$", "");
     }
 
-    /** Gửi mail đặt lại mật khẩu nếu email có tài khoản. Không có thì im lặng bỏ qua. */
     public void requestReset(String rawEmail) {
         List<User> matches = userRepo.findAllByEmailIgnoreCase(rawEmail.trim().toLowerCase(Locale.ROOT));
-        if (matches.size() != 1) return; // không có (hoặc trùng bất thường) → không làm gì
+        if (matches.size() != 1) return;
         User user = matches.get(0);
 
-        // chặn spam: vừa gửi trong 60 giây thì bỏ qua
         boolean tooSoon = tokenRepo.findTopByUserIdOrderByCreatedAtDesc(user.getId())
                 .map(t -> t.getCreatedAt().plus(RESEND_COOLDOWN).isAfter(Instant.now()))
                 .orElse(false);
         if (tooSoon) return;
 
-        tokenRepo.deleteByUserId(user.getId()); // chỉ giữ mã mới nhất
+        tokenRepo.deleteByUserId(user.getId());
         String token = newToken();
         PasswordResetToken t = new PasswordResetToken();
         t.setUserId(user.getId());
@@ -75,12 +67,10 @@ public class PasswordResetService {
         mailService.sendPasswordReset(user.getEmail(), user.getName(), link, VALID_MINUTES);
     }
 
-    /** Kiểm tra mã còn dùng được không (để trang reset báo lỗi sớm). */
     public void validate(String token) {
         load(token);
     }
 
-    /** Đặt mật khẩu mới bằng mã; dùng xong thì hủy mọi mã của user. */
     public void resetPassword(String token, String newPassword) {
         PasswordResetToken t = load(token);
         User user = userRepo.findById(t.getUserId()).orElseThrow(this::invalid);
@@ -104,7 +94,6 @@ public class PasswordResetService {
                 "This reset link is invalid or has expired. Please request a new one.");
     }
 
-    /** 32 byte ngẫu nhiên, mã hóa base64url (an toàn để đặt trong URL). */
     private static String newToken() {
         byte[] bytes = new byte[32];
         RANDOM.nextBytes(bytes);

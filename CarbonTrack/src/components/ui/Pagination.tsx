@@ -14,7 +14,6 @@ interface PaginationProps {
   last: () => void;
 }
 
-/** Thanh phân trang; nhận thẳng kết quả của usePagination. */
 export default function Pagination({ page, totalPages, from, to, total, first, prev, next, last }: PaginationProps) {
   const t = useT();
   const btn = (disabled: boolean) =>

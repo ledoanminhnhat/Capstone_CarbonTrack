@@ -2,10 +2,6 @@
 
 import { useRef, useState } from "react";
 
-/**
- * Double-click / double-tap để like (kiểu Instagram): chỉ like, không bỏ like.
- * Trả về `heartKey` đổi mỗi lần -> dùng làm key để chạy lại hiệu ứng tim.
- */
 export function useDoubleTapLike(liked: boolean, onLike: () => void) {
   const [heartKey, setHeartKey] = useState(0);
   const lastTap = useRef(0);
@@ -19,7 +15,6 @@ export function useDoubleTapLike(liked: boolean, onLike: () => void) {
     heartKey,
     handlers: {
       onDoubleClick: trigger,
-      // điện thoại: 2 lần chạm trong 300ms
       onTouchEnd: () => {
         const now = Date.now();
         if (now - lastTap.current < 300) trigger();

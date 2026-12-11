@@ -3,7 +3,6 @@ import { downloadCsv } from "@/utils/csv";
 import { isoDate } from "@/utils/date";
 import type { TFunc } from "@/i18n/types";
 
-/** Xuất các dòng đang lọc ra CSV. */
 export function exportHistoryCsv(rows: Activity[], t: TFunc, tDyn: (key: string, fallback: string) => string) {
   downloadCsv(
     `carbontrack-history-${isoDate()}.csv`,

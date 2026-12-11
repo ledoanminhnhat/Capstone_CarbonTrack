@@ -37,7 +37,6 @@ function AdminUsers() {
           shown={f.filtered.length}
           total={users.length}
         />
-        {/* bảng trên desktop, thẻ trên mobile */}
         <div className="hidden md:block">
           <UserTable
             users={pager.pageItems}
@@ -65,7 +64,6 @@ function AdminUsers() {
 }
 
 export default function AdminPage() {
-  // Chỉ ADMIN mới vào được, còn lại đá về /home
   const allowed = useRequireAuth("ADMIN");
   return allowed ? <AdminUsers /> : null;
 }

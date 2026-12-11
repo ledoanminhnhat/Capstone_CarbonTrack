@@ -3,7 +3,6 @@
 import React from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 
-/** Khung tooltip chung cho các biểu đồ. */
 export function TooltipBox({ children }: { children: React.ReactNode }) {
   return <div className="bg-surface px-3 py-2 rounded-lg shadow-card text-[0.8rem]">{children}</div>;
 }
@@ -13,7 +12,6 @@ interface TooltipProps {
   payload?: { value: number; payload: Record<string, unknown> }[];
 }
 
-/** Biểu đồ đường: ngày + kg CO2. */
 export function LineTooltip({ active, payload }: TooltipProps) {
   const { t } = useI18n();
   if (!active || !payload?.length) return null;
@@ -26,7 +24,6 @@ export function LineTooltip({ active, payload }: TooltipProps) {
   );
 }
 
-/** Biểu đồ tròn: category + % + kg. */
 export function PieTooltip({ active, payload }: TooltipProps) {
   const { tDyn } = useI18n();
   if (!active || !payload?.length) return null;

@@ -7,7 +7,6 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import { categoryColor } from "@/constants/categories";
 import type { CategoryBreakdown } from "../types";
 
-/** Biểu đồ tròn (conic-gradient) + tỉ trọng theo category + thanh "now vs after". */
 export default function FootprintDrivers({
   userName,
   totalCo2,

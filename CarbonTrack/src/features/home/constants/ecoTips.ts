@@ -1,6 +1,3 @@
-// Mẹo giảm phát thải cho thẻ Eco Tip (chữ nằm trong i18n/messages/*/home.ts), mỗi mẹo kèm 1 ảnh Unsplash (miễn phí, có ghi credit).
-// Số liệu khớp với hệ số trong backend EmissionService.
-
 export type EcoTipId =
   | "bus"
   | "meatFree"
@@ -12,12 +9,11 @@ export type EcoTipId =
   | "electronics";
 
 export interface EcoTip {
-  /** key bản dịch: home.tips.<id>.title / .text */
   id: EcoTipId;
   photo: {
-    id: string;        // phần sau "photo-" trên images.unsplash.com
+    id: string;
     author: string;
-    pageUrl: string;   // trang ảnh trên Unsplash (để ghi credit)
+    pageUrl: string;
   };
 }
 
@@ -88,9 +84,7 @@ export const ECO_TIPS: EcoTip[] = [
   },
 ];
 
-/** Link ảnh đã resize (Unsplash CDN). */
 export const tipImageUrl = (id: string, width = 800) =>
   `https://images.unsplash.com/photo-${id}?w=${width}&q=70&auto=format&fit=crop`;
 
-/** UTM theo yêu cầu ghi nguồn của Unsplash. */
 export const UNSPLASH_UTM = "?utm_source=carbontrack&utm_medium=referral";

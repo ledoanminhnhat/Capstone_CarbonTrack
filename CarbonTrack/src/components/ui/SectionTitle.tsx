@@ -1,7 +1,6 @@
 import React from "react";
 import Badge from "./Badge";
 
-/** Tiêu đề 1 khối nội dung, có thể kèm số đếm. */
 export default function SectionTitle({
   children,
   count,

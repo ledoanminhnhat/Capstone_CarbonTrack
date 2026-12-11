@@ -2,9 +2,7 @@ import React from "react";
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
-  /** Thêm hiệu ứng nổi khi hover */
   hover?: boolean;
-  /** Dải màu gradient mỏng ở viền trên */
   accent?: "brand" | "ocean" | "sunrise" | "berry" | "none";
 }
 

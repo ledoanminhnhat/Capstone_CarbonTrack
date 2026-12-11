@@ -1,6 +1,5 @@
 import React from "react";
 
-/** Nhãn + ô nhập. */
 export default function FormField({
   label,
   children,

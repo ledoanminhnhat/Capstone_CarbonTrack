@@ -41,7 +41,6 @@ public class UserService {
     public void changePassword(String userId, String currentPassword, String newPassword) {
         User user = findOrThrow(userId);
 
-        // Tài khoản tạo bằng Google chưa có mật khẩu → cho đặt lần đầu, không cần mật khẩu hiện tại
         if (user.getPassword() != null
                 && (currentPassword == null || !passwordEncoder.matches(currentPassword, user.getPassword()))) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Mật khẩu hiện tại không đúng");
@@ -51,14 +50,12 @@ public class UserService {
         userRepository.save(user);
     }
 
-    /** Lưu mục tiêu phát thải 1 năm (kg CO2). */
     public UserProfile updateTracking(String userId, double yearlyGoalKg) {
         User user = findOrThrow(userId);
         user.setYearlyGoalKg(Math.round(yearlyGoalKg * 10) / 10.0);
         return toProfile(userRepository.save(user));
     }
 
-    /** Đặt avatar mới (phải là ảnh trong folder avatars của mình) hoặc null để xóa. */
     public UserProfile updateAvatar(String userId, String avatarUrl) {
         if (avatarUrl != null && !uploadService.isOwnImage(avatarUrl, UploadService.Kind.AVATAR)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid avatar URL");

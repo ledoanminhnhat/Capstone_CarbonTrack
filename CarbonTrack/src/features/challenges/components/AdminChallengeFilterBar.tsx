@@ -10,16 +10,12 @@ import { useI18n } from "@/i18n/I18nProvider";
 export const ALL = "ALL";
 
 export interface ChallengeFilters {
-  /** ALL | SUBCATEGORY (activity) | CATEGORY */
   matchType: typeof ALL | MatchType;
-  /** ALL hoặc 1 giá trị cụ thể (Bus, Transport…) */
   matchValue: string;
 }
 
 export const EMPTY_FILTERS: ChallengeFilters = { matchType: ALL, matchValue: ALL };
 
-
-/** Lọc challenge theo luật: loại (Activity / Category) rồi tới giá trị cụ thể. */
 export default function AdminChallengeFilterBar({
   filters,
   onChange,
@@ -51,7 +47,6 @@ export default function AdminChallengeFilterBar({
   return (
     <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
       <div className="flex-1 md:flex-none md:w-36">
-        {/* đổi loại thì reset giá trị */}
         <Select
           value={filters.matchType}
           onChange={(v) => onChange({ matchType: v as ChallengeFilters["matchType"], matchValue: ALL })}
@@ -80,7 +75,6 @@ export default function AdminChallengeFilterBar({
   );
 }
 
-/** Áp bộ lọc lên danh sách. */
 export function applyChallengeFilters<T extends { matchType: MatchType; matchValue: string }>(
   list: T[],
   f: ChallengeFilters,

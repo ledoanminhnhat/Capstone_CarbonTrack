@@ -10,7 +10,6 @@ import java.util.List;
 
 public interface PostRepository extends MongoRepository<Post, String> {
 
-    // Feed: bỏ bài của những user đã bị mình ẩn (danh sách rỗng = lấy hết)
     Page<Post> findByUserIdNotInOrderByCreatedAtDesc(Collection<String> excludedUserIds, Pageable pageable);
 
     List<Post> findByUserId(String userId);

@@ -14,7 +14,6 @@ const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
 const BUTTON_CLASS =
   "w-full flex items-center justify-center gap-3 py-3 border border-line-strong rounded-xl font-semibold text-ink hover:bg-subtle transition-colors disabled:opacity-60";
 
-/** Dòng "or" + nút đăng nhập Google. */
 export default function SocialLogin({ label }: { label: string }) {
   const t = useT();
   return (
@@ -56,7 +55,6 @@ function GoogleButton({ label }: { label: string }) {
       toast.error(t("google.failed"));
       setLoading(false);
     },
-    // người dùng đóng popup
     onNonOAuthError: () => setLoading(false),
   });
 
@@ -67,7 +65,6 @@ function GoogleButton({ label }: { label: string }) {
   );
 }
 
-/** Chưa set NEXT_PUBLIC_GOOGLE_CLIENT_ID. */
 function NotConfiguredButton({ label }: { label: string }) {
   const t = useT();
   const toast = useToast();

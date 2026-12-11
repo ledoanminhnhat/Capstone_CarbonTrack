@@ -8,7 +8,6 @@ interface StatTileProps {
   unit?: string;
   icon: React.ReactNode;
   variant?: Variant;
-  /** màu icon cho variant "white", vd "text-rose-500 bg-rose-50" */
   iconCls?: string;
 }
 
@@ -18,7 +17,6 @@ const gradient: Record<Exclude<Variant, "white">, string> = {
   sunrise: "bg-gradient-sunrise shadow-card",
 };
 
-/** Ô thống kê giống 4 ô ở Dashboard. */
 export default function StatTile({
   label,
   value,

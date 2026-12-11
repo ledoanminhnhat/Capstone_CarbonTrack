@@ -57,10 +57,6 @@ function CommentRow({
   );
 }
 
-/**
- * Comment dưới bài: "View all N comments", vài comment xem trước, ô "Add a comment… Post".
- * Reply 2 tầng: reply nằm thụt dưới comment gốc, mặc định thu gọn ("View N replies").
- */
 const PostComments = forwardRef<
   HTMLInputElement,
   { postId: string; total: number; preview: Comment[]; onCountChange: (delta: number) => void }
@@ -70,7 +66,6 @@ const PostComments = forwardRef<
   const hidden = total - c.comments.length;
   const [likers, setLikers] = useState<LikersTarget | null>(null);
 
-  // vừa dùng nội bộ (focus khi bấm Reply) vừa đưa ra ngoài cho PostCard
   const localInput = useRef<HTMLInputElement>(null);
   useImperativeHandle(inputRef, () => localInput.current as HTMLInputElement);
 

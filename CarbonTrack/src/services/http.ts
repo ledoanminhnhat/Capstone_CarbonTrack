@@ -1,4 +1,3 @@
-// Helper gọi API dùng chung: tự gắn token, đọc lỗi từ backend, parse JSON.
 import { API_URL } from "@/constants/app";
 import { getToken } from "./session";
 import { tStatic } from "@/i18n/I18nProvider";
@@ -12,9 +11,7 @@ export class ApiError extends Error {
 interface RequestOptions {
   method?: "GET" | "POST" | "PUT" | "DELETE";
   body?: unknown;
-  /** gắn token (mặc định true) */
   auth?: boolean;
-  /** thông báo riêng theo mã lỗi, vd { 401: "Incorrect email or password" } */
   errors?: Record<number, string>;
 }
 
@@ -27,7 +24,6 @@ async function readError(res: Response): Promise<string> {
   }
 }
 
-/** Gọi API backend; trả về JSON (hoặc undefined nếu không có nội dung). */
 export async function request<T = void>(path: string, opts: RequestOptions = {}): Promise<T> {
   const { method = "GET", body, auth = true, errors } = opts;
   const token = auth ? getToken() : null;
@@ -48,7 +44,6 @@ export async function request<T = void>(path: string, opts: RequestOptions = {})
   return (text ? JSON.parse(text) : undefined) as T;
 }
 
-/** Tạo query string, bỏ qua giá trị rỗng. */
 export function query(params: Record<string, string | number | undefined | null>): string {
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {

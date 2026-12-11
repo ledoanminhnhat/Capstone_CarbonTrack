@@ -5,7 +5,6 @@ import { FaEye, FaEyeSlash } from "react-icons/fa6";
 import Input, { type InputProps } from "./Input";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Ô mật khẩu có nút hiện / ẩn. */
 export default function PasswordInput(props: Omit<InputProps, "type" | "icon" | "iconPosition">) {
   const t = useT();
   const [show, setShow] = useState(false);

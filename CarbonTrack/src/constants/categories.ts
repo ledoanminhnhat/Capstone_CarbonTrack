@@ -1,9 +1,7 @@
 import type { Category } from "@/features/activities/types";
 
-/** Thứ tự hiển thị 4 category. */
 export const CATEGORIES: Category[] = ["Transport", "Food", "Energy", "Shopping"];
 
-/** Màu mỗi category (biểu đồ, chấm màu). */
 export const CATEGORY_COLORS: Record<Category, string> = {
   Transport: "#3182ce",
   Food: "#ed8936",
@@ -13,10 +11,6 @@ export const CATEGORY_COLORS: Record<Category, string> = {
 
 export const categoryColor = (c: string) => CATEGORY_COLORS[c as Category] ?? "#a0aec0";
 
-/**
- * Màu category cho chữ / icon / badge — biến CSS (src/app/index.css) nên tự đổi theo theme:
- * light đậm hơn màu biểu đồ (vàng gốc khó đọc), dark sáng hơn để nổi trên nền tối.
- */
 export const CATEGORY_TEXT_COLORS: Record<Category, string> = {
   Transport: "var(--ct-cat-transport)",
   Food: "var(--ct-cat-food)",
@@ -26,7 +20,6 @@ export const CATEGORY_TEXT_COLORS: Record<Category, string> = {
 
 export const categoryTextColor = (c: string) => CATEGORY_TEXT_COLORS[c as Category] ?? "rgb(var(--ct-muted))";
 
-/** Class Tailwind cho tab category trong modal Log Activity. */
 export const CATEGORY_TAB_STYLE: Record<Category, { active: string; icon: string }> = {
   Transport: { active: "border-sky-500 bg-sky-50 text-sky-700", icon: "text-sky-500" },
   Food: { active: "border-orange-500 bg-orange-50 text-orange-700", icon: "text-orange-500" },
@@ -35,11 +28,10 @@ export const CATEGORY_TAB_STYLE: Record<Category, { active: string; icon: string
 };
 
 export interface SubCategory {
-  value: string; // khớp với backend EmissionService
+  value: string;
   label: string;
 }
 
-/** Sub-category theo từng category + nhãn ô nhập + đơn vị. */
 export const CATEGORY_CONFIG: Record<
   Category,
   { amountLabel: string; unit: string; subCategories: SubCategory[] }
@@ -83,12 +75,10 @@ export const CATEGORY_CONFIG: Record<
   },
 };
 
-/** Tất cả sub-category (giá trị) theo thứ tự. */
 export const SUBCATEGORIES: string[] = CATEGORIES.flatMap((c) =>
   CATEGORY_CONFIG[c].subCategories.map((s) => s.value)
 );
 
-/** Category chứa 1 sub-category (hoặc chính nó nếu đã là category). */
 export function categoryOf(value: string): Category | undefined {
   if (value in CATEGORY_CONFIG) return value as Category;
   return CATEGORIES.find((c) => CATEGORY_CONFIG[c].subCategories.some((s) => s.value === value));

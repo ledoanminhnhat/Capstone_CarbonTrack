@@ -1,4 +1,3 @@
-/** Bản gốc tiếng Anh. */
 const common = {
   common: {
     language: "Language",
@@ -18,14 +17,12 @@ const common = {
     viewAll: "View all →",
     points: "points",
   },
-  /** Tên category: key = giá trị từ backend */
   category: {
     Transport: "Transport",
     Food: "Food",
     Energy: "Energy",
     Shopping: "Shopping",
   },
-  /** Loại hoạt động (sub-category): key = giá trị từ backend */
   sub: {
     Motorbike: "Motorbike",
     Car: "Car",

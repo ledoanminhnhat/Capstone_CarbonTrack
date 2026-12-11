@@ -6,7 +6,6 @@ import { HIGH_EMISSION_KG } from "@/constants/app";
 import type { Activity } from "../types";
 import { useI18n } from "@/i18n/I18nProvider";
 
-/** Mức phát thải của 1 activity: High (≥ 5 kg) đỏ / Low xanh. Dùng ở History + Recent Activities. */
 export default function StatusBadge({ status }: { status: Activity["status"] }) {
   const { tDyn, t } = useI18n();
   const high = status === "High";

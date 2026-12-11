@@ -15,7 +15,6 @@ import { useT } from "@/i18n/I18nProvider";
 
 const THEME_LABEL = { light: "appearance.light", dark: "appearance.dark", system: "appearance.auto" } as const;
 
-/** Tab Profile: form tên / email + thẻ tóm tắt tài khoản. */
 export default function PersonalInfoSection({
   profile,
   name,

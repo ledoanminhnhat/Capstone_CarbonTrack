@@ -11,13 +11,11 @@ import {
 export type NavKey = "home" | "history" | "challenges" | "community" | "recommendations" | "settings" | "admin";
 
 export interface NavLink {
-  /** key dịch: t(`nav.${key}`) */
   key: NavKey;
   href: string;
   icon: React.ReactNode;
 }
 
-/** Danh sách trang dùng chung cho Sidebar (desktop) và thanh dưới đáy (mobile). */
 export const NAV = {
   home: { key: "home", href: "/home", icon: <FaChartPie size={18} /> },
   history: { key: "history", href: "/history", icon: <FaClockRotateLeft size={18} /> },
@@ -28,7 +26,6 @@ export const NAV = {
   admin: { key: "admin", href: "/admin", icon: <FaUserShield size={18} /> },
 } satisfies Record<string, NavLink>;
 
-/** Thứ tự trên Sidebar. */
 export const sidebarLinks = (isAdmin: boolean): NavLink[] => [
   NAV.home,
   NAV.history,
@@ -39,7 +36,6 @@ export const sidebarLinks = (isAdmin: boolean): NavLink[] => [
   ...(isAdmin ? [NAV.admin] : []),
 ];
 
-/** Các trang nằm trong mục "More" của thanh dưới đáy (mobile). */
 export const moreLinks = (isAdmin: boolean): NavLink[] => [
   NAV.challenges,
   NAV.recommendations,
@@ -47,5 +43,4 @@ export const moreLinks = (isAdmin: boolean): NavLink[] => [
   ...(isAdmin ? [NAV.admin] : []),
 ];
 
-/** Trang hiện tại có đang ở link này (hoặc trang con) không. */
 export const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);

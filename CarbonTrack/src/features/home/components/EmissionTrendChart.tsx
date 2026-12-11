@@ -19,7 +19,6 @@ export default function EmissionTrendChart({
   month: string;
   monthOptions: SelectOption[];
   onMonthChange: (m: string) => void;
-  /** mục tiêu mỗi ngày -> đường nét đứt */
   dailyGoalKg: number;
 }) {
   const t = useT();
@@ -29,7 +28,6 @@ export default function EmissionTrendChart({
         <SectionTitle className="min-w-0" subtitle={t("home.trendSubtitle", { month: monthLabel })}>
           {t("home.trendTitle")}
         </SectionTitle>
-        {/* shrink-0: không để tiêu đề dài bóp nhỏ dropdown; w-48 đủ cho nhãn dài nhất ("tháng 12 năm 2026"), khớp filter tháng ở trang History */}
         <div className="w-48 shrink-0">
           <Select value={month} onChange={onMonthChange} options={monthOptions} />
         </div>

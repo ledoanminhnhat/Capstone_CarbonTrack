@@ -7,6 +7,6 @@ import { getLeaderboard } from "../services/community.service";
 
 export function useLeaderboard() {
   const { data, reload } = useAsync<LeaderboardEntry[]>(getLeaderboard, [], []);
-  useInterval(() => reload({ silent: true }), 60_000); // cập nhật chấm online
+  useInterval(() => reload({ silent: true }), 60_000);
   return data ?? [];
 }

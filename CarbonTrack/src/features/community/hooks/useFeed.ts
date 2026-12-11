@@ -10,10 +10,8 @@ import type { Post } from "../types";
 import { deletePost, getFeed, getPost, sharePost, togglePostLike } from "../services/community.service";
 import { tStatic, useT } from "@/i18n/I18nProvider";
 
-/** Link chia sẻ 1 bài. */
 export const postShareUrl = (id: string) => `${window.location.origin}/community?post=${id}`;
 
-/** Feed Community: tải trang, thêm/xóa bài, like, share, bài được chia sẻ (?post=). */
 export function useFeed() {
   const t = useT();
   const toast = useToast();
@@ -33,7 +31,6 @@ export function useFeed() {
     try {
       const feed = await getFeed(0);
       let list = feed.posts;
-      // Link share dạng /community?post=<id>: đưa bài đó lên đầu
       const sharedId = new URLSearchParams(window.location.search).get("post");
       if (sharedId) {
         try {
@@ -48,7 +45,6 @@ export function useFeed() {
       setPage(0);
       setHasMore(feed.hasMore);
     } catch (e) {
-      // tStatic: không đưa t vào deps để đổi ngôn ngữ không tải lại feed
       setError(errorMessage(e, tStatic("community.loadFeedFailed")));
     } finally {
       setLoading(false);
@@ -100,11 +96,9 @@ export function useFeed() {
     }
   };
 
-  /** Like / bỏ like: cập nhật ngay, lỗi thì trả lại. */
   const toggleLike = async (p: Post) => {
     const prev = { likeCount: p.likeCount, likedByMe: p.likedByMe, recentLikers: p.recentLikers };
     const me = getStoredUser();
-    // thêm / bỏ mình khỏi nhóm avatar ngay, server trả về danh sách chuẩn sau
     const recentLikers = p.likedByMe
       ? p.recentLikers.filter((a) => a.id !== me?.id)
       : me

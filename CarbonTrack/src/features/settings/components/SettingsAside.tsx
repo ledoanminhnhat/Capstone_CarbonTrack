@@ -1,6 +1,5 @@
 import React from "react";
 
-/** Bố cục 1 mục Settings: nội dung chính bên trái + thẻ thông tin bên phải (xuống dưới khi màn hẹp). */
 export function SettingsLayout({ main, aside }: { main: React.ReactNode; aside?: React.ReactNode }) {
   return (
     <div className={`grid grid-cols-1 gap-6 items-start ${aside ? "xl:grid-cols-[minmax(0,1fr)_320px]" : ""}`}>
@@ -10,7 +9,6 @@ export function SettingsLayout({ main, aside }: { main: React.ReactNode; aside?:
   );
 }
 
-/** Thẻ thông tin phụ bên phải. */
 export default function SettingsAside({
   title,
   icon,
@@ -31,7 +29,6 @@ export default function SettingsAside({
   );
 }
 
-/** 1 dòng "nhãn — giá trị" trong thẻ thông tin. */
 export function AsideRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-3 py-2.5 border-b border-line last:border-b-0 text-[0.88rem]">

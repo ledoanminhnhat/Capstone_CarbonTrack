@@ -22,7 +22,6 @@ const FILTERS: { value: StatusFilter; label: TKey }[] = [
   { value: "COMPLETED", label: "challenges.completed" },
 ];
 
-/** Ô số liệu nhỏ trong phần thông tin. */
 function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="bg-subtle rounded-xl px-3 py-2.5">
@@ -32,7 +31,6 @@ function Stat({ label, value }: { label: string; value: React.ReactNode }) {
   );
 }
 
-/** Admin: chi tiết 1 challenge + ai đã tham gia và tiến độ từng người. */
 export default function AdminChallengeDetailModal({
   challenge,
   onClose,
@@ -96,7 +94,6 @@ export default function AdminChallengeDetailModal({
 
       <h4 className="m-0 mb-3 text-ink text-[0.95rem] font-bold">{t("adminChallenges.participants")}</h4>
 
-      {/* Lọc theo trạng thái */}
       <div className="flex gap-2 mb-4 flex-wrap">
         {FILTERS.map((f) => (
           <button

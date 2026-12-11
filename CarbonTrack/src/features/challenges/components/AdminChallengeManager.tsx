@@ -17,10 +17,6 @@ import AdminChallengeFilterBar, {
 import type { AdminChallenge } from "../types";
 import { useT } from "@/i18n/I18nProvider";
 
-/**
- * Trang Challenges của admin: màn chính là danh sách,
- * nút "New challenge" góc phải mở form tạo, bấm 1 dòng để xem chi tiết + người tham gia.
- */
 export default function AdminChallengeManager() {
   const t = useT();
   const a = useAdminChallenges();

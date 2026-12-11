@@ -7,7 +7,6 @@ import { isCompleted, progressPercent } from "../utils";
 import ActivityIconBox from "@/features/activities/components/ActivityIconBox";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Thẻ challenge đã tham gia (đang làm / đã xong). */
 export default function JoinedChallengeCard({ c, onClick }: { c: ChallengeView; onClick?: () => void }) {
   const t = useT();
   const done = isCompleted(c);

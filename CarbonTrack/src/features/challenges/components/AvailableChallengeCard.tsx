@@ -8,7 +8,6 @@ import Button from "@/components/ui/Button";
 import type { ChallengeView } from "../types";
 import ActivityIconBox from "@/features/activities/components/ActivityIconBox";
 
-/** Thẻ challenge chưa tham gia. */
 export default function AvailableChallengeCard({
   c,
   joining,

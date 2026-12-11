@@ -3,7 +3,6 @@
 import { useI18n } from "./I18nProvider";
 import { LANGS } from "./types";
 
-/** Nút gạt nhỏ EN | VI. */
 export default function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { lang, setLang, t } = useI18n();
 

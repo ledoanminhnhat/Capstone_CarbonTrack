@@ -13,10 +13,8 @@ import { MIN_PASSWORD_LENGTH, validateNewPassword } from "@/features/auth/valida
 import { resetPassword, validateResetToken } from "@/features/auth/services/auth.service";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Đặt lại mật khẩu từ link trong email (/reset-password?token=...). */
 export default function ResetPasswordPage() {
   const t = useT();
-  // useSearchParams cần nằm trong Suspense (Next.js App Router)
   return (
     <Suspense fallback={<p className="text-muted">{t("reset.loading")}</p>}>
       <ResetPasswordForm />
@@ -27,7 +25,6 @@ export default function ResetPasswordPage() {
 function ResetPasswordForm() {
   const t = useT();
   const token = useSearchParams().get("token") ?? "";
-  // kiểm tra link trước để báo sớm nếu đã hết hạn / đã dùng
   const check = useAsync(() => (token ? validateResetToken(token) : Promise.reject(new Error("missing"))), [token]);
 
   const [password, setPassword] = useState("");

@@ -12,13 +12,11 @@ import type { AdminChallenge } from "../types";
 import ActivityIconBox from "@/features/activities/components/ActivityIconBox";
 import AdminChallengeCardList from "./AdminChallengeCardList";
 
-/** "5 done (42%)" */
 export const completionText = (c: AdminChallenge, t: TFunc) =>
   `${t("adminChallenges.done", { n: c.completed })}${
     c.participants > 0 ? ` (${Math.round((c.completed / c.participants) * 100)}%)` : ""
   }`;
 
-/** Danh sách challenge của admin; bấm 1 dòng để xem chi tiết + người tham gia. */
 export default function AdminChallengeTable({
   challenges,
   total,
@@ -27,14 +25,11 @@ export default function AdminChallengeTable({
   onSelect,
   toolbar,
 }: {
-  /** danh sách đã lọc */
   challenges: AdminChallenge[];
-  /** tổng số trước khi lọc (để biết "không có challenge" hay "không khớp bộ lọc") */
   total: number;
   loading: boolean;
   onDelete: (c: AdminChallenge) => void;
   onSelect: (c: AdminChallenge) => void;
-  /** bộ lọc đặt cạnh tiêu đề */
   toolbar?: React.ReactNode;
 }) {
   const { t, tDyn } = useI18n();
@@ -48,7 +43,6 @@ export default function AdminChallengeTable({
         {toolbar}
       </div>
 
-      {/* Mobile: dạng thẻ */}
       <div className="md:hidden">
         <AdminChallengeCardList
           challenges={challenges}
@@ -59,7 +53,6 @@ export default function AdminChallengeTable({
         />
       </div>
 
-      {/* Desktop / tablet: dạng bảng */}
       <div className="hidden md:block">
         <Table>
           <thead>
@@ -103,7 +96,7 @@ export default function AdminChallengeTable({
                   <Td className="text-right">
                     <button
                       onClick={(e) => {
-                        e.stopPropagation(); // không mở chi tiết
+                        e.stopPropagation();
                         onDelete(c);
                       }}
                       className="inline-flex items-center gap-1 text-rose-500 hover:text-rose-700 text-[0.85rem] font-semibold"

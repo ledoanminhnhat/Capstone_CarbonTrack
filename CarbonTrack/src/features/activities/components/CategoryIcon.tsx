@@ -1,6 +1,5 @@
 import { iconFor } from "@/constants/categoryIcons";
 
-/** Icon Font Awesome của 1 category / sub-category. */
 export default function CategoryIcon({
   value,
   size = 14,

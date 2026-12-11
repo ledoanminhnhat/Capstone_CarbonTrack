@@ -1,4 +1,3 @@
-/** Bản gốc tiếng Anh. */
 const recommendations = {
   recommendations: {
     title: "Recommendations",

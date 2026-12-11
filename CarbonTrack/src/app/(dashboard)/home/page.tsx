@@ -30,7 +30,6 @@ export default function HomePage() {
     <div>
       <header className="flex flex-wrap justify-between items-start gap-4 mb-8">
         <GreetingClock name={user?.name} />
-        {/* nút Log chỉ hiện từ sm trở lên (giữ như trước) */}
         <div className="hidden sm:block">
           <Button variant="gradient" onClick={() => setIsModalOpen(true)}>
             <FaPlus size={16} className="mr-2" /> {t("home.logActivity")}

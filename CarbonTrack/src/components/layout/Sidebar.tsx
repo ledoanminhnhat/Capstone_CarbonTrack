@@ -11,8 +11,6 @@ import { logout } from "@/features/auth/services/auth.service";
 import { isActive, sidebarLinks } from "./navLinks";
 import { useT } from "@/i18n/I18nProvider";
 
-
-/** Nhãn nổi bên phải khi sidebar đang thu gọn (rê chuột vào icon). */
 function Tip({ show, children }: { show: boolean; children: React.ReactNode }) {
   if (!show) return null;
   return (
@@ -41,7 +39,6 @@ export default function Sidebar() {
         collapsed ? "w-[76px] px-3" : "w-[280px] px-5"
       } bg-surface/80 backdrop-blur-sm flex flex-col py-8 shadow-soft sticky top-0 h-screen box-border shrink-0 transition-[width,padding] duration-200`}
     >
-      {/* Logo + nút thu gọn */}
       <div className={`flex items-center mb-10 ${collapsed ? "flex-col gap-4" : "gap-3"}`}>
         <Image src="/assets/logo.png" alt="CarbonTrack" width={32} height={32} className="shrink-0" />
         {!collapsed && <h1 className="text-xl font-extrabold text-gradient-brand m-0 flex-1 whitespace-nowrap">CarbonTrack</h1>}

@@ -18,13 +18,11 @@ public class ChallengeController {
         this.challengeService = challengeService;
     }
 
-    // GET /api/challenges -> danh sách challenge + trạng thái của tôi
     @GetMapping
     public List<ChallengeView> list(@AuthenticationPrincipal String userId) {
         return challengeService.listForUser(userId);
     }
 
-    // POST /api/challenges/{id}/join -> tham gia
     @PostMapping("/{id}/join")
     public ResponseEntity<Void> join(@AuthenticationPrincipal String userId,
                                      @PathVariable String id) {

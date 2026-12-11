@@ -36,11 +36,6 @@ function Tab({ href, label, icon, active }: { href: string; label: string; icon:
   );
 }
 
-/**
- * Thanh điều hướng đáy kết hợp Sidebar Drawer trượt từ phải sang:
- * - Dưới đáy: Home · History · [＋ Log activity] · Community · More
- * - Bấm "More": Mở Sidebar trượt từ phải sang, có các trang phụ + Mini Leaderboard
- */
 export default function BottomNav() {
   const t = useT();
   const pathname = usePathname();
@@ -53,7 +48,6 @@ export default function BottomNav() {
   const more = moreLinks(user?.role === "ADMIN");
   const moreActive = more.some((l) => isActive(pathname, l.href));
 
-  // Khóa cuộn trang khi drawer mở
   useEffect(() => {
     if (drawerOpen) {
       document.body.style.overflow = "hidden";
@@ -72,7 +66,6 @@ export default function BottomNav() {
 
   return (
     <>
-      {/* 1. THANH ĐIỀU HƯỚNG DƯỚI ĐÁY (< md) */}
       <nav
         aria-label={t("nav.mainNav")}
         className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-surface/95 backdrop-blur-md border-t border-line flex items-stretch px-2 pb-[env(safe-area-inset-bottom)]"
@@ -80,7 +73,6 @@ export default function BottomNav() {
         <Tab href={NAV.home.href} label={t("nav.homeShort")} icon={NAV.home.icon} active={isActive(pathname, NAV.home.href)} />
         <Tab href={NAV.history.href} label={t("nav.history")} icon={NAV.history.icon} active={isActive(pathname, NAV.history.href)} />
 
-        {/* Nút ＋ ở giữa: log activity nhanh từ bất kỳ đâu */}
         <div className="flex-1 flex justify-center">
           <button
             onClick={() => setLogOpen(true)}
@@ -108,10 +100,8 @@ export default function BottomNav() {
         </button>
       </nav>
 
-      {/* Modal Log Activity */}
       <LogActivityModal isOpen={logOpen} onClose={() => setLogOpen(false)} />
 
-      {/* 2. SIDEBAR DRAWER TRƯỢT TỪ PHẢI SANG CHO MOBILE */}
       {drawerOpen && (
         <div
           className="md:hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex justify-end"
@@ -124,7 +114,6 @@ export default function BottomNav() {
             className="w-[85vw] max-w-[340px] h-full bg-surface shadow-2xl flex flex-col overflow-y-auto animate-[slide-left_0.25s_ease-out] border-l border-line pb-8"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Header Drawer: User Info + Nút đóng */}
             <div className="p-5 border-b border-line flex items-center justify-between bg-subtle/50">
               <div className="flex items-center gap-3 min-w-0">
                 <Avatar id={user?.id} name={user?.name} avatarUrl={user?.avatarUrl} size="md" />
@@ -142,7 +131,6 @@ export default function BottomNav() {
               </button>
             </div>
 
-            {/* Mục 1: Menu các trang phụ */}
             <div className="p-4 flex flex-col gap-1">
               <span className="text-[0.75rem] font-bold text-muted uppercase tracking-wider px-3 mb-1">
                 {t("nav.navigation")}
@@ -164,7 +152,6 @@ export default function BottomNav() {
               ))}
             </div>
 
-            {/* Mục 2: Leaderboard nằm ngay trong Sidebar Drawer */}
             <div className="p-4 mx-4 rounded-2xl bg-subtle/70 border border-line flex flex-col gap-3 my-2">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-ink text-sm flex items-center gap-2">
@@ -200,7 +187,6 @@ export default function BottomNav() {
               )}
             </div>
 
-            {/* Mục 3: Logout ở cuối drawer */}
             <div className="mt-auto p-4 pt-2">
               <button
                 onClick={() => {

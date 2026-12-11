@@ -14,7 +14,6 @@ const OPTIONS: { value: ThemePref; label: TKey; hint: TKey; icon: React.ReactNod
   { value: "system", label: "appearance.auto", hint: "appearance.autoHint", icon: <FaDesktop size={14} /> },
 ];
 
-/** Khung app thu nhỏ với màu cố định của từng theme (để xem trước). */
 function MiniApp({ dark }: { dark: boolean }) {
   const page = dark ? "#141517" : "#f0fdf4";
   const card = dark ? "#1c1e21" : "#ffffff";
@@ -38,7 +37,6 @@ function MiniApp({ dark }: { dark: boolean }) {
   );
 }
 
-/** Tab Appearance: Light / Dark / Auto, có xem trước. Lưu trên máy này. */
 export default function AppearanceSection() {
   const t = useT();
   const { theme, setTheme } = useTheme();

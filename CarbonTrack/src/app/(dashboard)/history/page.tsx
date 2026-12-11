@@ -42,7 +42,6 @@ export default function HistoryPage() {
           onChange={set}
           monthOptions={monthOptions}
           actions={
-            // Export nằm cuối hàng search/filter: mobile chỉ icon, web có chữ
             <Button
               variant="outline"
               onClick={handleExport}

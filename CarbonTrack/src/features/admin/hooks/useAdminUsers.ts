@@ -10,13 +10,12 @@ import type { AdminUser } from "../types";
 import { changeRole, deleteUser, getUsers } from "../services/admin.service";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Admin: danh sách user, đổi role, xóa. */
 export function useAdminUsers() {
   const t = useT();
   const toast = useToast();
   const confirm = useConfirm();
   const { data, setData, loading, error, reload } = useAsync<AdminUser[]>(getUsers, [], []);
-  useInterval(() => reload({ silent: true }), 60_000); // cập nhật chấm online
+  useInterval(() => reload({ silent: true }), 60_000);
 
   const replace = (u: AdminUser) => setData((prev) => (prev ?? []).map((x) => (x.id === u.id ? u : x)));
 

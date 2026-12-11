@@ -10,7 +10,6 @@ import community from "./community";
 import recommendations from "./recommendations";
 import admin from "./admin";
 
-/** Bản tiếng Việt, cấu trúc giống hệt en/. */
 const vi: Messages = {
   ...common,
   ...nav,

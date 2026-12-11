@@ -14,10 +14,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    // suppressHydrationWarning: class "dark" được gắn trước khi React chạy
     <html lang="en" className={inter.className} suppressHydrationWarning>
       <head>
-        {/* gắn theme trước khi vẽ trang -> không nháy trắng khi đang ở dark mode */}
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>

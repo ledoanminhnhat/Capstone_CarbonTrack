@@ -17,14 +17,9 @@ interface SelectProps {
   className?: string;
 }
 
-/** Chiều cao tối đa của danh sách (khớp max-h-60). */
 const LIST_MAX_H = 240;
 const GAP = 8;
 
-/**
- * Dropdown dùng chung. Danh sách được render qua portal ra <body> (position: fixed)
- * để không bị cắt khi nằm trong khung có overflow (vd Modal); thiếu chỗ bên dưới thì lật lên trên.
- */
 export default function Select({
   options,
   value,
@@ -39,7 +34,6 @@ export default function Select({
 
   const selectedOption = options.find((opt) => opt.value === value);
 
-  // Tính vị trí danh sách theo nút bấm
   useLayoutEffect(() => {
     if (!isOpen || !buttonRef.current) return;
     const r = buttonRef.current.getBoundingClientRect();
@@ -53,7 +47,6 @@ export default function Select({
     });
   }, [isOpen]);
 
-  // Đóng khi bấm ra ngoài (cả nút lẫn danh sách), cuộn trang, đổi kích thước, Esc
   useEffect(() => {
     if (!isOpen) return;
     const close = () => setIsOpen(false);
@@ -62,7 +55,7 @@ export default function Select({
       if (!buttonRef.current?.contains(t) && !listRef.current?.contains(t)) close();
     };
     const onScroll = (e: Event) => {
-      if (!listRef.current?.contains(e.target as Node)) close(); // cuộn trong danh sách thì giữ
+      if (!listRef.current?.contains(e.target as Node)) close();
     };
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
     document.addEventListener('mousedown', onDown);

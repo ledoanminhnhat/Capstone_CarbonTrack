@@ -9,8 +9,6 @@ import { lastActiveLabel } from "@/utils/presence";
 import type { Role } from "@/types";
 import type { AdminUser } from "../types";
 
-
-/** Danh sách user dạng thẻ (thay bảng trên mobile). */
 export default function UserCardList({
   users,
   loading,

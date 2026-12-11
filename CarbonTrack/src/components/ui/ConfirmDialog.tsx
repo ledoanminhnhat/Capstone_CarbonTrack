@@ -10,7 +10,6 @@ interface ConfirmOptions {
   message?: React.ReactNode;
   confirmText?: string;
   cancelText?: string;
-  /** nút xác nhận màu đỏ (xóa…) */
   danger?: boolean;
 }
 
@@ -18,7 +17,6 @@ type ConfirmFn = (opts: ConfirmOptions) => Promise<boolean>;
 
 const ConfirmContext = createContext<ConfirmFn | null>(null);
 
-/** Bọc ngoài app; dùng `const confirm = useConfirm(); if (await confirm({...}))`. */
 export function ConfirmProvider({ children }: { children: React.ReactNode }) {
   const t = useT();
   const [opts, setOpts] = useState<ConfirmOptions | null>(null);

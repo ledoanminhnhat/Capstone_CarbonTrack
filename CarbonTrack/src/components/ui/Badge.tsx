@@ -18,25 +18,20 @@ const SIZES = {
 
 interface BadgeProps {
   tone?: BadgeTone;
-  /** soft = nền nhạt (mặc định), solid = nền đậm, outline = chỉ viền */
   variant?: "soft" | "solid" | "outline";
   size?: keyof typeof SIZES;
-  /** chấm tròn nhỏ phía trước */
   dot?: boolean;
-  /** icon phía trước (react-icons…) */
   icon?: React.ReactNode;
   children: React.ReactNode;
   className?: string;
-  /** màu tùy chỉnh (hex hoặc var(--…), vd màu category) — thay cho `tone` */
   color?: string;
 }
 
-/** Style inline khi dùng màu tùy chỉnh. */
 function customStyle(color: string, variant: "soft" | "solid" | "outline"): React.CSSProperties {
   const mix = (pct: number) => `color-mix(in srgb, ${color} ${pct}%, transparent)`;
   if (variant === "solid") return { backgroundColor: color, color: "#fff" };
   if (variant === "outline") return { borderColor: mix(40), color, backgroundColor: "rgb(var(--ct-surface))" };
-  return { backgroundColor: mix(14), color }; // soft: nền nhạt cùng màu
+  return { backgroundColor: mix(14), color };
 }
 
 export default function Badge({

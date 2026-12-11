@@ -35,26 +35,18 @@ public class SecurityConfig {
         http
             .csrf(AbstractHttpConfigurer::disable)
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
-            // Không dùng session, mỗi request tự xác thực bằng token
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                // Các API đăng nhập/đăng ký: ai cũng gọi được
                 .requestMatchers("/api/auth/**").permitAll()
-                // Cho trang lỗi nội bộ đi qua để giữ đúng mã lỗi (401...) thay vì bị đổi thành 403
                 .requestMatchers("/error").permitAll()
-                // Chỉ ADMIN mới vào được /api/admin/**
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                // Còn lại phải đăng nhập
                 .anyRequest().authenticated()
             )
-            // Gắn filter đọc JWT trước bộ lọc xác thực mặc định
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
 
-    // Danh sách domain frontend được phép gọi API (cách nhau bởi dấu phẩy).
-    // Local: http://localhost:3000; production: set biến môi trường CORS_ORIGINS.
     @Value("${app.cors.allowed-origins}")
     private List<String> allowedOrigins;
 

@@ -6,11 +6,6 @@ import Avatar from "@/components/ui/Avatar";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useT } from "@/i18n/I18nProvider";
 
-/**
- * Thanh trên cùng trên mobile:
- * Cao thoáng (h-16), padding rộng rãi, hỗ trợ notch/tai thỏ (safe-area-inset-top),
- * hiệu ứng kính mờ (backdrop-blur-md) và bóng nhẹ.
- */
 export default function MobileTopBar() {
   const t = useT();
   const user = useCurrentUser();
@@ -18,7 +13,6 @@ export default function MobileTopBar() {
   return (
     <header className="md:hidden sticky top-0 z-30 bg-surface/85 backdrop-blur-md border-b border-line shadow-soft pt-[env(safe-area-inset-top)] transition-colors">
       <div className="h-16 px-5 flex items-center justify-between">
-        {/* Logo + Tên thương hiệu thoáng đãng */}
         <Link href="/home" className="flex items-center gap-3 no-underline group">
           <div className="w-9 h-9 rounded-xl bg-surface shadow-sm border border-line flex items-center justify-center p-1.5 transition-transform group-active:scale-95">
             <Image src="/assets/logo.png" alt="CarbonTrack" width={24} height={24} className="w-auto h-auto object-contain" />
@@ -28,7 +22,6 @@ export default function MobileTopBar() {
           </span>
         </Link>
 
-        {/* Nút Avatar tròn chuẩn 100% */}
         <Link
           href="/settings"
           aria-label={t("nav.settings")}

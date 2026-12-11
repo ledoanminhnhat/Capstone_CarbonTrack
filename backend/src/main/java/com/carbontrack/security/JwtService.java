@@ -15,9 +15,6 @@ import java.util.Date;
 import java.util.Map;
 import java.util.function.Function;
 
-/**
- * Lo việc tạo JWT token (khi login) và đọc/kiểm tra token (mỗi request).
- */
 @Service
 public class JwtService {
 
@@ -31,8 +28,6 @@ public class JwtService {
 
     private SecretKey key;
 
-    // Tạo khóa một lần lúc khởi động. Chấp nhận cả base64 thường lẫn base64 URL-safe
-    // (dấu - và _), và bỏ khoảng trắng thừa khi dán biến môi trường.
     @PostConstruct
     void init() {
         String normalized = secret.trim().replaceAll("\\s", "")
@@ -46,7 +41,6 @@ public class JwtService {
         return key;
     }
 
-    /** Tạo token chứa email (subject), kèm role và userId. */
     public String generateToken(String email, String role, String userId) {
         Date now = new Date();
         Date expiry = new Date(now.getTime() + expirationMs);

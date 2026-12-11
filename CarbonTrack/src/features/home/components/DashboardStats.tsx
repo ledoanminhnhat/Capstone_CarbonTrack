@@ -7,7 +7,6 @@ import ProgressBar from "@/components/ui/ProgressBar";
 import { round1 } from "@/utils/emission";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Thẻ mục tiêu: còn lại bao nhiêu trong tháng (hoặc đã vượt), kèm mục tiêu tháng + năm. */
 function GoalTile({
   used,
   remaining,

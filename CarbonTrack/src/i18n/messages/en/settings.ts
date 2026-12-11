@@ -1,4 +1,3 @@
-/** Bản gốc tiếng Anh. */
 const settings = {
   appearance: {
     theme: "Theme",
@@ -30,7 +29,6 @@ const settings = {
       hidden: { label: "Hidden users", hint: "People you hid in Community" },
       reminders: { label: "Reminders", hint: "Activity alerts, weekly reports" },
     },
-    // Profile
     changeAvatar: "Change avatar",
     uploading: "Uploading...",
     changePhoto: "Change photo",
@@ -57,7 +55,6 @@ const settings = {
     nameEmpty: "Name cannot be empty",
     nameUpdated: "Name updated",
     saveFailed: "Save failed",
-    // Password
     changePassword: "Change Password",
     setPasswordTitle: "Set Password",
     currentPassword: "Current password",
@@ -76,7 +73,6 @@ const settings = {
     passwordChanged: "Password changed",
     passwordSet: "Password set",
     changeFailed: "Change failed",
-    // Tracking
     goalTitle: "Yearly emission goal",
     goalForYear: "Goal for one year",
     presets: "Quick presets",
@@ -94,7 +90,6 @@ const settings = {
     howRed: "The card turns red when you go over this month's goal.",
     goalRange: "Yearly goal must be between {min} and {max} kg",
     goalUpdated: "Yearly goal updated",
-    // Reminders
     reminders: "Reminders",
     remDaily: "Daily reminder",
     remDailyHint: "A nudge to log today's activities and check your tip",

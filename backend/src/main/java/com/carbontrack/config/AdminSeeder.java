@@ -7,9 +7,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-/**
- * Chạy 1 lần khi app khởi động: nếu chưa có admin thì tạo tài khoản admin mặc định.
- */
 @Component
 public class AdminSeeder implements CommandLineRunner {
 
@@ -17,7 +14,7 @@ public class AdminSeeder implements CommandLineRunner {
     private final PasswordEncoder passwordEncoder;
 
     private static final String ADMIN_EMAIL = "admin@carbontrack.com";
-    private static final String ADMIN_PASSWORD = "Admin@123"; // đổi sau khi cần
+    private static final String ADMIN_PASSWORD = "Admin@123";
 
     public AdminSeeder(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;

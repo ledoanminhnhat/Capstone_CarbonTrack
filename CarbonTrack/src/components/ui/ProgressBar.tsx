@@ -1,4 +1,3 @@
-/** Thanh tiến độ gradient; done = màu cam (hoàn thành). */
 export default function ProgressBar({
   value,
   max = 100,

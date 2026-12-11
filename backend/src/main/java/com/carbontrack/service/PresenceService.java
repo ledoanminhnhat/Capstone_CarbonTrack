@@ -12,11 +12,6 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-/**
- * Theo dõi "đang online": mỗi request đã đăng nhập gọi touch(userId).
- * Để đỡ ghi DB liên tục, mỗi user chỉ ghi lastActiveAt tối đa 1 lần / phút.
- * Frontend coi là online nếu lastActiveAt trong vòng 5 phút.
- */
 @Service
 public class PresenceService {
 
@@ -38,7 +33,7 @@ public class PresenceService {
             mongo.updateFirst(new Query(Criteria.where("_id").is(userId)),
                     new Update().set("lastActiveAt", now), User.class);
         } catch (RuntimeException e) {
-            lastWrite.remove(userId); // lỗi DB thì lần sau thử lại, không làm hỏng request
+            lastWrite.remove(userId);
         }
     }
 }

@@ -11,18 +11,12 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 
-/**
- * Ký "signed upload" cho Cloudinary. API secret chỉ nằm ở backend;
- * frontend nhận chữ ký rồi upload ảnh thẳng lên Cloudinary.
- * Các giới hạn (folder, định dạng, resize) nằm TRONG chữ ký nên client không đổi được.
- */
 @Service
 public class UploadService {
 
-    /** Loại ảnh: mỗi loại có folder + cách resize riêng. */
     public enum Kind {
-        POST("carbontrack/community", "c_limit,h_1200,w_1200"),     // ảnh bài đăng: tối đa 1200px
-        AVATAR("carbontrack/avatars", "c_fill,g_face,h_256,w_256"); // avatar: vuông 256px, căn theo mặt
+        POST("carbontrack/community", "c_limit,h_1200,w_1200"),
+        AVATAR("carbontrack/avatars", "c_fill,g_face,h_256,w_256");
 
         final String folder;
         final String transformation;
@@ -34,7 +28,7 @@ public class UploadService {
     }
 
     public static final String ALLOWED_FORMATS = "jpg,png,webp";
-    public static final long MAX_BYTES = 5L * 1024 * 1024; // 5MB (kiểm ở frontend)
+    public static final long MAX_BYTES = 5L * 1024 * 1024;
 
     private final String cloudName;
     private final String apiKey;
@@ -54,7 +48,6 @@ public class UploadService {
                     "Image upload is not configured (missing cloudinary.* in .env.properties)");
         }
         long timestamp = System.currentTimeMillis() / 1000;
-        // Tham số sắp theo thứ tự alphabet, nối "&", rồi nối secret ở cuối -> SHA-1
         String toSign = "allowed_formats=" + ALLOWED_FORMATS
                 + "&folder=" + kind.folder
                 + "&timestamp=" + timestamp
@@ -63,7 +56,6 @@ public class UploadService {
                 kind.folder, ALLOWED_FORMATS, kind.transformation, MAX_BYTES);
     }
 
-    /** Chỉ nhận ảnh nằm trong cloud + đúng folder của loại đó. */
     public boolean isOwnImage(String url, Kind kind) {
         return url != null
                 && !cloudName.isBlank()

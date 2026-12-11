@@ -1,4 +1,3 @@
-/** Bản gốc tiếng Anh. */
 const admin = {
   admin: {
     title: "User Management",

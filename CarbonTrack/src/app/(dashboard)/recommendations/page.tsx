@@ -38,7 +38,6 @@ export default function RecommendationsPage() {
             <div className="w-[150px]">
               <Select value={r.period} onChange={(v) => r.setPeriod(v as Period)} options={PERIOD_OPTIONS} />
             </div>
-            {/* Desktop: hiện ở header như cũ */}
             <div className="hidden md:block w-[190px]">
               <Select value={r.sortBy} onChange={(v) => r.setSortBy(v as SortKey)} options={SORT_OPTIONS} />
             </div>
@@ -80,7 +79,6 @@ export default function RecommendationsPage() {
               savingPct={r.summary.savingPct}
             />
             <div className="flex flex-col gap-4">
-              {/* Tiêu đề Your Action Plan + Filter sort đặt cạnh nhau trên mobile */}
               <div className="flex items-center justify-between gap-3 mb-1">
                 <SectionTitle className="m-0">{t("recommendations.actionPlan")}</SectionTitle>
                 <div className="md:hidden w-[160px]">

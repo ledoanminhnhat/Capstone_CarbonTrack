@@ -4,7 +4,6 @@ import Avatar, { type AvatarSize } from "./Avatar";
 import { isOnline, lastActiveLabel } from "@/utils/presence";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Avatar kèm chấm xanh khi user đang online (rê chuột: "Online now" / "Active 5m ago"). */
 export default function PresenceAvatar({
   id,
   name,

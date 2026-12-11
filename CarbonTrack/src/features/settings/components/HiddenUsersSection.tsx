@@ -6,7 +6,6 @@ import { useMutedUsers } from "@/features/community/hooks/useMutedUsers";
 import SettingsSection from "./SettingsSection";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Tab "Người dùng đã ẩn": danh sách người đã ẩn trong Cộng đồng + nút bỏ ẩn. */
 export default function HiddenUsersSection() {
   const t = useT();
   const { muted, unmute } = useMutedUsers();

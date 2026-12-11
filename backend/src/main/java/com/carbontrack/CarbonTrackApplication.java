@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableAsync;
 
 @SpringBootApplication
-@EnableAsync // gửi mail chạy nền (MailService)
+@EnableAsync
 public class CarbonTrackApplication {
 
     public static void main(String[] args) {

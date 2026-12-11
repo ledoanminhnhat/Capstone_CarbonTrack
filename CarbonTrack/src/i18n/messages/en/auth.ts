@@ -1,4 +1,3 @@
-/** Bản gốc tiếng Anh. */
 const auth = {
   authLayout: {
     headline1: "Track.",

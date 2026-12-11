@@ -7,10 +7,6 @@ const SIZES = {
   lg: { box: "w-16 h-16 rounded-2xl", icon: 26 },
 };
 
-/**
- * Ô vuông nền nhạt + icon Font Awesome của 1 category / sub-category, tô màu theo category.
- * Dùng cho thẻ challenge, gợi ý, bảng admin…
- */
 export default function ActivityIconBox({
   value,
   size = "md",

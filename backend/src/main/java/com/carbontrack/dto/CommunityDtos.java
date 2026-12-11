@@ -19,12 +19,11 @@ public class CommunityDtos {
 
     public record CreateCommentRequest(
             @NotBlank @Size(max = MAX_COMMENT) String content,
-            String parentId // không bắt buộc: id comment muốn trả lời
+            String parentId
     ) {}
 
     public record Author(String id, String name, String avatarUrl, Instant lastActiveAt) {}
 
-    /** Bài đăng đã kèm thông tin cho người đang xem. */
     public record PostView(
             String id,
             Author author,
@@ -32,13 +31,13 @@ public class CommunityDtos {
             List<String> imageUrls,
             int likeCount,
             boolean likedByMe,
-            List<Author> recentLikers,  // tối đa 3 người like gần nhất (AvatarGroup)
-            List<CommentView> previewComments, // 2 comment mới nhất (cũ -> mới), kiểu Instagram
+            List<Author> recentLikers,
+            List<CommentView> previewComments,
             int commentCount,
             int shareCount,
             boolean sharedByMe,
             Instant createdAt,
-            boolean canDelete       // tác giả hoặc admin
+            boolean canDelete
     ) {}
 
     public record FeedPage(List<PostView> posts, int page, boolean hasMore) {}
@@ -51,12 +50,11 @@ public class CommunityDtos {
             boolean canDelete,
             int likeCount,
             boolean likedByMe,
-            String parentId,  // null = comment gốc
-            int replyCount    // số reply (chỉ có nghĩa với comment gốc)
+            String parentId,
+            int replyCount
     ) {}
 
     public record LikeResult(int likeCount, boolean likedByMe, List<Author> recentLikers) {
-        /** Like comment: không cần danh sách người like. */
         public LikeResult(int likeCount, boolean likedByMe) {
             this(likeCount, likedByMe, List.of());
         }
@@ -66,7 +64,6 @@ public class CommunityDtos {
 
     public record LeaderboardEntry(String id, String name, String avatarUrl, int points, Instant lastActiveAt) {}
 
-    /** Thông tin để frontend upload ảnh thẳng lên Cloudinary (signed upload). */
     public record UploadSignature(
             String cloudName,
             String apiKey,

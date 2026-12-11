@@ -7,10 +7,6 @@ export interface AvatarPerson {
   avatarUrl?: string | null;
 }
 
-/**
- * Nhiều avatar xếp chồng; quá `max` thì hiện "+N".
- * `total` = tổng số người thật (có thể lớn hơn số `people` được gửi về).
- */
 export default function AvatarGroup({
   people,
   max = 3,

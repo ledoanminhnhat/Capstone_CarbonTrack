@@ -5,7 +5,6 @@ import { FaEllipsis, FaEyeSlash, FaTrashCan } from "react-icons/fa6";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Menu ••• của bài: xóa bài / ẩn người dùng. */
 export default function PostMenu({
   canDelete,
   canHide,

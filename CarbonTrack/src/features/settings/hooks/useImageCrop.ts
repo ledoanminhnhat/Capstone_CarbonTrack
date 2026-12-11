@@ -5,24 +5,18 @@ import { useEffect, useRef, useState } from "react";
 export const MIN_ZOOM = 1;
 export const MAX_ZOOM = 3;
 
-/**
- * Logic crop vuông: kéo để di chuyển, zoom, xuất ra File JPEG.
- * `view` = cạnh khung crop (px), `output` = cạnh ảnh xuất ra (px).
- */
 export function useImageCrop(view: number, output: number) {
   const [natural, setNatural] = useState({ w: 0, h: 0 });
   const [zoom, setZoomState] = useState(MIN_ZOOM);
-  const [offset, setOffset] = useState({ x: 0, y: 0 }); // tâm ảnh so với tâm khung
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const imgRef = useRef<HTMLImageElement>(null);
 
-  // zoom = 1: cạnh ngắn của ảnh vừa khít khung
   const baseScale = natural.w && natural.h ? view / Math.min(natural.w, natural.h) : 1;
   const scale = baseScale * zoom;
   const dispW = natural.w * scale;
   const dispH = natural.h * scale;
 
-  // Không cho kéo ảnh lộ khoảng trống trong khung
   const clamp = (x: number, y: number) => {
     const maxX = Math.max(0, (dispW - view) / 2);
     const maxY = Math.max(0, (dispH - view) / 2);
@@ -57,7 +51,6 @@ export function useImageCrop(view: number, output: number) {
   const onImageLoad = (e: React.SyntheticEvent<HTMLImageElement>) =>
     setNatural({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight });
 
-  /** Vị trí / kích thước để vẽ ảnh trong khung. */
   const imageStyle: React.CSSProperties = {
     width: dispW || undefined,
     height: dispH || undefined,
@@ -66,12 +59,11 @@ export function useImageCrop(view: number, output: number) {
     visibility: natural.w ? "visible" : "hidden",
   };
 
-  /** Cắt vùng trong khung ra File JPEG output×output. */
   const exportFile = (): Promise<File | null> =>
     new Promise((resolve) => {
       const img = imgRef.current;
       if (!img || !natural.w) return resolve(null);
-      const size = view / scale; // cạnh vùng cắt trên ảnh gốc
+      const size = view / scale;
       const sx = natural.w / 2 - (view / 2 + offset.x) / scale;
       const sy = natural.h / 2 - (view / 2 + offset.y) / scale;
 

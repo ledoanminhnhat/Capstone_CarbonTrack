@@ -15,10 +15,6 @@ import { useT } from "@/i18n/I18nProvider";
 
 type Step = "media" | "caption";
 
-/**
- * "Create new post" kiểu Instagram:
- *  B1 chọn / kéo thả ảnh (có thể bỏ qua để đăng chữ) -> B2 xem trước + viết caption -> Share.
- */
 export default function CreatePostModal({
   open,
   me,
@@ -82,7 +78,6 @@ export default function CreatePostModal({
       {step === "media" ? (
         <>
           {c.files.length === 0 ? (
-            // Vùng kéo thả
             <div
               onDragOver={(e) => {
                 e.preventDefault();
@@ -106,7 +101,6 @@ export default function CreatePostModal({
               </Button>
             </div>
           ) : (
-            // Ảnh đã chọn
             <div className="grid grid-cols-3 gap-2">
               {c.files.map((f, i) => (
                 <div key={f.preview} className="relative aspect-square rounded-xl overflow-hidden bg-soft">
@@ -153,7 +147,6 @@ export default function CreatePostModal({
         </>
       ) : (
         <>
-          {/* Xem trước ảnh */}
           {c.files.length > 0 && (
             <div className="relative aspect-square rounded-xl overflow-hidden bg-soft mb-4">
               <img src={c.files[Math.min(previewIdx, c.files.length - 1)].preview} alt="" className="w-full h-full object-cover" />
@@ -177,7 +170,6 @@ export default function CreatePostModal({
             <span className="font-semibold text-ink text-[0.9rem]">{me.name}</span>
           </div>
           {c.files.length ? (
-            // Bài có ảnh: caption bình thường
             <textarea
               autoFocus
               value={c.content}
@@ -187,7 +179,6 @@ export default function CreatePostModal({
               className="w-full resize-none bg-transparent border border-line-strong rounded-xl px-4 py-3 text-[0.95rem] text-ink outline-none placeholder:text-muted focus:border-brand-500 transition-colors"
             />
           ) : (
-            // Bài chỉ có chữ: gõ thẳng lên thẻ gradient -> thấy y như lúc đăng
             <div className="relative aspect-[4/3] rounded-2xl bg-gradient-brand flex items-center justify-center p-6 shadow-glow-brand">
               <textarea
                 autoFocus

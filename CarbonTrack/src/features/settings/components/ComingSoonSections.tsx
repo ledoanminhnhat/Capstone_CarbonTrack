@@ -14,7 +14,6 @@ const REMINDERS: { label: TKey; hint: TKey; icon: React.ReactNode; on: boolean }
   { label: "settings.remWeekly", hint: "settings.remWeeklyHint", icon: <FaEnvelope size={14} />, on: false },
 ];
 
-/** Công tắc dạng toggle (chỉ hiển thị). */
 function Switch({ on }: { on: boolean }) {
   return (
     <span className={`w-10 h-6 rounded-full p-0.5 flex transition-colors ${on ? "bg-brand-500 justify-end" : "bg-line-strong"}`}>
@@ -23,7 +22,6 @@ function Switch({ on }: { on: boolean }) {
   );
 }
 
-/** Reminder (giao diện, chưa nối backend). */
 export function ReminderSection() {
   const t = useT();
   const comingSoon = (

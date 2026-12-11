@@ -16,11 +16,6 @@ import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Gửi email qua API của Brevo (HTTPS, cổng 443).
- * Không dùng SMTP vì Render gói free chặn kết nối ra cổng SMTP (25/465/587).
- * Chạy bất đồng bộ (@Async) để API trả lời ngay, và để thời gian phản hồi không để lộ email nào có tài khoản.
- */
 @Service
 public class MailService {
 
@@ -35,7 +30,6 @@ public class MailService {
     public MailService(@Value("${brevo.api-key:}") String apiKey,
                        @Value("${app.mail.from}") String fromEmail,
                        @Value("${app.mail.from-name:CarbonTrack}") String fromName) {
-        // HttpClient của JDK: giữ được nội dung lỗi của Brevo (vd 401 kèm lý do), có timeout để không treo vô hạn
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
         JdkClientHttpRequestFactory factory = new JdkClientHttpRequestFactory(client);
         factory.setReadTimeout(Duration.ofSeconds(15));
@@ -45,7 +39,6 @@ public class MailService {
         this.fromName = fromName;
     }
 
-    /** Mail chứa link đặt lại mật khẩu. */
     @Async
     public void sendPasswordReset(String to, String name, String resetLink, int validMinutes) {
         send(to, name, "Reset your CarbonTrack password", resetHtml(name, resetLink, validMinutes));
@@ -70,7 +63,6 @@ public class MailService {
                     .retrieve()
                     .toBodilessEntity();
         } catch (Exception e) {
-            // không ghi link/token vào log
             String detail = e instanceof RestClientResponseException r ? r.getResponseBodyAsString() : "";
             log.error("Gửi mail \"{}\" qua Brevo thất bại: {} {}", subject, e.getMessage(), detail);
         }

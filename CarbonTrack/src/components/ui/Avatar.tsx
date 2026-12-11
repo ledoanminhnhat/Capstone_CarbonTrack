@@ -27,16 +27,12 @@ interface AvatarProps {
   name?: string;
   avatarUrl?: string | null;
   size?: AvatarSize;
-  /** chấm trạng thái góc dưới phải (vd admin, đang hoạt động) */
   status?: AvatarStatus;
-  /** chú thích khi rê chuột vào chấm trạng thái */
   statusLabel?: string;
-  /** viền trắng (dùng khi xếp chồng trong AvatarGroup) */
   ring?: boolean;
   className?: string;
 }
 
-/** Ảnh đại diện; chưa có ảnh thì hiện chữ cái đầu trên nền gradient (màu cố định theo id). */
 export default function Avatar({
   id = "",
   name = "",
@@ -51,14 +47,13 @@ export default function Avatar({
   const base = `${s.box} rounded-full shrink-0 ${ring ? "ring-2 ring-surface" : ""}`;
   const idx = [...(id || name)].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % GRADIENTS.length;
 
-  // Ảnh lỗi (link hỏng, Google chặn...) → hiện chữ cái đầu. Nhớ theo URL để đổi ảnh thì thử lại.
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
 
   const face = avatarUrl && failedUrl !== avatarUrl ? (
     <img
       src={avatarUrl}
       alt={name}
-      referrerPolicy="no-referrer" // ảnh Google (lh3.googleusercontent.com) hay chặn khi có referrer
+      referrerPolicy="no-referrer"
       onError={() => setFailedUrl(avatarUrl)}
       className={`${base} object-cover bg-soft block overflow-hidden`}
     />

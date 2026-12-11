@@ -6,7 +6,6 @@ const TONES = {
   info: "bg-sky-50 text-sky-700",
 };
 
-/** Thông báo ngay trong form (lỗi validate…). Thông báo nhanh thì dùng toast. */
 export default function Alert({
   tone = "error",
   children,

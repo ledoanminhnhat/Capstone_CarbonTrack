@@ -45,17 +45,13 @@ public class CommunityService {
         this.uploadService = uploadService;
     }
 
-    // ===================== Posts =====================
-
     public FeedPage feed(String viewerId, int page) {
         User viewer = loadUser(viewerId);
         Page<Post> result = postRepo.findByUserIdNotInOrderByCreatedAtDesc(
                 mutedOf(viewer), PageRequest.of(Math.max(page, 0), PAGE_SIZE));
-        // tải 1 lần: tác giả + vài người like gần nhất của mọi bài trong trang
         Set<String> muted = new HashSet<>(mutedOf(viewer));
         Map<String, List<Comment>> previews = new HashMap<>();
         result.getContent().forEach(p -> previews.put(p.getId(), previewOf(p.getId(), muted)));
-        // tải 1 lần: tác giả + người like gần nhất + người viết comment xem trước
         Map<String, User> users = usersById(result.getContent().stream()
                 .flatMap(p -> java.util.stream.Stream.concat(
                         java.util.stream.Stream.concat(java.util.stream.Stream.of(p.getUserId()), recentLikerIds(p).stream()),
@@ -97,7 +93,6 @@ public class CommunityService {
         return toView(saved, me, Map.of(me.getId(), me), List.of());
     }
 
-    /** Tác giả hoặc admin mới được xóa. */
     public void delete(String userId, String postId) {
         User me = loadUser(userId);
         Post p = loadPost(postId);
@@ -108,7 +103,6 @@ public class CommunityService {
         postRepo.deleteById(postId);
     }
 
-    /** Bấm 1 lần là like, bấm lần nữa là bỏ like (cập nhật atomic). */
     public LikeResult toggleLike(String userId, String postId) {
         Post p = loadPost(postId);
         boolean liked = p.getLikedBy().contains(userId);
@@ -120,20 +114,15 @@ public class CommunityService {
                 likersOf(updated, usersById(recentLikerIds(updated))));
     }
 
-    // ===================== Danh sách người like =====================
-
-    /** Người đã like 1 bài, mới nhất trước. */
     public List<Author> postLikers(String postId) {
         return likersFromIds(loadPost(postId).getLikedBy());
     }
 
-    /** Người đã like 1 comment, mới nhất trước. */
     public List<Author> commentLikers(String commentId) {
         Comment c = commentRepo.findById(commentId).orElseThrow(() -> notFound("Comment not found"));
         return likersFromIds(c.getLikedBy() == null ? List.of() : c.getLikedBy());
     }
 
-    /** likedBy thêm vào cuối -> đảo lại để người like gần nhất lên đầu; bỏ account đã bị xóa. */
     private List<Author> likersFromIds(List<String> likedBy) {
         List<String> ids = new ArrayList<>(likedBy);
         Collections.reverse(ids);
@@ -141,27 +130,20 @@ public class CommunityService {
         return ids.stream().filter(users::containsKey).map(id -> authorOf(id, users.get(id))).toList();
     }
 
-    /** Người đã share 1 bài, mới nhất trước. */
     public List<Author> postSharers(String postId) {
         List<String> ids = loadPost(postId).getSharedBy();
         return likersFromIds(ids == null ? List.of() : ids);
     }
 
-    /**
-     * Share bài của người khác (không tự share bài mình). Mỗi người chỉ tính 1 lần:
-     * chỉ tăng đếm khi user chưa có trong sharedBy (1 lệnh atomic, bấm liên tục cũng không đếm trùng).
-     */
     public ShareResult share(String userId, String postId) {
         if (loadPost(postId).getUserId().equals(userId)) throw bad("You can't share your own post");
         Query notYet = new Query(Criteria.where("_id").is(postId).and("sharedBy").ne(userId));
         Post updated = mongo.findAndModify(notYet,
                 new Update().addToSet("sharedBy", userId).inc("shareCount", 1),
                 FindAndModifyOptions.options().returnNew(true), Post.class);
-        if (updated == null) updated = loadPost(postId); // đã share trước đó -> giữ nguyên số
+        if (updated == null) updated = loadPost(postId);
         return new ShareResult(updated.getShareCount(), true);
     }
-
-    // ===================== Comments =====================
 
     public List<CommentView> comments(String viewerId, String postId) {
         User viewer = loadUser(viewerId);
@@ -169,7 +151,6 @@ public class CommunityService {
         boolean viewerOwnsPost = post.getUserId().equals(viewer.getId());
         Set<String> muted = new HashSet<>(mutedOf(viewer));
         List<Comment> all = commentRepo.findByPostIdOrderByCreatedAtAsc(postId);
-        // ẩn comment của người bị mute; comment gốc bị ẩn thì ẩn luôn các reply của nó
         Set<String> hiddenRoots = new HashSet<>();
         all.stream().filter(c -> c.getParentId() == null && muted.contains(c.getUserId()))
                 .forEach(c -> hiddenRoots.add(c.getId()));
@@ -192,7 +173,6 @@ public class CommunityService {
         String content = req.content().trim();
         if (content.isEmpty()) throw bad("Comment cannot be empty");
 
-        // reply: chỉ 2 tầng -> trả lời 1 reply thì gắn vào comment gốc của nó
         String parentId = null;
         if (req.parentId() != null && !req.parentId().isBlank()) {
             Comment parent = commentRepo.findById(req.parentId())
@@ -213,10 +193,6 @@ public class CommunityService {
         return toView(saved, me, me, post.getUserId().equals(userId), 0);
     }
 
-    /**
-     * Người viết comment, chủ bài, hoặc admin được xóa comment.
-     * Xóa comment gốc thì xóa luôn các reply. Trả về số comment đã xóa.
-     */
     public int deleteComment(String userId, String commentId) {
         User me = loadUser(userId);
         Comment c = commentRepo.findById(commentId).orElseThrow(() -> notFound("Comment not found"));
@@ -228,7 +204,6 @@ public class CommunityService {
         return removeWithReplies(c);
     }
 
-    /** Xóa 1 comment (+ reply nếu là comment gốc) và giảm commentCount của bài tương ứng. */
     private int removeWithReplies(Comment c) {
         int deleted = 1;
         if (c.getParentId() == null) {
@@ -240,7 +215,6 @@ public class CommunityService {
         return deleted;
     }
 
-    /** Like / bỏ like 1 comment (atomic). */
     public LikeResult toggleCommentLike(String userId, String commentId) {
         Comment c = commentRepo.findById(commentId).orElseThrow(() -> notFound("Comment not found"));
         boolean liked = c.getLikedBy() != null && c.getLikedBy().contains(userId);
@@ -250,8 +224,6 @@ public class CommunityService {
         if (updated == null) throw notFound("Comment not found");
         return new LikeResult(updated.getLikedBy().size(), updated.getLikedBy().contains(userId));
     }
-
-    // ===================== Mute (ẩn người dùng) =====================
 
     public List<Author> mutedUsers(String userId) {
         List<String> ids = mutedOf(loadUser(userId));
@@ -270,8 +242,6 @@ public class CommunityService {
         mongo.updateFirst(byId(userId), new Update().pull("mutedUserIds", targetId), User.class);
     }
 
-    // ===================== Leaderboard =====================
-
     public List<LeaderboardEntry> leaderboard() {
         Query q = new Query(Criteria.where("role").is("USER"))
                 .with(Sort.by(Sort.Direction.DESC, "points")).limit(5);
@@ -279,29 +249,21 @@ public class CommunityService {
                 .map(u -> new LeaderboardEntry(u.getId(), u.getName(), u.getAvatarUrl(), u.getPoints(), u.getLastActiveAt())).toList();
     }
 
-    // ===================== Dọn dữ liệu khi admin xóa user =====================
-
     public void deleteAllOfUser(String userId) {
-        // comment của user trên bài người khác: xóa (kèm reply nếu là comment gốc), giảm đếm của bài đó.
-        // reply có thể đã bị xóa theo comment gốc ở vòng trước -> kiểm tra còn tồn tại
         commentRepo.findByUserId(userId).forEach(c -> {
             if (commentRepo.existsById(c.getId())) removeWithReplies(c);
         });
         postRepo.findByUserId(userId).forEach(p -> commentRepo.deleteByPostId(p.getId()));
         postRepo.deleteByUserId(userId);
         mongo.updateMulti(new Query(), new Update().pull("likedBy", userId), Post.class);
-        // bỏ khỏi danh sách người share + giảm đếm của các bài đó
         mongo.updateMulti(new Query(Criteria.where("sharedBy").is(userId)),
                 new Update().pull("sharedBy", userId).inc("shareCount", -1), Post.class);
         mongo.updateMulti(new Query(), new Update().pull("likedBy", userId), Comment.class);
         mongo.updateMulti(new Query(), new Update().pull("mutedUserIds", userId), User.class);
     }
 
-    // ===================== Helpers =====================
-
     private static final int RECENT_LIKERS = 3;
 
-    /** Id những người like gần nhất (likedBy thêm vào cuối -> lấy từ cuối). */
     private static List<String> recentLikerIds(Post p) {
         List<String> all = p.getLikedBy();
         List<String> out = new ArrayList<>();
@@ -316,7 +278,6 @@ public class CommunityService {
 
     private static final int PREVIEW_COMMENTS = 2;
 
-    /** 2 comment gốc mới nhất không thuộc người bị ẩn, xếp cũ -> mới (không lấy reply). */
     private List<Comment> previewOf(String postId, Set<String> muted) {
         List<Comment> latest = new ArrayList<>(commentRepo.findTop10ByPostIdAndParentIdIsNullOrderByCreatedAtDesc(postId).stream()
                 .filter(c -> !muted.contains(c.getUserId()))
@@ -326,7 +287,6 @@ public class CommunityService {
         return latest;
     }
 
-    /**  cần chứa tác giả, người like gần nhất và người viết comment xem trước. */
     private PostView toView(Post p, User viewer, Map<String, User> users, List<Comment> preview) {
         boolean viewerOwnsPost = p.getUserId().equals(viewer.getId());
         List<CommentView> previewViews = preview.stream()
@@ -340,7 +300,6 @@ public class CommunityService {
                 p.getUserId().equals(viewer.getId()) || isAdmin(viewer));
     }
 
-    /** Được xóa comment: người viết, chủ bài, hoặc admin (khớp với deleteComment). */
     private CommentView toView(Comment c, User viewer, User author, boolean viewerOwnsPost, int replyCount) {
         List<String> likedBy = c.getLikedBy() == null ? List.of() : c.getLikedBy();
         return new CommentView(c.getId(), authorOf(c.getUserId(), author), c.getContent(), c.getCreatedAt(),

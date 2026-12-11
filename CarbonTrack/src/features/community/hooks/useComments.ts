@@ -8,17 +8,11 @@ import type { Comment } from "../types";
 import { addComment, deleteComment, getComments, toggleCommentLike } from "../services/community.service";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Đang trả lời ai: reply luôn gắn vào comment gốc (chỉ 2 tầng). */
 export interface ReplyTarget {
   parentId: string;
   name: string;
 }
 
-/**
- * Comment kiểu Instagram: ban đầu chỉ có vài comment xem trước (từ feed),
- * bấm "View all" mới tải hết. Gửi / xóa / like cập nhật tại chỗ.
- * Reply 2 tầng: comment gốc -> các reply, reply mặc định thu gọn.
- */
 export function useComments(postId: string, preview: Comment[], onCountChange: (delta: number) => void) {
   const t = useT();
   const toast = useToast();
@@ -55,7 +49,6 @@ export function useComments(postId: string, preview: Comment[], onCountChange: (
     }
   };
 
-  /** Mở reply của 1 comment gốc (chưa tải hết thì tải trước). */
   const showReplies = async (parentId: string) => {
     if (!expanded && !(await loadAll())) return;
     openThread(parentId);
@@ -68,7 +61,6 @@ export function useComments(postId: string, preview: Comment[], onCountChange: (
       return next;
     });
 
-  /** Bấm Reply: trả lời 1 reply thì gắn vào comment gốc của nó + chèn @tên. */
   const startReply = (c: Comment) => {
     setReplyTo({ parentId: c.parentId ?? c.id, name: c.author.name });
     if (c.parentId) setText(`@${c.author.name} `);
@@ -88,7 +80,7 @@ export function useComments(postId: string, preview: Comment[], onCountChange: (
       setComments((prev) => [...prev, c]);
       if (c.parentId) {
         bumpReplyCount(c.parentId, 1);
-        if (!expanded) await showReplies(c.parentId); // tải hết để thấy cả thread
+        if (!expanded) await showReplies(c.parentId);
         else openThread(c.parentId);
       }
       setText("");

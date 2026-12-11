@@ -5,13 +5,8 @@ import { FaCloudSun, FaMoon, FaSun } from "react-icons/fa6";
 import { formatLongDate, getTimeOfDay, type TimeOfDay } from "@/utils/date";
 import { useI18n } from "@/i18n/I18nProvider";
 
-/**
- * Lời chào + ngày giờ thời gian thực ở đầu Dashboard.
- * Tách riêng để chỉ component này render lại mỗi giây (không kéo cả trang + biểu đồ render lại).
- */
 export default function GreetingClock({ name }: { name?: string }) {
   const { t, locale } = useI18n();
-  // Ngày + Giờ thời gian thực + trạng thái buổi + lời chào (chỉ tính ở client)
   const [today, setToday] = useState<{ date: string; time: string; period: TimeOfDay }>({
     date: "",
     time: "",
@@ -28,7 +23,7 @@ export default function GreetingClock({ name }: { name?: string }) {
       });
     };
     update();
-    const interval = setInterval(update, 1000); // cập nhật mỗi giây
+    const interval = setInterval(update, 1000);
     return () => clearInterval(interval);
   }, [locale]);
 

@@ -41,16 +41,12 @@ public class AuthController {
         return authService.loginWithGoogle(request.accessToken());
     }
 
-    // ----- Quên mật khẩu -----
-
-    // Luôn trả lời giống nhau dù email có tài khoản hay không (không để lộ email đã đăng ký)
     @PostMapping("/forgot-password")
     public Map<String, String> forgotPassword(@Valid @RequestBody ForgotPasswordRequest request) {
         passwordResetService.requestReset(request.email());
         return Map.of("message", "If an account exists for that email, we've sent a reset link.");
     }
 
-    // Trang reset gọi trước để báo sớm nếu link hết hạn / không hợp lệ
     @GetMapping("/reset-password/validate")
     public ResponseEntity<Void> validateResetToken(@RequestParam String token) {
         passwordResetService.validate(token);

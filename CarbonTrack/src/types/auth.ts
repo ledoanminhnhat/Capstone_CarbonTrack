@@ -1,6 +1,5 @@
 export type Role = "USER" | "ADMIN";
 
-/** Thông tin user đang đăng nhập (lưu ở local/sessionStorage). */
 export interface AuthUser {
   id: string;
   name: string;

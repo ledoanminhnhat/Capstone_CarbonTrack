@@ -8,7 +8,6 @@ import type { UserProfile } from "@/types";
 import { getProfile, updateName } from "@/services/user.service";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Hồ sơ + đổi tên. */
 export function useProfileSettings() {
   const t = useT();
   const toast = useToast();

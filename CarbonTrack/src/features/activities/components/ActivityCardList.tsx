@@ -6,7 +6,6 @@ import CategoryBadge from "./CategoryBadge";
 import StatusBadge from "./StatusBadge";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Danh sách activity dạng thẻ (thay bảng trên mobile). */
 export default function ActivityCardList({
   rows,
   loading = false,

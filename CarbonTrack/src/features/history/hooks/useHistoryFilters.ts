@@ -15,7 +15,6 @@ export interface HistoryFilters {
   month: string;
 }
 
-/** Bộ lọc + thống kê cho trang History. */
 export function useHistoryFilters(activities: Activity[]) {
   const { t, tDyn, locale } = useI18n();
   const [filters, setFilters] = useState<HistoryFilters>({ search: "", category: ALL, status: ALL, month: ALL });

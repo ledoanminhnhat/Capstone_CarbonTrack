@@ -9,13 +9,12 @@ import type { Author } from "../types";
 import { getMutedUsers, muteUser, unmuteUser } from "../services/community.service";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Danh sách người đã ẩn + ẩn / bỏ ẩn. Trả về true nếu thao tác thành công. */
 export function useMutedUsers() {
   const t = useT();
   const toast = useToast();
   const confirm = useConfirm();
   const { data, setData, reload } = useAsync<Author[]>(getMutedUsers, [], []);
-  useInterval(() => reload({ silent: true }), 60_000); // cập nhật chấm online
+  useInterval(() => reload({ silent: true }), 60_000);
 
   const mute = async (author: Author): Promise<boolean> => {
     const ok = await confirm({

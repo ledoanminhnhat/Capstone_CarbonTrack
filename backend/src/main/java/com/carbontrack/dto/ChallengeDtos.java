@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 
 public class ChallengeDtos {
 
-    /** Challenge kèm trạng thái của người dùng hiện tại (để frontend vẽ thẻ). */
     public record ChallengeView(
             String id,
             String title,
@@ -13,13 +12,12 @@ public class ChallengeDtos {
             int points,
             int target,
             boolean joined,
-            int progress,       // số lần đã đạt (tính tự động)
-            String status,      // null nếu chưa join, "IN_PROGRESS" / "COMPLETED"
-            String matchType,   // SUBCATEGORY / CATEGORY
-            String matchValue   // Bus / Transport / ...
+            int progress,
+            String status,
+            String matchType,
+            String matchValue
     ) {}
 
-    /** Admin: challenge kèm thống kê tham gia. */
     public record AdminChallengeView(
             String id,
             String title,
@@ -29,27 +27,25 @@ public class ChallengeDtos {
             String matchValue,
             int target,
             boolean active,
-            int participants,   // số người đã tham gia
-            int completed       // số người đã hoàn thành
+            int participants,
+            int completed
     ) {}
 
-    /** Admin: 1 người tham gia challenge + tiến độ. */
     public record Participant(
             String userId,
             String name,
             String avatarUrl,
-            String joinedDate,  // ISO yyyy-MM-dd
-            int progress,       // đã đạt bao nhiêu (tối đa = target)
+            String joinedDate,
+            int progress,
             int target,
-            String status       // IN_PROGRESS / COMPLETED
+            String status
     ) {}
 
-    /** Admin tạo challenge mới. */
     public record CreateChallengeRequest(
             @NotBlank String title,
             @NotBlank String description,
             @Min(1) int points,
-            @NotBlank String matchType,   // "SUBCATEGORY" | "CATEGORY"
+            @NotBlank String matchType,
             @NotBlank String matchValue,
             @Min(1) int target
     ) {}

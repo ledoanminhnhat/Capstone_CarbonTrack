@@ -1,6 +1,5 @@
 import React from "react";
 
-/** Khung 1 nhóm cài đặt: icon + tiêu đề (+ badge) + nội dung. */
 export default function SettingsSection({
   icon,
   iconCls,

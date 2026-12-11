@@ -19,7 +19,6 @@ export default function HistoryFilterBar({
   filters: HistoryFilters;
   onChange: <K extends keyof HistoryFilters>(key: K, value: HistoryFilters[K]) => void;
   monthOptions: SelectOption[];
-  /** nút đặt cuối hàng, vd Export CSV */
   actions?: React.ReactNode;
 }) {
   const t = useT();
@@ -36,7 +35,6 @@ export default function HistoryFilterBar({
   const [open, setOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
 
-  // Đếm số lượng filter đang active (khác ALL)
   const activeCount = [
     filters.category !== ALL,
     filters.status !== ALL,
@@ -49,12 +47,10 @@ export default function HistoryFilterBar({
     onChange("month", ALL);
   };
 
-  // Đóng popover khi click ra ngoài
   useEffect(() => {
     if (!open) return;
     const handleClickOutside = (e: MouseEvent) => {
       const t = e.target as HTMLElement;
-      // danh sách của Select nằm ngoài popover (portal) -> không tính là bấm ra ngoài
       if (t.closest?.("[data-select-list]")) return;
       if (popoverRef.current && !popoverRef.current.contains(t)) {
         setOpen(false);
@@ -66,7 +62,6 @@ export default function HistoryFilterBar({
 
   return (
     <div className="flex flex-wrap items-center gap-3 mb-6 relative">
-      {/* Ô tìm kiếm */}
       <div className="flex-1 min-w-0 md:min-w-[240px] max-w-[400px]">
         <Input
           type="text"
@@ -77,7 +72,6 @@ export default function HistoryFilterBar({
         />
       </div>
 
-      {/* Web (md trở lên): hiện thẳng các filter cạnh ô search */}
       <div className="hidden md:flex items-center gap-3">
         <div className="w-44">
           <Select value={filters.category} onChange={(v) => onChange("category", v)} options={CATEGORY_OPTIONS} />
@@ -99,7 +93,6 @@ export default function HistoryFilterBar({
         )}
       </div>
 
-      {/* Mobile: nút Filter chỉ hiện icon đặt ngay cạnh search, bấm mở popover */}
       <div className="relative shrink-0 md:hidden" ref={popoverRef}>
         <button
           type="button"
@@ -121,7 +114,6 @@ export default function HistoryFilterBar({
           )}
         </button>
 
-        {/* Dropdown Popover chứa các filter */}
         {open && (
           <div className="absolute right-0 mt-2 w-[min(300px,calc(100vw-2rem))] bg-surface rounded-2xl shadow-card border border-line p-4 z-30 flex flex-col gap-4 animate-[sheet-up_0.15s_ease-out]">
             <div className="flex items-center justify-between pb-2 border-b border-line">
@@ -167,7 +159,6 @@ export default function HistoryFilterBar({
               </div>
             </div>
 
-            {/* Chân menu: Reset filter */}
             <div className="flex items-center justify-between pt-2 border-t border-line">
               <button
                 type="button"
@@ -189,10 +180,8 @@ export default function HistoryFilterBar({
         )}
       </div>
 
-      {/* Nút phụ ở cuối hàng (vd Export CSV) */}
       {actions && <div className="ml-auto shrink-0">{actions}</div>}
 
-      {/* Mobile: badge các filter đang chọn để dễ nhìn & tắt nhanh (web đã thấy sẵn trong các ô chọn) */}
       {filters.category !== ALL && (
         <span className="md:hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-subtle border border-line text-xs font-medium text-ink">
           {t("history.chipCategory")} <strong className="text-brand-600">{labelOf(CATEGORY_OPTIONS, filters.category)}</strong>

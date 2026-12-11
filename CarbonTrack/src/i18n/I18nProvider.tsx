@@ -12,18 +12,12 @@ interface I18nApi {
   lang: Lang;
   setLang: (l: Lang) => void;
   t: TFunc;
-  /**
-   * Dịch key ghép động (vd `category.${value}` với value lấy từ API).
-   * Không có bản dịch -> trả về fallback (thường là chính giá trị gốc).
-   */
   tDyn: (key: string, fallback: string, vars?: TVars) => string;
-  /** "en-US" / "vi-VN" để format ngày, số. */
   locale: string;
 }
 
 const I18nContext = createContext<I18nApi | null>(null);
 
-/** Ngôn ngữ hiện tại cho code ngoài React (service, utils). Provider cập nhật biến này. */
 let currentLang: Lang = "en";
 
 function lookup(dict: Messages, key: string): string | undefined {
@@ -40,14 +34,9 @@ function format(s: string, vars?: TVars) {
   return s.replace(/\{(\w+)\}/g, (m, name) => (name in vars ? String(vars[name]) : m));
 }
 
-/**
- * Dịch ngoài component React (vd thông báo lỗi trong service).
- * Trong component thì dùng useT() để tự render lại khi đổi ngôn ngữ.
- */
 export const tStatic: TFunc = (key, vars) => format(lookup(DICTS[currentLang], key) ?? lookup(en, key) ?? key, vars);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  // Render đầu luôn là "en" để khớp với HTML từ server, đọc lựa chọn đã lưu sau khi mount.
   const [lang, setLangState] = useState<Lang>("en");
 
   useEffect(() => {
@@ -74,7 +63,6 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const t = useCallback<TFunc>(
-    // thiếu bản dịch -> dùng tiếng Anh -> cuối cùng hiện luôn key để dễ phát hiện
     (key, vars) => format(lookup(DICTS[lang], key) ?? lookup(en, key) ?? key, vars),
     [lang]
   );
@@ -94,5 +82,4 @@ export function useI18n(): I18nApi {
   return ctx;
 }
 
-/** Viết tắt: const t = useT(); t("nav.home") */
 export const useT = () => useI18n().t;

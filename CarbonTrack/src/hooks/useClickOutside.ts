@@ -2,7 +2,6 @@
 
 import { useEffect, type RefObject } from "react";
 
-/** Gọi handler khi bấm ra ngoài phần tử (đóng dropdown, menu…). */
 export function useClickOutside(
   ref: RefObject<HTMLElement | null>,
   handler: () => void,

@@ -13,7 +13,6 @@ public interface CommentRepository extends MongoRepository<Comment, String> {
 
     List<Comment> findByUserId(String userId);
 
-    // comment gốc mới nhất (xem trước dưới bài, không lấy reply)
     List<Comment> findTop10ByPostIdAndParentIdIsNullOrderByCreatedAtDesc(String postId);
 
     long countByParentId(String parentId);

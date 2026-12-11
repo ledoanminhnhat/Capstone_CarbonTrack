@@ -9,15 +9,12 @@ interface ModalProps {
   title?: React.ReactNode;
   subtitle?: React.ReactNode;
   children: React.ReactNode;
-  /** "bar" = dải gradient mỏng trên cùng, "header" = header gradient có tiêu đề trắng */
   variant?: "bar" | "header";
   accent?: "brand" | "sunrise";
   maxWidth?: string;
-  /** chặn đóng khi đang xử lý */
   locked?: boolean;
 }
 
-/** Hộp thoại dùng chung: nền mờ, bấm ra ngoài / Esc để đóng. */
 export default function Modal({
   open,
   onClose,
@@ -41,7 +38,6 @@ export default function Modal({
   const close = () => !locked && onClose();
 
   return (
-    // Mobile: tấm trượt lên từ đáy (bottom sheet). md trở lên: hộp ở giữa màn hình.
     <div
       className="fixed inset-0 bg-black/40 backdrop-blur-sm flex justify-center items-end md:items-center z-[1000] p-0 md:p-4"
       onClick={close}

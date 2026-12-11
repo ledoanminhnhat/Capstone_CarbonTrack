@@ -12,7 +12,6 @@ public interface UserRepository extends MongoRepository<User, String> {
 
     boolean existsByEmail(String email);
 
-    /** So khớp email không phân biệt hoa/thường (account cũ có thể lưu email có chữ hoa). */
     List<User> findAllByEmailIgnoreCase(String email);
 
     boolean existsByEmailIgnoreCase(String email);

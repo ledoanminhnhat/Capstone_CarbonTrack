@@ -2,7 +2,6 @@ import type { UploadKind, UploadSignature } from "@/types";
 import { request } from "./http";
 import { tStatic } from "@/i18n/I18nProvider";
 
-/** Xin chữ ký từ backend rồi upload thẳng lên Cloudinary; trả về URL ảnh. */
 export async function uploadImage(file: File, kind: UploadKind = "post"): Promise<string> {
   const sig = await request<UploadSignature>(`/api/uploads/signature?type=${kind}`, { method: "POST" });
 

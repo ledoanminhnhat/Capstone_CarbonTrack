@@ -9,7 +9,6 @@ import type { UserProfile } from "@/types";
 import { updateTracking } from "@/services/user.service";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Mục tiêu phát thải năm: nhập, xem trước mục tiêu tháng, lưu. */
 export function useTrackingSettings(profile: UserProfile | undefined, onUpdated: (p: UserProfile) => void) {
   const t = useT();
   const toast = useToast();

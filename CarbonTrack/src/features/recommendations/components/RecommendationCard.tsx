@@ -31,7 +31,6 @@ export default function RecommendationCard({
   return (
     <div className="bg-surface rounded-2xl shadow-card p-5 flex flex-wrap items-center gap-5">
       <div className="relative shrink-0">
-        {/* icon theo hoạt động gợi ý chuyển sang (vd Bus), không có thì theo nguồn phát thải */}
         <ActivityIconBox value={rec.challengeMatch ?? rec.source} size="lg" />
         {isTop && (
           <span className="absolute -top-2 -right-2 bg-gradient-sunrise text-white text-[0.65rem] font-bold px-1.5 py-0.5 rounded-full">

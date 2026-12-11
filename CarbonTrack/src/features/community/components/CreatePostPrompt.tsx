@@ -8,7 +8,6 @@ import AuthorAvatar from "./AuthorAvatar";
 import CreatePostModal from "./CreatePostModal";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Ô "What green thing…" trên đầu feed; bấm vào mở modal Create new post. */
 export default function CreatePostPrompt({ me, onPosted }: { me: AuthUser; onPosted: (p: Post) => void }) {
   const t = useT();
   const [open, setOpen] = useState(false);

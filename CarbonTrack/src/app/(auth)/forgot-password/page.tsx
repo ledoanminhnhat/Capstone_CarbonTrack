@@ -10,7 +10,6 @@ import { errorMessage } from "@/utils/error";
 import { forgotPassword } from "@/features/auth/services/auth.service";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Quên mật khẩu: nhập email → backend gửi link đặt lại (nếu email có tài khoản). */
 export default function ForgotPasswordPage() {
   const t = useT();
   const [email, setEmail] = useState("");

@@ -27,7 +27,6 @@ const STYLE: Record<ToastType, { icon: React.ReactNode; cls: string }> = {
 
 const DURATION = 3000;
 
-/** Bọc ngoài app để dùng useToast() ở mọi nơi. */
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const nextId = useRef(0);
@@ -37,7 +36,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const push = useCallback(
     (type: ToastType, message: string) => {
       const id = ++nextId.current;
-      setToasts((t) => [...t.slice(-3), { id, type, message }]); // tối đa 4 cái
+      setToasts((t) => [...t.slice(-3), { id, type, message }]);
       setTimeout(() => dismiss(id), DURATION);
     },
     [dismiss]

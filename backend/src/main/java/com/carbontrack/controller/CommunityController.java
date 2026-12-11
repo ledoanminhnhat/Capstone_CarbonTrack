@@ -24,7 +24,6 @@ public class CommunityController {
         this.uploads = uploads;
     }
 
-    // ----- Posts -----
     @GetMapping("/posts")
     public FeedPage feed(@AuthenticationPrincipal String userId,
                          @RequestParam(defaultValue = "0") int page) {
@@ -59,7 +58,6 @@ public class CommunityController {
         return community.share(userId, id);
     }
 
-    // ----- Comments -----
     @GetMapping("/posts/{id}/comments")
     public List<CommentView> comments(@AuthenticationPrincipal String userId, @PathVariable String id) {
         return community.comments(userId, id);
@@ -74,7 +72,6 @@ public class CommunityController {
 
     @DeleteMapping("/comments/{id}")
     public Map<String, Integer> deleteComment(@AuthenticationPrincipal String userId, @PathVariable String id) {
-        // xóa comment gốc thì reply bị xóa theo -> trả số đã xóa để client trừ đúng đếm
         return Map.of("deleted", community.deleteComment(userId, id));
     }
 
@@ -83,7 +80,6 @@ public class CommunityController {
         return community.toggleCommentLike(userId, id);
     }
 
-    // ----- Ai đã like -----
     @GetMapping("/posts/{id}/sharers")
     public List<Author> postSharers(@PathVariable String id) {
         return community.postSharers(id);
@@ -99,7 +95,6 @@ public class CommunityController {
         return community.commentLikers(id);
     }
 
-    // ----- Mute (ẩn người dùng) -----
     @GetMapping("/users/me/muted")
     public List<Author> muted(@AuthenticationPrincipal String userId) {
         return community.mutedUsers(userId);
@@ -117,13 +112,11 @@ public class CommunityController {
         return ResponseEntity.noContent().build();
     }
 
-    // ----- Khác -----
     @GetMapping("/community/leaderboard")
     public List<LeaderboardEntry> leaderboard() {
         return community.leaderboard();
     }
 
-    // POST /api/uploads/signature?type=post|avatar
     @PostMapping("/uploads/signature")
     public UploadSignature uploadSignature(@RequestParam(defaultValue = "post") String type) {
         return uploads.sign("avatar".equalsIgnoreCase(type) ? UploadService.Kind.AVATAR : UploadService.Kind.POST);

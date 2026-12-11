@@ -8,11 +8,6 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
 
-/**
- * Xác minh access token Google (frontend lấy qua Google Identity Services).
- * 1) tokeninfo: kiểm tra token còn hạn + được cấp cho đúng Client ID của app (chống dùng token của app khác).
- * 2) userinfo: lấy email, tên, ảnh.
- */
 @Service
 public class GoogleAuthService {
 

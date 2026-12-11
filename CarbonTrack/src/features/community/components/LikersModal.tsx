@@ -9,7 +9,6 @@ import { useLikers, type LikersTarget } from "../hooks/useLikers";
 import AuthorAvatar from "./AuthorAvatar";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Modal "Likes" / "Shares": ai đã like bài / comment hoặc share bài (mới nhất trước), có chấm online. */
 export default function LikersModal({ target, onClose }: { target: LikersTarget | null; onClose: () => void }) {
   const t = useT();
   const me = useCurrentUser();

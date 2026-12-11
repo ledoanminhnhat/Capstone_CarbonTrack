@@ -17,7 +17,6 @@ export type SortKey = "saving" | "difficulty";
 
 const DIFF_ORDER = { EASY: 0, MEDIUM: 1, HARD: 2 };
 
-/** Gợi ý + challenge đã tham gia; lọc theo kỳ, sắp xếp, biến gợi ý thành challenge. */
 export function useRecommendations() {
   const t = useT();
   const toast = useToast();
@@ -45,10 +44,9 @@ export function useRecommendations() {
         (a, b) => DIFF_ORDER[a.difficulty] - DIFF_ORDER[b.difficulty] || b.estimatedSavingKg - a.estimatedSavingKg
       );
     }
-    return list; // backend đã sắp theo saving
+    return list;
   }, [rec, sortBy]);
 
-  /** Challenge đang tham gia khớp với gợi ý (theo sub-category). */
   const challengeFor = (r: Recommendation) =>
     r.challengeMatch
       ? challenges.find((c) => c.joined && c.matchType === "SUBCATEGORY" && c.matchValue === r.challengeMatch)

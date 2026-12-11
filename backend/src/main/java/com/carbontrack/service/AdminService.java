@@ -33,14 +33,12 @@ public class AdminService {
         this.communityService = communityService;
     }
 
-    /** Danh sách tất cả user, kèm số hoạt động đã ghi. */
     public List<AdminUserView> listUsers() {
         return userRepository.findAll().stream()
                 .map(this::toView)
                 .toList();
     }
 
-    /** Đổi role của 1 user (không cho admin tự đổi role chính mình). */
     public AdminUserView changeRole(String callerId, String targetId, String role) {
         if (!VALID_ROLES.contains(role)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Role không hợp lệ");
@@ -55,7 +53,6 @@ public class AdminService {
         return toView(saved);
     }
 
-    /** Xóa 1 user + toàn bộ hoạt động của họ (không cho tự xóa chính mình). */
     public void deleteUser(String callerId, String targetId) {
         if (callerId.equals(targetId)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Không thể tự xóa chính mình");
@@ -64,8 +61,8 @@ public class AdminService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found");
         }
         activityRepository.deleteByUserId(targetId);
-        userChallengeRepository.deleteByUserId(targetId); // các challenge đã tham gia
-        communityService.deleteAllOfUser(targetId); // bài viết, comment, like, mute
+        userChallengeRepository.deleteByUserId(targetId);
+        communityService.deleteAllOfUser(targetId);
         userRepository.deleteById(targetId);
     }
 
@@ -75,10 +72,6 @@ public class AdminService {
                 u.getAvatarUrl(), u.getPoints(), joinedAt(u), u.getLastActiveAt());
     }
 
-    /**
-     * Ngày tham gia: dùng createdAt; account cũ không có thì thử suy ra từ id dạng
-     * Mongo ObjectId (8 ký tự hex đầu = thời điểm tạo, tính bằng giây). Id UUID thì trả null.
-     */
     private static Instant joinedAt(User u) {
         if (u.getCreatedAt() != null) return u.getCreatedAt();
         String id = u.getId();

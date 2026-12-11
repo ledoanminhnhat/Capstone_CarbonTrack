@@ -20,10 +20,8 @@ const EMPTY_FORM = {
 };
 export type ChallengeForm = typeof EMPTY_FORM;
 
-/** Giá trị hợp lệ cho matchValue theo matchType. */
 export const matchValuesFor = (t: MatchType) => (t === "CATEGORY" ? (CATEGORIES as string[]) : SUBCATEGORIES);
 
-/** Admin: danh sách + form tạo + xóa challenge. */
 export function useAdminChallenges() {
   const t = useT();
   const toast = useToast();
@@ -37,7 +35,6 @@ export function useAdminChallenges() {
 
   const setMatchType = (matchType: MatchType) => updateForm({ matchType, matchValue: matchValuesFor(matchType)[0] });
 
-  /** Trả về true nếu tạo thành công (để đóng modal). */
   const create = async (): Promise<boolean> => {
     if (!form.title.trim() || !form.description.trim() || !form.matchValue.trim()) {
       setFormError(t("adminChallenges.fillRequired"));

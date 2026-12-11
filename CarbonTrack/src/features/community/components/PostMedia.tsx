@@ -6,7 +6,6 @@ import { FaHeart, FaChevronLeft, FaChevronRight } from "react-icons/fa6";
 import { useDoubleTapLike } from "../hooks/useDoubleTapLike";
 import { useI18n } from "@/i18n/I18nProvider";
 
-/** Tim trắng bật lên giữa ảnh khi double-click. */
 function HeartBurst({ k }: { k: number }) {
   if (k === 0) return null;
   return (
@@ -20,7 +19,6 @@ function HeartBurst({ k }: { k: number }) {
   );
 }
 
-/** Ảnh dạng carousel vuông: mũi tên, chấm vị trí, double-click để like. */
 export function ImageCarousel({ urls, liked, onLike }: { urls: string[]; liked: boolean; onLike: () => void }) {
   const { t } = useI18n();
   const [i, setI] = useState(0);
@@ -81,7 +79,6 @@ export function ImageCarousel({ urls, liked, onLike }: { urls: string[]; liked: 
 
 const TEXT_CLAMP = 280;
 
-/** Bài chỉ có chữ: thẻ gradient vuông, chữ to ở giữa; dài quá thì "Read more" để mở hết. */
 export function TextPostCard({ content, liked, onLike }: { content: string; liked: boolean; onLike: () => void }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);

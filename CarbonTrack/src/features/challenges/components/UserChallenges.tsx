@@ -13,7 +13,6 @@ import ChallengeDetailModal from "./ChallengeDetailModal";
 import { FaTrophy } from "react-icons/fa6";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Trang Challenges của user thường. */
 export default function UserChallenges() {
   const t = useT();
   const { loading, inProgress, completed, available, pointsEarned, join, joiningId } = useChallenges();

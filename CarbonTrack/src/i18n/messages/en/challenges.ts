@@ -1,4 +1,3 @@
-/** Bản gốc tiếng Anh. */
 const challenges = {
   challenges: {
     title: "Challenges",

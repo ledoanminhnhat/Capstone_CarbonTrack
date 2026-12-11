@@ -8,8 +8,8 @@ export interface AdminUser {
   activityCount: number;
   avatarUrl: string | null;
   points: number;
-  createdAt: string | null; // ngày tham gia (account cũ có thể null)
-  lastActiveAt: string | null; // lần cuối hoạt động (chấm "đang online")
+  createdAt: string | null;
+  lastActiveAt: string | null;
 }
 
 export type RoleFilter = "ALL" | Role;

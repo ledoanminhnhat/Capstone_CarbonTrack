@@ -15,7 +15,6 @@ interface Picked {
   preview: string;
 }
 
-/** Soạn bài: nội dung, chọn ảnh (≤ 3, có preview), upload Cloudinary rồi đăng. */
 export function usePostComposer(onPosted: (p: Post) => void) {
   const t = useT();
   const toast = useToast();
@@ -26,10 +25,8 @@ export function usePostComposer(onPosted: (p: Post) => void) {
   const filesRef = useRef(files);
   filesRef.current = files;
 
-  // dọn preview khi rời trang
   useEffect(() => () => filesRef.current.forEach((f) => URL.revokeObjectURL(f.preview)), []);
 
-  /** Thêm ảnh (từ input hoặc kéo thả); bỏ qua file không phải ảnh hợp lệ. */
   const addFiles = (list: FileList | File[] | null) => {
     if (!list) return;
     setError("");
@@ -54,7 +51,6 @@ export function usePostComposer(onPosted: (p: Post) => void) {
   const tooLong = content.length > MAX_POST_CONTENT;
   const canPost = !posting && !tooLong && (!!content.trim() || files.length > 0);
 
-  /** Xóa nháp (đóng modal). */
   const reset = () => {
     files.forEach((f) => URL.revokeObjectURL(f.preview));
     setFiles([]);
@@ -62,7 +58,6 @@ export function usePostComposer(onPosted: (p: Post) => void) {
     setError("");
   };
 
-  /** Trả về true nếu đăng thành công. */
   const submit = async (): Promise<boolean> => {
     if (!canPost) return false;
     setPosting(true);

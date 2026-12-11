@@ -9,7 +9,6 @@ import { useAvatarUpload } from "../hooks/useAvatarUpload";
 import AvatarCropper from "./AvatarCropper";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Thẻ hồ sơ gradient: avatar (bấm để đổi), tên, email. */
 export default function ProfileHeader({
   profile,
   onUpdated,
@@ -79,7 +78,6 @@ export default function ProfileHeader({
         <p className="m-0 text-white/70 text-xs basis-full md:basis-auto">{t("settings.photoHint")}</p>
       </div>
 
-      {/* mount mới cho mỗi ảnh -> zoom / vị trí bắt đầu lại */}
       {avatar.cropFile && (
         <AvatarCropper
           key={`${avatar.cropFile.name}-${avatar.cropFile.lastModified}`}

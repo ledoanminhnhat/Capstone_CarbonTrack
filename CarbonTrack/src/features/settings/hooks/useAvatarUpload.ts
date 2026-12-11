@@ -9,7 +9,6 @@ import { uploadImage } from "@/services/upload.service";
 import { updateAvatar } from "@/services/user.service";
 import { useT } from "@/i18n/I18nProvider";
 
-/** Chọn ảnh -> crop -> upload Cloudinary -> lưu avatar; xóa avatar. */
 export function useAvatarUpload(onUpdated: (p: UserProfile) => void) {
   const t = useT();
   const toast = useToast();

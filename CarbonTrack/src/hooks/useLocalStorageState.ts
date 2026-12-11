@@ -2,10 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-/**
- * State được nhớ trong localStorage (vd sidebar đang thu gọn).
- * Lần render đầu dùng `initial` (khớp với server), đọc giá trị đã lưu sau khi mount.
- */
 export function useLocalStorageState<T>(key: string, initial: T) {
   const [value, setValue] = useState<T>(initial);
 

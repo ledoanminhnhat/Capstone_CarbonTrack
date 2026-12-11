@@ -12,25 +12,19 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/**
- * Gợi ý giảm phát thải theo LUẬT (rule-based).
- * Mỗi luật: "đang làm X" -> "đổi sang Y", lượng tiết kiệm = CO2 của X × tỉ lệ giảm.
- * Tỉ lệ giảm suy ra từ hệ số trong EmissionService, ví dụ Car 0.20/km -> Bus 0.08/km = giảm 60%.
- */
 @Service
 public class RecommendationService {
 
     private record Rule(
             String id, String source, String title, String description,
-            double reduction,        // phần CO2 của source tiết kiệm được (0..1)
+            double reduction,
             String difficulty,
-            String challengeMatch,   // sub-category để đếm challenge (null = không có)
+            String challengeMatch,
             int challengeTarget,
             int challengePoints
     ) {}
 
     private static final List<Rule> RULES = List.of(
-            // Transport
             new Rule("car-to-bus", "Car", "Take the bus instead of driving",
                     "Bus emits 0.08 kg/km vs 0.20 kg/km by car. Switch half of your car trips.",
                     0.5 * (1 - 0.08 / 0.20), "MEDIUM", "Bus", 5, 50),
@@ -40,7 +34,6 @@ public class RecommendationService {
             new Rule("fewer-flights", "Plane", "Cut one short-haul flight",
                     "Flying is the most carbon-intensive way to travel. Replace short flights with coach or train.",
                     0.3 * (1 - 0.08 / 0.25), "HARD", "Bus", 3, 40),
-            // Food
             new Rule("red-to-veg", "Red Meat", "Swap red meat for vegetarian meals",
                     "Red meat emits 27 kg CO₂ per kg, vegetarian food only 2 kg. Swap half of it.",
                     0.5 * (1 - 2.0 / 27.0), "MEDIUM", "Vegetarian", 5, 50),
@@ -50,7 +43,6 @@ public class RecommendationService {
             new Rule("white-to-veg", "White Meat", "Add meat-free days",
                     "Vegetarian food emits 2 kg CO₂ per kg vs 6 kg for white meat.",
                     0.5 * (1 - 2.0 / 6.0), "EASY", "Vegetarian", 5, 30),
-            // Energy
             new Rule("save-electricity", "Electricity", "Cut standby power & switch to LED",
                     "Unplug idle devices, use LED bulbs and set the AC to 26°C to save ~15% electricity.",
                     0.15, "EASY", null, 0, 0),
@@ -60,7 +52,6 @@ public class RecommendationService {
             new Rule("save-water", "Water", "Take shorter showers",
                     "Cutting shower time by a few minutes saves ~20% water and the energy to pump it.",
                     0.20, "EASY", null, 0, 0),
-            // Shopping
             new Rule("secondhand-clothes", "Clothing", "Buy second-hand clothes",
                     "Second-hand or repaired clothing avoids most of the production emissions.",
                     0.5, "EASY", null, 0, 0),
@@ -84,7 +75,6 @@ public class RecommendationService {
         this.challengeService = challengeService;
     }
 
-    /** @param month "MM/yyyy" để lọc theo tháng, null/blank = toàn bộ. */
     public RecommendationResponse forUser(String userId, String month) {
         boolean all = month == null || month.isBlank();
         List<Activity> acts = activityRepo.findByUserId(userId).stream()
@@ -93,7 +83,6 @@ public class RecommendationService {
 
         double total = acts.stream().mapToDouble(Activity::getCo2).sum();
 
-        // CO2 theo sub-category và theo category
         Map<String, Double> bySub = acts.stream().collect(
                 Collectors.groupingBy(Activity::getActivity, Collectors.summingDouble(Activity::getCo2)));
         Map<String, List<Activity>> byCat = acts.stream()
@@ -109,7 +98,6 @@ public class RecommendationService {
                     top.getKey(), pct(top.getValue(), catCo2));
         }).sorted(Comparator.comparingDouble(CategoryBreakdown::co2).reversed()).toList();
 
-        // Áp luật: chỉ những luật mà user thực sự có phát thải ở source
         List<Recommendation> recs = RULES.stream()
                 .filter(r -> bySub.getOrDefault(r.source(), 0.0) > 0)
                 .map(r -> toDto(r, bySub.get(r.source()) * r.reduction()))
@@ -117,7 +105,6 @@ public class RecommendationService {
                 .toList();
 
         double potential = recs.stream()
-                // 2 luật cùng source (vd red-to-veg & red-to-white) không cộng dồn: lấy luật lớn nhất
                 .collect(Collectors.toMap(Recommendation::source,
                         Recommendation::estimatedSavingKg, Math::max))
                 .values().stream().mapToDouble(Double::doubleValue).sum();
@@ -126,7 +113,6 @@ public class RecommendationService {
                 breakdown, recs);
     }
 
-    /** Biến 1 gợi ý thành challenge: dùng lại challenge sẵn có nếu cùng luật đếm, không thì tạo mới; rồi join. */
     public ApplyResponse apply(String userId, String ruleId) {
         Rule r = RULES.stream().filter(x -> x.id().equals(ruleId)).findFirst()
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Recommendation not found"));
@@ -142,7 +128,7 @@ public class RecommendationService {
                         r.title(), r.challengePoints(),
                         "SUBCATEGORY", r.challengeMatch(), r.challengeTarget(), true)));
 
-        challengeService.join(userId, ch.getId()); // idempotent
+        challengeService.join(userId, ch.getId());
         return new ApplyResponse(ch.getId(), ch.getTitle());
     }
 

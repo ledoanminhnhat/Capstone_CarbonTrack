@@ -19,11 +19,6 @@ export const SETTINGS_ITEMS: {
   { id: "reminders", icon: <FaBell size={16} />, iconCls: "text-rose-500 bg-rose-50", soon: true },
 ];
 
-/**
- * Danh sách mục Settings (style thẻ kiểu mobile).
- * - Desktop: cột bên trái, mục đang mở được tô sáng.
- * - Mobile: màn hình danh sách, bấm vào để mở mục (active = null).
- */
 export default function SettingsNav({
   active,
   onSelect,

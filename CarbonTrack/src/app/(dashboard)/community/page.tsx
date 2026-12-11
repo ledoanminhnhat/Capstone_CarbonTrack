@@ -34,7 +34,6 @@ export default function CommunityPage() {
       />
 
       <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-8 items-start">
-        {/* Feed bài đăng chính giữa */}
         <div className="flex flex-col gap-6 min-w-0 w-full max-w-[680px] mx-auto">
           {me && <CreatePostPrompt me={me} onPosted={feed.addPost} />}
 
@@ -69,7 +68,6 @@ export default function CommunityPage() {
           )}
         </div>
 
-        {/* Cột phải: ẨN HOÀN TOÀN TRÊN MOBILE/TABLET (hidden xl:flex), chỉ hiện trên desktop lớn (xl) */}
         <aside className="hidden xl:flex flex-col gap-6 sticky top-6">
           <LeaderboardCard leaders={leaders} meId={me?.id} />
           <GuidelinesCard />

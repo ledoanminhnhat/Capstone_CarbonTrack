@@ -4,7 +4,6 @@ import Badge from "@/components/ui/Badge";
 import Avatar from "@/components/ui/Avatar";
 import AvatarGroup from "@/components/ui/AvatarGroup";
 import { FaStar, FaUserShield } from "react-icons/fa6";
-// Dùng chuỗi class đầy đủ để Tailwind quét được (không ghép động)
 const brandScale = [
   { s: 50, cls: "bg-brand-50" },
   { s: 100, cls: "bg-brand-100" },
@@ -36,7 +35,6 @@ const gradients = [
 export default function DesignSystemPage() {
   return (
     <div className="min-h-screen px-6 py-12 md:px-16 max-w-6xl mx-auto">
-      {/* Header */}
       <div className="mb-12">
         <Badge tone="success" dot>
           Design System
@@ -47,7 +45,6 @@ export default function DesignSystemPage() {
         </p>
       </div>
 
-      {/* Colors */}
       <Section title="Brand color">
         <div className="grid grid-cols-5 md:grid-cols-10 gap-2">
           {brandScale.map((b) => (
@@ -70,7 +67,6 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      {/* Gradients */}
       <Section title="Gradients">
         <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
           {gradients.map((g) => (
@@ -82,7 +78,6 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      {/* Buttons */}
       <Section title="Buttons">
         <div className="flex flex-wrap gap-3 items-center">
           <Button variant="gradient">Gradient</Button>
@@ -93,7 +88,6 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      {/* Cards */}
       <Section title="Cards">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Card accent="brand" hover>
@@ -111,7 +105,6 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      {/* Stat tiles example */}
       <Section title="Stat tiles">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-gradient-brand text-white rounded-2xl p-5 shadow-glow-brand">
@@ -133,7 +126,6 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      {/* Badges */}
       <Section title="Badges">
         <div className="flex flex-wrap gap-3">
           <Badge tone="success" dot>Low</Badge>
@@ -152,7 +144,6 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      {/* Avatars */}
       <Section title="Avatars">
         <div className="flex flex-wrap items-center gap-4">
           <Avatar id="a1" name="Lan" size="xs" />
@@ -171,7 +162,6 @@ export default function DesignSystemPage() {
         </div>
       </Section>
 
-      {/* Typography */}
       <Section title="Typography">
         <div className="space-y-2">
           <h1 className="text-4xl font-extrabold text-ink">Heading 1 — extrabold</h1>

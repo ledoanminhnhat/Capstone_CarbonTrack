@@ -1,11 +1,8 @@
-// Lưu / đọc token + user đăng nhập.
-// remember=true -> localStorage (nhớ lâu); false -> sessionStorage (hết phiên là mất).
 import type { AuthResponse, AuthUser } from "@/types";
 
 const TOKEN_KEY = "ct_token";
 const USER_KEY = "ct_user";
 
-/** Bắn ra khi user đang lưu thay đổi (đổi tên, avatar) để UI cập nhật. */
 export const USER_UPDATED_EVENT = "ct-user-updated";
 
 const isBrowser = () => typeof window !== "undefined";
@@ -19,7 +16,7 @@ function clearAll() {
 
 export function saveSession(data: AuthResponse, remember = true) {
   const { token, ...user } = data;
-  clearAll(); // tránh token "mồ côi" ở nơi còn lại
+  clearAll();
   const store = remember ? localStorage : sessionStorage;
   store.setItem(TOKEN_KEY, token);
   store.setItem(USER_KEY, JSON.stringify(user));
@@ -36,7 +33,6 @@ export function getStoredUser(): AuthUser | null {
   return raw ? (JSON.parse(raw) as AuthUser) : null;
 }
 
-/** Sửa user đang lưu (giữ nguyên nơi lưu) và báo cho UI. */
 export function updateStoredUser(patch: Partial<AuthUser>) {
   if (!isBrowser()) return;
   const current = getStoredUser();

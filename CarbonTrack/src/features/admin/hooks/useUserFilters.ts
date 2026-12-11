@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import type { AdminUser, RoleFilter } from "../types";
 
-/** Tìm theo tên / email, lọc role, và thống kê cho trang User Management. */
 export function useUserFilters(users: AdminUser[]) {
   const [search, setSearch] = useState("");
   const [role, setRole] = useState<RoleFilter>("ALL");
@@ -16,7 +15,6 @@ export function useUserFilters(users: AdminUser[]) {
           (role === "ALL" || u.role === role) &&
           (!q || u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q))
       )
-      // admin lên đầu, rồi theo tên
       .sort((a, b) => (a.role === b.role ? a.name.localeCompare(b.name) : a.role === "ADMIN" ? -1 : 1));
   }, [users, search, role]);
 

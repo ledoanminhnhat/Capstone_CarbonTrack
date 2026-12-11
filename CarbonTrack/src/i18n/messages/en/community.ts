@@ -1,4 +1,3 @@
-/** Bản gốc tiếng Anh. */
 const community = {
   community: {
     title: "Green Community",

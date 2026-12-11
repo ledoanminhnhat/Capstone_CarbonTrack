@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-/** Phân trang phía client; tự về trang 1 khi `resetKey` đổi (vd bộ lọc). */
 export function usePagination<T>(items: T[], pageSize: number, resetKey?: unknown) {
   const [page, setPage] = useState(1);
   const totalPages = Math.max(1, Math.ceil(items.length / pageSize));

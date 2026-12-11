@@ -7,7 +7,6 @@ import { changePassword } from "@/services/user.service";
 import { validateNewPassword } from "@/features/auth/validation";
 import { useT } from "@/i18n/I18nProvider";
 
-/** hasPassword = false → đặt mật khẩu lần đầu (tài khoản Google), không cần mật khẩu hiện tại. */
 export function useChangePassword(hasPassword: boolean, onPasswordSet?: () => void) {
   const t = useT();
   const toast = useToast();

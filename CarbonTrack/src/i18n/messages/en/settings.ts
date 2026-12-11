@@ -20,11 +20,14 @@ const settings = {
     soon: "Soon",
     comingSoon: "Coming soon",
     reset: "Reset",
+    hiddenUsersHint: "You won't see posts or comments from these people in Community. Unhide them to see their posts again.",
+    noHiddenUsers: "You haven't hidden anyone.",
     items: {
       profile: { label: "Profile", hint: "Photo, name, email" },
       password: { label: "Password", hint: "Change your password & security" },
       tracking: { label: "Tracking Goal", hint: "Yearly and monthly emission targets" },
       appearance: { label: "Appearance", hint: "Theme and language" },
+      hidden: { label: "Hidden users", hint: "People you hid in Community" },
       reminders: { label: "Reminders", hint: "Activity alerts, weekly reports" },
     },
     // Profile

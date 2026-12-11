@@ -90,7 +90,7 @@ const community = {
     cannotUndo: "This cannot be undone.",
     postDeleted: "Post deleted",
     hideTitle: "Hide {name}?",
-    hideMessage: "You won't see their posts and comments. You can undo this anytime.",
+    hideMessage: "You won't see their posts and comments. You can unhide them anytime in Settings.",
     hidden: "{name} is hidden",
     hideFailed: "Failed to hide user",
     visibleAgain: "{name} is visible again",

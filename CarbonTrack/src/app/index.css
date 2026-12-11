@@ -114,6 +114,9 @@
 .dark .bg-orange-50 { background-color: rgb(249 115 22 / 0.14); }
 .dark .text-orange-700 { color: #fb923c; }
 
+.dark .bg-slate-100 { background-color: rgb(148 163 184 / 0.14); }
+.dark .text-slate-600 { color: #94a3b8; }
+
 /* Thanh cuộn tối */
 .dark ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); }
 .dark ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }

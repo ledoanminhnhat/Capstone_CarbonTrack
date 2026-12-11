@@ -91,7 +91,7 @@ const community: Pick<Messages, "community"> = {
     cannotUndo: "Không thể hoàn tác.",
     postDeleted: "Đã xoá bài viết",
     hideTitle: "Ẩn {name}?",
-    hideMessage: "Bạn sẽ không thấy bài viết và bình luận của họ nữa. Có thể bỏ ẩn bất cứ lúc nào.",
+    hideMessage: "Bạn sẽ không thấy bài viết và bình luận của họ nữa. Bạn có thể bỏ ẩn bất cứ lúc nào trong Cài đặt.",
     hidden: "Đã ẩn {name}",
     hideFailed: "Không ẩn được người dùng",
     visibleAgain: "{name} đã hiện lại",

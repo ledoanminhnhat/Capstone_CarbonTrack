@@ -1,8 +1,7 @@
 "use client";
 
 import { FaLeaf, FaTrophy } from "react-icons/fa6";
-import SectionTitle from "@/components/ui/SectionTitle";
-import type { Author, LeaderboardEntry } from "../types";
+import type { LeaderboardEntry } from "../types";
 import PresenceAvatar from "@/components/ui/PresenceAvatar";
 import { useT } from "@/i18n/I18nProvider";
 
@@ -48,27 +47,6 @@ export function GuidelinesCard() {
         <b>{t("community.hideUser")}</b>
         {t("community.guidelinesAfter")}
       </p>
-    </div>
-  );
-}
-
-export function HiddenUsersCard({ muted, onUnhide }: { muted: Author[]; onUnhide: (a: Author) => void }) {
-  const t = useT();
-  if (muted.length === 0) return null;
-  return (
-    <div className="bg-surface rounded-2xl shadow-card p-6">
-      <SectionTitle count={muted.length}>{t("community.hiddenUsers")}</SectionTitle>
-      <ul className="m-0 p-0 list-none flex flex-col gap-3">
-        {muted.map((m) => (
-          <li key={m.id} className="flex items-center gap-3">
-            <PresenceAvatar {...m} size="sm" />
-            <span className="flex-1 text-ink text-[0.9rem] truncate">{m.name}</span>
-            <button onClick={() => onUnhide(m)} className="text-brand-600 text-[0.8rem] font-semibold hover:underline">
-              {t("community.unhide")}
-            </button>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

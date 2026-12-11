@@ -12,21 +12,18 @@ import { useMutedUsers } from "@/features/community/hooks/useMutedUsers";
 import { useLeaderboard } from "@/features/community/hooks/useLeaderboard";
 import CreatePostPrompt from "@/features/community/components/CreatePostPrompt";
 import PostCard from "@/features/community/components/PostCard";
-import { GuidelinesCard, HiddenUsersCard, LeaderboardCard } from "@/features/community/components/CommunitySidebar";
+import { GuidelinesCard, LeaderboardCard } from "@/features/community/components/CommunitySidebar";
 import { useT } from "@/i18n/I18nProvider";
 
 export default function CommunityPage() {
   const t = useT();
   const me = useCurrentUser();
   const feed = useFeed();
-  const { muted, mute, unmute } = useMutedUsers();
+  const { mute } = useMutedUsers();
   const leaders = useLeaderboard();
 
   const handleHide = async (author: Author) => {
     if (await mute(author)) feed.removeByAuthor(author.id);
-  };
-  const handleUnhide = async (author: Author) => {
-    if (await unmute(author)) feed.reload(); // bài của họ hiện lại
   };
 
   return (
@@ -76,7 +73,6 @@ export default function CommunityPage() {
         <aside className="hidden xl:flex flex-col gap-6 sticky top-6">
           <LeaderboardCard leaders={leaders} meId={me?.id} />
           <GuidelinesCard />
-          <HiddenUsersCard muted={muted} onUnhide={handleUnhide} />
         </aside>
       </div>
     </div>

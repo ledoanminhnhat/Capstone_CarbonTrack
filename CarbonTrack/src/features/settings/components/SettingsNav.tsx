@@ -1,6 +1,6 @@
 "use client";
 
-import { FaAngleRight, FaBell, FaBullseye, FaCircleHalfStroke, FaLock, FaUser } from "react-icons/fa6";
+import { FaAngleRight, FaBell, FaBullseye, FaCircleHalfStroke, FaEyeSlash, FaLock, FaUser } from "react-icons/fa6";
 import Badge from "@/components/ui/Badge";
 import type { SettingsTab } from "../hooks/useSettingsTab";
 import { useT } from "@/i18n/I18nProvider";
@@ -15,6 +15,7 @@ export const SETTINGS_ITEMS: {
   { id: "password", icon: <FaLock size={16} />, iconCls: "text-sky-600 bg-sky-50" },
   { id: "tracking", icon: <FaBullseye size={16} />, iconCls: "text-amber-500 bg-amber-50" },
   { id: "appearance", icon: <FaCircleHalfStroke size={16} />, iconCls: "text-violet-600 bg-violet-50" },
+  { id: "hidden", icon: <FaEyeSlash size={16} />, iconCls: "text-slate-600 bg-slate-100" },
   { id: "reminders", icon: <FaBell size={16} />, iconCls: "text-rose-500 bg-rose-50", soon: true },
 ];
 

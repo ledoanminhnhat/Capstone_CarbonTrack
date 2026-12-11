@@ -10,6 +10,7 @@ import PersonalInfoSection from "@/features/settings/components/PersonalInfoSect
 import ChangePasswordSection from "@/features/settings/components/ChangePasswordSection";
 import TrackingSection from "@/features/settings/components/TrackingSection";
 import AppearanceSection from "@/features/settings/components/AppearanceSection";
+import HiddenUsersSection from "@/features/settings/components/HiddenUsersSection";
 import { ReminderSection } from "@/features/settings/components/ComingSoonSections";
 import { useT } from "@/i18n/I18nProvider";
 
@@ -74,6 +75,7 @@ export default function SettingsPage() {
           )}
           {active === "tracking" && <TrackingSection profile={p.profile} onUpdated={p.setProfile} />}
           {active === "appearance" && <AppearanceSection />}
+          {active === "hidden" && <HiddenUsersSection />}
           {active === "reminders" && <ReminderSection />}
         </div>
       </div>
